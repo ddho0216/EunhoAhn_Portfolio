@@ -15,7 +15,7 @@
   --bg:#f4f3ee;--paper:#fff;--ink:#121418;--sub:#5d626c;--mute:#8b909a;--line:#e1dfd6;
   --d0:#0b0e13;--d1:#121720;--d2:#1a212c;--dl:#273040;--dt:#e6e9ef;--ds:#97a0ae;
   --amber:#f0a63a;--teal:#2fb5a5;--red:#e5534b;--blue:#6ea8d9;
-  --in:#4db6ac;--out:#e5a93d;--crit:#e5604d;
+  --in:#4db6ac;--out:#e5a93d;--crit:#ff4d3d;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
@@ -24,8 +24,6 @@ a{color:inherit}
 img{max-width:100%}
 .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-
-/* 상단 */
 .top{position:fixed;inset:0 0 auto;z-index:50;transition:background .2s,border-color .2s;border-bottom:1px solid transparent}
 .top.solid{background:rgba(11,14,19,.88);backdrop-filter:blur(10px);border-color:var(--dl)}
 .top .wrap{display:flex;align-items:center;height:60px;gap:28px;color:var(--dt)}
@@ -33,8 +31,6 @@ img{max-width:100%}
 .top nav{display:flex;gap:24px;margin-left:auto;font-size:14.5px;color:var(--ds)}
 .top nav a{text-decoration:none}.top nav a:hover{color:#fff}
 .top .open{font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;background:var(--dt);color:var(--d0);text-decoration:none;white-space:nowrap}
-
-/* 첫 화면 */
 .dark{background:var(--d0);color:var(--dt)}
 .hero{padding:124px 0 0;overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:1fr 1.08fr;gap:48px;align-items:center}
@@ -47,9 +43,6 @@ img{max-width:100%}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--dl);color:var(--dt);background:transparent;cursor:pointer;font-family:inherit}
 .btn:hover{border-color:var(--ds)}
 .btn.pri{background:var(--amber);border-color:var(--amber);color:#1a1205}
-.btn.pri:hover{filter:brightness(1.06)}
-
-/* 첫 화면 그래프 (3장 넘김) */
 .console{background:var(--d1);border:1px solid var(--dl);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
 .c-tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--dl)}
 .c-tabs button{all:unset;cursor:pointer;padding:11px 14px 9px;font-size:13px;color:var(--ds);position:relative;text-align:left}
@@ -58,30 +51,31 @@ img{max-width:100%}
 .c-tabs button i{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--amber)}
 .c-tabs button+button{border-left:1px solid var(--dl)}
 .slides{position:relative;height:452px;overflow:hidden}
-.slide{position:absolute;inset:0;opacity:0;transform:translateX(40px);transition:opacity .55s,transform .55s;pointer-events:none}
+.slide{position:absolute;inset:0;opacity:0;transform:translateX(40px);transition:opacity .6s,transform .6s;pointer-events:none}
 .slide.on{opacity:1;transform:none;pointer-events:auto}
 .slide.out{opacity:0;transform:translateX(-40px)}
 .c-head{display:flex;align-items:center;gap:10px;padding:12px 16px 0;font-size:13px;color:var(--ds)}
 .c-head b{color:var(--dt);font-weight:600}
 .c-head .clock{margin-left:auto;color:var(--dt);font-size:14px}
-.alert{display:flex;align-items:center;gap:10px;margin:10px 16px 0;padding:9px 14px;border-radius:8px;background:var(--d2);border:1px solid var(--dl);font-size:13px;color:var(--ds);transition:.35s}
-.alert i{width:10px;height:10px;border-radius:50%;background:#4ea36a}
-.alert.on{background:rgba(229,83,75,.12);border-color:rgba(229,83,75,.55);color:var(--dt)}
-.alert.on i{background:var(--red);animation:pulse 1.2s infinite}
+.alert{display:flex;align-items:center;gap:10px;margin:10px 16px 0;padding:9px 14px;border-radius:8px;background:var(--d2);border:1px solid var(--dl);font-size:13px;color:var(--ds);transition:background .35s,border-color .35s,color .35s}
+.alert i{width:10px;height:10px;border-radius:50%;background:#4ea36a;flex:none}
+.alert.on{background:rgba(255,77,61,.16);border-color:rgba(255,77,61,.7);color:#fff;animation:abl 1s infinite}
+.alert.on i{background:var(--crit);animation:pulse 1s infinite}
 .alert.ok{background:rgba(47,181,165,.12);border-color:rgba(47,181,165,.5);color:var(--dt)}
-.alert.ok i{background:var(--teal);animation:none}
-.alert.game{background:rgba(110,168,217,.12);border-color:rgba(110,168,217,.5);color:var(--dt)}
-.alert.game i{background:var(--blue);animation:none}
-@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(229,83,75,.2)}}
+.alert.ok i{background:var(--teal)}
+.alert.game{background:rgba(110,168,217,.14);border-color:rgba(110,168,217,.6);color:var(--dt)}
+.alert.game i{background:var(--blue)}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(255,77,61,.25)}}
+@keyframes abl{50%{background:rgba(255,77,61,.3)}}
 .c-meta{display:flex;gap:22px;padding:10px 16px 0;font-size:12px;color:var(--ds)}
 .c-meta b{display:block;font-size:18px;font-weight:700;letter-spacing:-.02em}
 .c-meta .o b{color:var(--out)}.c-meta .i b{color:var(--in)}.c-meta .u b{color:var(--dt)}
-.c-body{padding:4px 10px 0}
+.c-body{padding:6px 8px 0}
+.c-body svg{display:block;width:100%;height:auto}
 .c-log{border-top:1px solid var(--dl);padding:9px 16px;font-size:12px;color:var(--ds);height:70px;overflow:hidden;position:absolute;left:0;right:0;bottom:0}
-.c-log div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-log div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:lin .4s ease-out}
+@keyframes lin{from{opacity:0;transform:translateY(6px)}}
 .c-log .g{color:#6fd3a0}.c-log .r{color:#ff8a80}.c-log .y{color:var(--amber)}.c-log .b{color:#9cc6ee}
-
-/* 숫자 */
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);margin-top:72px;border-top:1px solid var(--dl)}
 .kpi{padding:28px 22px 36px 0}
 .kpi+.kpi{padding-left:22px;border-left:1px solid var(--dl)}
@@ -92,69 +86,80 @@ img{max-width:100%}
 .kpi .v em{font-style:normal;color:var(--amber)}
 .kpi .k{margin-top:12px;font-weight:600;font-size:15px}
 .kpi .d{font-size:13px;color:var(--ds)}
-
-/* 공통 섹션 */
 section{padding:112px 0 0}
 .sh{margin-bottom:40px;max-width:760px}
 .sh .no{font-size:13px;font-weight:700;color:var(--mute);letter-spacing:.08em}
 .sh h2{font-size:36px;letter-spacing:-.03em;margin:8px 0 10px;font-weight:800;line-height:1.25}
 .sh p{margin:0;color:var(--sub);font-size:16px}
 .dark .sh p{color:var(--ds)}
-
-/* 관제 보기 */
-.mon{background:#0e1318;border:1px solid #26323d;border-radius:14px;color:#d6dee6;overflow:hidden;position:relative}
-.m-bar{display:flex;align-items:center;gap:14px;padding:12px 16px;background:#0b1014;border-bottom:1px solid #26323d;flex-wrap:wrap}
+.mon{background:#0c1116;border:1px solid #26323d;border-radius:12px;color:#d6dee6;overflow:hidden;position:relative}
+.mon.alarm{animation:monAlarm 1s 4}
+@keyframes monAlarm{50%{box-shadow:0 0 0 3px rgba(255,77,61,.8),0 0 50px rgba(255,77,61,.45)}}
+.m-bar{display:flex;align-items:center;gap:14px;padding:12px 16px;background:#090d11;border-bottom:1px solid #26323d;flex-wrap:wrap}
+.mon.alarm .m-bar{animation:barAlarm 1s 4}
+@keyframes barAlarm{50%{background:#3a0f0c}}
 .m-bar .ttl{font-weight:700;font-size:15px}
 .m-bar .vt{font-size:12px;color:#7b8a98;border:1px solid #26323d;border-radius:4px;padding:2px 8px}
+.m-bar .siren{display:none;font-size:12px;font-weight:800;color:#fff;background:var(--crit);border-radius:4px;padding:2px 9px;letter-spacing:.06em;animation:blink .5s steps(1) infinite}
+.mon.alarm .siren{display:inline-block}
+@keyframes blink{50%{opacity:.25}}
 .m-bar .clk{margin-left:auto;font-size:14px}
 .m-bar .clk span{color:#7b8a98;font-size:12px;margin-right:6px;font-family:Pretendard,system-ui,sans-serif}
-.bell{position:relative;width:36px;height:36px;border:1px solid #26323d;border-radius:8px;display:grid;place-items:center;background:#151c23;cursor:pointer}
+.bell{position:relative;width:36px;height:36px;border:1px solid #26323d;border-radius:8px;display:grid;place-items:center;background:#121820;cursor:pointer}
 .bell svg{width:18px;height:18px}
 .bell b{position:absolute;top:-7px;right:-7px;min-width:19px;height:19px;border-radius:10px;background:var(--crit);color:#fff;font-size:11px;display:none;place-items:center;padding:0 5px}
-.bell.ring{animation:ring .6s}
-@keyframes ring{20%{transform:rotate(14deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-4deg)}}
+.bell.ring{animation:ring .5s 3}
+@keyframes ring{20%{transform:rotate(16deg)}40%{transform:rotate(-14deg)}60%{transform:rotate(9deg)}80%{transform:rotate(-5deg)}}
 .m-ctl{display:flex;gap:8px;align-items:center;padding:12px 16px;border-bottom:1px solid #26323d;flex-wrap:wrap}
 .m-ctl .lab{font-size:13px;color:#7b8a98;margin-right:2px}
-.pill{background:#151c23;color:#d6dee6;border:1px solid #26323d;border-radius:999px;padding:6px 13px;font:inherit;font-size:13px;cursor:pointer}
+.pill{background:#121820;color:#d6dee6;border:1px solid #26323d;border-radius:999px;padding:6px 13px;font:inherit;font-size:13px;cursor:pointer}
 .pill.on{background:#1b2f46;border-color:#3d6a99;color:#fff;font-weight:600}
 .m-ctl .sp{flex:1}
-.m-ctl select{background:#151c23;color:#d6dee6;border:1px solid #26323d;border-radius:999px;padding:6px 10px;font:inherit;font-size:13px}
+.m-ctl select{background:#121820;color:#d6dee6;border:1px solid #26323d;border-radius:999px;padding:6px 10px;font:inherit;font-size:13px}
 .m-hint{padding:8px 16px 0;font-size:12px;color:#7b8a98}
 .m-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:12px 16px 16px}
-.panel{background:#151c23;border:1px solid #26323d;border-top:3px solid #4ea36a;border-radius:8px;padding:10px 12px 6px;position:relative;transition:border-color .3s,box-shadow .3s}
-.panel.crit{border-top-color:var(--crit);box-shadow:0 0 0 1px rgba(229,96,77,.45)}
-.panel.game{border-top-color:var(--blue)}
-.panel .hd{display:flex;align-items:center;gap:8px}
-.panel .hd b{font-size:13.5px}
-.panel .chip{margin-left:auto;font-size:11px;border:1px solid #2e5a3b;color:#7fd08f;border-radius:4px;padding:1px 7px}
-.panel.crit .chip{border-color:#7a2f27;color:#ff8f80;background:#1c1214}
-.panel.game .chip{border-color:#2d4f70;color:#9cc6ee;background:#10283a}
-.panel .sub{font-size:11.5px;color:#7b8a98}
-.panel .now{font-size:12px;margin-top:4px;display:flex;gap:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-.panel .now .o{color:var(--out)}.panel .now .i{color:var(--in)}.panel .now .m{color:#7b8a98}
-.panel svg{display:block;width:100%;height:auto;touch-action:none}
+.lc{background:#10161c;border:1px solid #223039;border-radius:4px;position:relative;overflow:hidden}
+.lc .lh{display:flex;align-items:center;gap:8px;padding:7px 10px;background:#141c24;border-bottom:1px solid #223039}
+.lc .led{width:8px;height:8px;border-radius:50%;background:#4ea36a;box-shadow:0 0 6px rgba(78,163,106,.8);flex:none}
+.lc .lh b{font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600}
+.lc .st{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.04em;color:#7fd08f}
+.lc .lb2{padding:6px 10px 4px}
+.lc .sub{font-size:11.5px;color:#7b8a98}
+.lc .now{font-size:12px;margin-top:3px;display:flex;gap:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.lc .now .o{color:var(--out)}.lc .now .i{color:var(--in)}.lc .now .m{color:#7b8a98}
+.lc svg{display:block;width:100%;height:auto;touch-action:none}
+.lc.crit{border-color:var(--crit);animation:critCard .9s infinite}
+.lc.crit .lh{background:#5a1610;border-color:#7a2219;animation:critHead .9s infinite}
+.lc.crit .led{background:var(--crit);box-shadow:0 0 10px var(--crit);animation:blink .45s steps(1) infinite}
+.lc.crit .st{color:#fff;background:var(--crit);padding:1px 8px;border-radius:3px;animation:blink .45s steps(1) infinite}
+.lc.crit::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,77,61,.18),transparent 40%);animation:blink .9s infinite}
+@keyframes critCard{0%,100%{box-shadow:0 0 0 1px rgba(255,77,61,.9),0 0 22px rgba(255,77,61,.55)}50%{box-shadow:0 0 0 1px rgba(255,77,61,.4),0 0 4px rgba(255,77,61,.2)}}
+@keyframes critHead{50%{background:#2a0d0a}}
+.lc.game{border-color:#3d6a99}
+.lc.game .lh{background:#12283d}
+.lc.game .led{background:var(--blue);box-shadow:0 0 6px var(--blue)}
+.lc.game .st{color:#9cc6ee}
 .tip{position:absolute;pointer-events:none;background:#0b1014ee;border:1px solid #26323d;padding:5px 8px;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;display:none;white-space:nowrap;z-index:3;border-radius:4px}
 .tip .o{color:var(--out)}.tip .i{color:var(--in)}
-.toasts{position:absolute;right:16px;top:64px;z-index:5;display:grid;gap:8px;width:330px;max-width:calc(100% - 32px)}
-.toast{background:#1a1416;border:1px solid #7a2f27;border-left:4px solid var(--crit);border-radius:8px;padding:10px 12px;box-shadow:0 14px 30px -10px rgba(0,0,0,.7);animation:tin .35s ease-out;font-size:13px}
-.toast.game{background:#0f1c28;border-color:#2d4f70;border-left-color:var(--blue)}
-.toast .tt{display:flex;gap:8px;align-items:center;font-weight:700}
-.toast .dot{width:9px;height:9px;border-radius:50%;background:var(--crit);flex:none}
-.toast.game .dot{background:var(--blue)}
-.toast .tt small{margin-left:auto;font-weight:400;color:#7b8a98;font-family:ui-monospace,monospace}
-.toast p{margin:3px 0 8px;color:#b7c2cc;font-size:12.5px}
+.toasts{position:absolute;right:16px;top:64px;z-index:5;display:grid;gap:8px;width:340px;max-width:calc(100% - 32px)}
+.toast{background:#2a0c09;border:1px solid var(--crit);border-radius:6px;padding:10px 12px;box-shadow:0 0 0 1px rgba(255,77,61,.4),0 16px 40px -8px rgba(255,40,20,.55);animation:tin .4s cubic-bezier(.2,1.6,.4,1),shake .5s .4s 2;font-size:13px}
+.toast .tt{display:flex;gap:8px;align-items:center;font-weight:800;color:#fff}
+.toast .tag{font-size:10.5px;font-weight:800;background:var(--crit);color:#fff;border-radius:3px;padding:1px 6px;letter-spacing:.06em;animation:blink .5s steps(1) infinite}
+.toast .tt small{margin-left:auto;font-weight:400;color:#c99;font-family:ui-monospace,monospace}
+.toast p{margin:4px 0 8px;color:#f0c9c4;font-size:12.5px}
 .toast .acts{display:flex;gap:6px}
-.toast button,.toast a{background:#26323d;color:#fff;border:0;border-radius:6px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer;text-decoration:none}
+.toast button,.toast a{background:#3a1a17;color:#fff;border:0;border-radius:4px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer;text-decoration:none}
 .toast .pri{background:var(--crit)}
-.toast.game .pri{background:#3d6a99}
-@keyframes tin{from{opacity:0;transform:translateY(-10px)}}
+.toast.game{background:#0f1c28;border-color:#3d6a99;box-shadow:0 16px 30px -10px rgba(0,0,0,.7);animation:tin .35s ease-out}
+.toast.game .tag{background:#3d6a99;animation:none}
+.toast.game p{color:#b7c9da}.toast.game .pri{background:#3d6a99}.toast.game .tt small{color:#7b8a98}
+@keyframes tin{from{opacity:0;transform:translateY(-14px) scale(.96)}}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
 .m-note{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
 .m-note div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
 .m-note b{display:block;font-size:15px;margin-bottom:4px}
 .m-note b i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
 .m-note span{font-size:14px;color:var(--sub)}
-
-/* 전후 비교 */
 .ba-table{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .ba-row{display:grid;grid-template-columns:1.2fr 1.15fr 1.15fr .95fr;align-items:center;border-top:1px solid var(--line)}
 .ba-row:first-child{border-top:0;background:#faf9f5;font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.04em}
@@ -165,30 +170,35 @@ section{padding:112px 0 0}
 .ba-row .a{font-weight:600;font-size:15px}
 .ba-row .gain{font-size:21px;font-weight:800;letter-spacing:-.02em;color:#1d8a7d;line-height:1.3}
 .ba-row .gain small{display:block;font-size:12.5px;font-weight:500;color:var(--sub);letter-spacing:0}
-
-/* 근무 하루 */
-.shift{position:relative;padding-left:120px}
-.shift::before{content:"";position:absolute;left:84px;top:8px;bottom:8px;width:2px;background:var(--line)}
-.item{position:relative;padding:0 0 72px}
-.item .time{position:absolute;left:-120px;top:0;width:72px;text-align:right;font-size:22px;font-weight:800;letter-spacing:-.02em}
-.item .time small{display:block;font-size:12px;font-weight:600;color:var(--mute);letter-spacing:0}
-.item::before{content:"";position:absolute;left:-41px;top:9px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
-.item.hot::before{border-color:var(--red)}
-.item h3{font-size:26px;letter-spacing:-.025em;margin:0 0 6px;line-height:1.3}
-.item .why{color:var(--sub);margin:0 0 22px;max-width:640px}
+.ev{display:grid;grid-template-columns:118px 36px 1fr;column-gap:14px}
+.ev .when{text-align:right;padding-top:14px}
+.ev .when small{display:block;font-size:13px;font-weight:700;color:var(--mute)}
+.ev .when b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.ev .rail{position:relative}
+.ev .rail::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--line)}
+.ev:first-child .rail::before{top:44px}
+.ev:last-child .rail::before{bottom:auto;height:44px}
+.ev .rail i{position:absolute;left:50%;top:36px;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
+.ev.hot .rail i{border-color:var(--red)}
+.ev .body{padding-bottom:76px;min-width:0}
+.ev:last-child .body{padding-bottom:0}
+.ev h3{font-size:25px;letter-spacing:-.025em;margin:20px 0 6px;line-height:1.35}
+.ev .why{color:var(--sub);margin:0 0 22px;max-width:680px}
 .panel2{display:grid;grid-template-columns:1.25fr 1fr;gap:20px}
 .viz{background:var(--d1);border-radius:12px;padding:16px 16px 10px;color:var(--dt)}
 .viz .vt{display:flex;justify-content:space-between;font-size:12px;color:var(--ds);margin-bottom:4px}
 .viz .vt b{color:var(--dt);font-weight:600}
+.viz svg{display:block;width:100%;height:auto}
 .viz .legend{display:flex;gap:14px;font-size:12px;color:var(--ds);margin-top:4px;flex-wrap:wrap}
 .viz .legend i{display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:6px}
 .steps2{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
 .steps2 .lab{font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.05em;margin-bottom:8px}
 .steps2 ol{margin:0;padding-left:18px;font-size:14.5px}
 .steps2 li{margin-bottom:6px}
-.steps2 .res{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
-.steps2 .res b{font-size:24px;letter-spacing:-.02em}
-.steps2 .res span{font-size:13px;color:var(--sub)}
+.steps2 .res{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.steps2 .res b{display:block;font-size:17px;letter-spacing:-.01em;line-height:1.45}
+.steps2 .res b.big{font-size:23px;letter-spacing:-.02em;color:#c2382f}
+.steps2 .res span{display:block;font-size:13px;color:var(--sub);margin-top:4px}
 .steps2 .more{display:flex;gap:14px;margin-top:12px;font-size:13.5px;font-weight:600}
 .steps2 .more a,.steps2 .more button{all:unset;cursor:pointer;border-bottom:1px solid}
 .files{font-size:13px;display:grid;gap:6px}
@@ -196,9 +206,8 @@ section{padding:112px 0 0}
 .files div span{color:var(--ds);white-space:nowrap}
 .mail{margin-top:10px;background:var(--d2);border-radius:6px;padding:10px 12px;font-size:12.5px;color:var(--ds);line-height:1.7}
 .mail b{color:var(--dt)}
-
-/* 시나리오 플레이어 */
-.player{background:var(--d1);border:1px solid var(--dl);border-radius:16px;overflow:hidden}
+.player{background:var(--d1);border:1px solid var(--dl);border-radius:16px;overflow:hidden;transition:opacity .25s,transform .25s}
+.player.swap{opacity:0;transform:scale(.985)}
 .p-top{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--dl);flex-wrap:wrap}
 .p-top h3{margin:0;font-size:17px}
 .p-top .tag{font-size:12px;color:var(--ds);border:1px solid var(--dl);border-radius:999px;padding:2px 10px}
@@ -207,8 +216,8 @@ section{padding:112px 0 0}
 .p-top .ctl button.go{background:var(--amber);color:#1a1205;border-color:var(--amber);font-weight:700}
 .p-prog{height:3px;background:var(--d2)}
 .p-prog i{display:block;height:100%;background:var(--amber);width:0;transition:width .4s}
-.p-grid{display:grid;grid-template-columns:270px 1fr}
-.p-steps{border-right:1px solid var(--dl);padding:12px 0;max-height:620px;overflow:auto}
+.p-grid{display:grid;grid-template-columns:280px 1fr}
+.p-steps{border-right:1px solid var(--dl);padding:12px 0;max-height:640px;overflow:auto}
 .p-steps button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:26px 1fr;gap:10px;width:100%;padding:9px 18px;cursor:pointer;font-size:14px;color:var(--ds)}
 .p-steps button .n{width:24px;height:24px;border-radius:50%;border:1px solid var(--dl);display:grid;place-items:center;font-size:12px}
 .p-steps button small{display:block;font-size:11.5px;color:#6b7482}
@@ -219,12 +228,14 @@ section{padding:112px 0 0}
 .p-main h4{margin:2px 0 4px;font-size:21px;letter-spacing:-.02em}
 .p-main .ds{color:var(--ds);font-size:14.5px;margin:0 0 14px}
 .p-cols{display:grid;grid-template-columns:1.1fr 1fr;gap:14px}
-.box{background:var(--d0);border:1px solid var(--dl);border-radius:10px;padding:12px 14px;min-height:210px;font-size:13px}
+.box{background:var(--d0);border:1px solid var(--dl);border-radius:10px;padding:12px 14px;min-height:220px;font-size:13px}
 .box .bl{font-size:11.5px;color:#6b7482;margin-bottom:6px;letter-spacing:.04em}
+.box svg{display:block;width:100%;height:auto}
 .term{white-space:pre-wrap;color:#c9d1dc;line-height:1.65;font-size:12.5px;word-break:break-all}
-.term .p{color:#6fd3a0}.term .c{color:#7e8796}
-.sms{background:#e9ebef;color:#111;border-radius:16px 16px 16px 4px;padding:10px 12px;white-space:pre-wrap;font-size:12.5px;line-height:1.6;max-width:320px}
+.term .p{color:#6fd3a0}.term .c{color:#7e8796}.term .r{color:#ff8a80}
+.sms{background:#e9ebef;color:#111;border-radius:16px 16px 16px 4px;padding:10px 12px;white-space:pre-wrap;font-size:12.5px;line-height:1.6;max-width:330px}
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cmp.three{grid-template-columns:1fr 1fr 1fr}
 .cmp div{border:1px solid var(--dl);border-radius:8px;padding:10px}
 .cmp div.pick{border-color:var(--amber);background:rgba(240,166,58,.08)}
 .cmp b{display:block;margin-bottom:4px}
@@ -236,24 +247,43 @@ section{padding:112px 0 0}
 .check li{list-style:none;margin:0 0 6px;padding-left:22px;position:relative;color:#c9d1dc}
 .check li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:700}
 .check li.x::before{content:"–";color:#6b7482}
+.check li.r::before{content:"!";color:var(--red)}
+.gate{border:1px solid #6b5420;background:rgba(240,166,58,.07);border-radius:8px;padding:10px 12px}
+.gate .gt{font-weight:700;color:#ffd08a;margin-bottom:6px}
+.gate dl{display:grid;grid-template-columns:64px 1fr;gap:4px 10px;margin:0;font-size:12.5px}
+.gate dt{color:#8b93a0}.gate dd{margin:0;color:#d9dee6;word-break:break-all}
+.gate .gb{display:flex;gap:6px;margin-top:10px}
+.gate .gb span{font-size:12px;border-radius:5px;padding:4px 10px;background:var(--d2);color:#c9d1dc}
+.gate .gb span.ok{background:var(--amber);color:#1a1205;font-weight:700}
 .others{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
-.oth{background:var(--d1);border:1px solid var(--dl);border-radius:12px;overflow:hidden;cursor:zoom-in;text-align:left;font:inherit;color:inherit;padding:0}
+.oth{background:var(--d1);border:1px solid var(--dl);border-radius:12px;overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:inherit;padding:0;transition:border-color .2s,transform .2s}
+.oth:hover{border-color:var(--amber);transform:translateY(-2px)}
 .oth img{display:block;aspect-ratio:16/9;object-fit:cover;object-position:top;width:100%}
 .oth div{padding:12px 14px}
-.oth b{display:block;font-size:15px}
+.oth b{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.oth b em{font-style:normal;font-size:12.5px;color:var(--amber);font-weight:600;white-space:nowrap}
 .oth span{font-size:13px;color:var(--ds)}
-
-/* 화면 모음 */
-.gal{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
-.gal button{all:unset;cursor:zoom-in;position:relative;border-radius:10px;overflow:hidden;background:var(--d1)}
-.gal button img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
-.gal button span{position:absolute;left:10px;bottom:10px;background:rgba(11,14,19,.85);color:#fff;font-size:12.5px;padding:4px 10px;border-radius:999px}
-.gal .w4{grid-column:span 4;aspect-ratio:16/9.4}.gal .w2{grid-column:span 2}.gal .w3{grid-column:span 3;aspect-ratio:16/9.4}
-.lb{position:fixed;inset:0;background:rgba(5,7,10,.92);display:none;place-items:center;z-index:99;padding:24px;cursor:zoom-out}
-.lb.on{display:grid}.lb img{max-height:88vh;border-radius:8px}
-.lb p{color:#ccc;text-align:center;margin:10px 0 0;font-size:14px}
-
-/* 만든 방식 */
+.prac{display:grid;grid-template-columns:1.45fr 1fr;gap:16px}
+.tw{background:#05080b;border:1px solid #1e2830;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;height:560px}
+.tw-top{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#0d1319;border-bottom:1px solid #1e2830;flex-wrap:wrap}
+.tw-top .vb{background:transparent;color:#8b97a3;border:1px solid #26323d;border-radius:5px;padding:4px 10px;font:inherit;font-size:12.5px;cursor:pointer}
+.tw-top .vb.on{background:#1b2f46;border-color:#3d6a99;color:#fff}
+.tw-top .dv{margin-left:auto;font-size:12px;color:#7b8a98}
+.tw-out{flex:1;overflow:auto;padding:12px 14px;font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:#c9d1dc;white-space:pre-wrap;word-break:break-all}
+.tw-out .p{color:#6fd3a0}.tw-out .w{color:#ffcf70}.tw-out .e{color:#ff8a80}.tw-out .c{color:#6b7482}
+.tw-in{display:flex;align-items:center;gap:8px;border-top:1px solid #1e2830;padding:9px 12px;background:#080c10}
+.tw-in label{color:#6fd3a0;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap}
+.tw-in input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:13px ui-monospace,SFMono-Regular,Menlo,monospace}
+.tw-sug{font:12px ui-monospace,monospace;color:#7b8a98;padding:0 12px 8px;background:#080c10;min-height:22px}
+.cheat{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;height:560px;overflow:auto}
+.cheat h4{margin:14px 0 6px;font-size:12px;color:var(--mute);letter-spacing:.05em}
+.cheat h4:first-child{margin-top:0}
+.cheat button{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;padding:7px 10px;border-radius:6px;margin-bottom:2px}
+.cheat button:hover{background:#f1efe8}
+.cheat button code{display:block;font-size:12.5px;color:var(--ink);word-break:break-all}
+.cheat button span{display:block;font-size:12.5px;color:var(--sub)}
+.cheat button.danger code{color:#c2382f}
+.pnote{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:13.5px;color:var(--sub)}
 .flow{display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .flow>div{padding:22px 20px;position:relative}
 .flow>div+div{border-left:1px solid var(--line)}
@@ -270,15 +300,12 @@ section{padding:112px 0 0}
 .code .ok{color:#6fd3a0}.code .c{color:#6b7482}
 .stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .stack span{font-size:13px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 12px}
-
 .honest{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .honest>div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
 .honest h3{margin:0 0 12px;font-size:17px;display:flex;gap:8px;align-items:center}
 .honest h3 i{width:10px;height:10px;border-radius:50%}
 .honest ul{margin:0;padding-left:18px;color:var(--sub)}
 .honest li{margin-bottom:6px}
-
-/* 소개 */
 .about{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding:96px 0}
 .about h2{font-size:44px;margin:8px 0 16px;letter-spacing:-.03em;line-height:1.2}
 .about p{color:var(--ds);margin:0 0 28px;font-size:16.5px;max-width:480px}
@@ -296,50 +323,52 @@ section{padding:112px 0 0}
 .contact{display:grid;grid-template-columns:80px 1fr;gap:10px;font-size:15px}
 .contact dt{color:var(--ds)}.contact dd{margin:0}
 .foot{border-top:1px solid var(--dl);padding:22px 0 40px;font-size:13px;color:#6b7482}
-
-@media (max-width:980px){
-  .m-grid{grid-template-columns:1fr 1fr}
-}
+.lb{position:fixed;inset:0;background:rgba(5,7,10,.92);display:none;place-items:center;z-index:99;padding:24px;cursor:zoom-out}
+.lb.on{display:grid}.lb img{max-height:88vh;border-radius:8px}
+.lb p{color:#ccc;text-align:center;margin:10px 0 0;font-size:14px}
+@media (max-width:980px){.m-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:900px){
   .hero{padding-top:96px}.hero h1{font-size:34px}
-  .hero-grid,.panel2,.p-cols,.verify,.honest,.about,.m-note{grid-template-columns:1fr}
+  .hero-grid,.panel2,.p-cols,.verify,.honest,.about,.m-note,.prac{grid-template-columns:1fr}
   .kpis{grid-template-columns:1fr 1fr}
   .kpi{padding:22px 10px 22px 0}.kpi+.kpi{padding-left:14px}
   .kpi:nth-child(3){padding-left:0;border-left:0}.kpi:nth-child(n+3){border-top:1px solid var(--dl)}
   .kpi .v{font-size:32px}.kpi .v s{font-size:20px}.kpi .v .ar{font-size:18px;margin:0 2px}
   .m-grid{grid-template-columns:1fr}
   .ba-row{grid-template-columns:1fr 1fr}.ba-row:first-child{display:none}
-  .ba-row .task{grid-column:1/-1;padding-bottom:0}
-  .ba-row .gain{grid-column:1/-1;padding-top:0}
-  .shift{padding-left:28px}.shift::before{left:0}
-  .item::before{left:-34px}
-  .item .time{position:static;text-align:left;width:auto;margin-bottom:6px}
-  .item .time small{display:inline;margin-left:8px}
+  .ba-row .task{grid-column:1/-1;padding-bottom:0}.ba-row .gain{grid-column:1/-1;padding-top:0}
+  .ev{grid-template-columns:22px 1fr;column-gap:12px}
+  .ev .rail{grid-row:1/3;grid-column:1}
+  .ev .rail i{top:12px}
+  .ev:first-child .rail::before{top:12px}
+  .ev .when{grid-column:2;grid-row:1;text-align:left;display:flex;gap:10px;align-items:baseline;padding-top:0}
+  .ev .when b{font-size:22px}
+  .ev .body{grid-column:2;grid-row:2}
+  .ev h3{margin-top:6px}
   .p-grid{grid-template-columns:1fr}
   .p-steps{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--dl);padding:8px}
   .p-steps button{grid-template-columns:24px;width:auto;padding:6px}
   .p-steps button>span:last-child{display:none}
   .others{grid-template-columns:1fr}
-  .gal{grid-template-columns:1fr 1fr}.gal .w4,.gal .w3,.gal .w2{grid-column:span 2;aspect-ratio:16/10}
+  .cmp.three{grid-template-columns:1fr}
   .flow{grid-template-columns:1fr}.flow>div+div{border-left:0;border-top:1px solid var(--line)}.flow>div+div::before{display:none}
   .top nav{display:none}.top .open{margin-left:auto}
   .wrap{padding:0 16px}
   .sh h2{font-size:28px}
   .slides{height:430px}
   .toasts{top:auto;bottom:12px}
+  .tw,.cheat{height:440px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-
 <header class="top" id="top"><div class="wrap">
   <a class="logo" href="#">안은호</a>
   <nav><a href="#monitor">관제 보기</a><a href="#scenario">DDoS 대응</a><a href="#how">만든 방식</a><a href="#before-after">고민</a><a href="#about">소개</a></nav>
   <a class="open" href="https://traffic-event-prep.vercel.app/#monitor" target="_blank" rel="noopener">트래픽 관제 사이트</a>
 </div></header>
 
-<!-- 첫 화면 -->
 <div class="dark">
 <div class="hero wrap">
   <div class="hero-grid">
@@ -353,13 +382,11 @@ section{padding:112px 0 0}
         <a class="btn" href="#monitor">관제 화면 보기</a>
       </div>
     </div>
-
     <div class="console" aria-label="사이트 데이터로 재생하는 관제 그래프">
       <div class="c-tabs" id="hTabs"></div>
       <div class="slides" id="hSlides"></div>
     </div>
   </div>
-
   <div class="kpis">
     <div class="kpi"><div class="v"><s>20분</s><span class="ar">→</span><em>3분</em></div><div class="k">DDoS 조치부터 결과 기록까지</div><div class="d">알림 확인 · 차단 · 전파 문자 · 기록 저장</div></div>
     <div class="kpi"><div class="v"><span data-count="120">0</span><small>대</small></div><div class="k">가상 장비 · 46랙 · 4센터</div><div class="d">Juniper · Cisco · Huawei 명령 연습</div></div>
@@ -371,13 +398,11 @@ section{padding:112px 0 0}
 
 <main>
 <div class="wrap">
-
-<!-- 01 관제 보기 -->
 <section id="monitor">
-  <div class="sh"><div class="no">01 · 관제 보기</div><h2>그래프가 이렇게 움직이면<br>알림이 먼저 옵니다</h2><p>사이트의 관제 화면을 그대로 옮겼습니다. 상황을 고르면 가상 시계가 흐르고, 장애가 생기면 그 회선 그래프가 빨개지면서 알림이 뜹니다. 그래프 위에 마우스를 올리면 시각과 IN·OUT 값이 보입니다.</p></div>
+  <div class="sh"><div class="no">01 · 관제 보기</div><h2>그래프가 이렇게 움직이면<br>알림이 먼저 옵니다</h2><p>사이트의 관제 화면을 그대로 옮겼습니다. 상황을 고르면 가상 시계가 흐르고, 장애가 생기면 그 회선이 빨갛게 깜빡이면서 알림이 뜹니다. 그래프 위에 마우스를 올리면 시각과 IN·OUT 값이 보입니다.</p></div>
   <div class="mon" id="mon">
     <div class="m-bar">
-      <span class="ttl">백본 트래픽 관제</span><span class="vt">가상 데이터</span>
+      <span class="ttl">백본 트래픽 관제</span><span class="vt">가상 데이터</span><span class="siren">장애 발생</span>
       <span class="clk mono"><span>가상 시각</span><b id="mClock">--</b></span>
       <div class="bell" id="mBell" title="알림"><svg viewBox="0 0 24 24" fill="none" stroke="#d6dee6" stroke-width="1.8"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><b id="mBadge">0</b></div>
     </div>
@@ -402,7 +427,6 @@ section{padding:112px 0 0}
   </div>
 </section>
 
-<!-- 02 전후 비교 -->
 <section id="before-after">
   <div class="sh"><div class="no">02 · 전후 비교</div><h2>현장에서 불편했던 5가지를<br>이렇게 바꿨습니다</h2><p>왼쪽은 실제로 하던 방식, 오른쪽은 사이트에서 바꾼 방식입니다.</p></div>
   <div class="ba-table">
@@ -411,102 +435,115 @@ section{padding:112px 0 0}
     <div class="ba-row"><div class="task">고객사 월간 자료<small>회선별 한 달치</small></div><div class="b">데이터를 내려받아 최대·평균·95%값을 정리하고 메일을 따로 작성</div><div class="a">기간만 고르면 회선별 CSV와 요약표를 zip으로, 메일 초안까지</div><div class="gain">30분 → 5분<small>한 고객사 기준</small></div></div>
     <div class="ba-row"><div class="task">서버실 온도·육안점검<small>랙 46개</small></div><div class="b">서버실에 직접 올라가서 온도를 적고, 장비 불빛을 보고 판단</div><div class="a">IDC 사이트에서 랙 온도와 장비 LED를 바로 확인, 3D로 위치까지</div><div class="gain">현장 이동 없이<small>자리에서 바로 확인</small></div></div>
     <div class="ba-row"><div class="task">장애 전파 문자<small>발생 · 경과 · 완료</small></div><div class="b">양식에 맞춰 대상·일시·원인·공격량을 매번 일일이 타이핑</div><div class="a">장비·시각·공격량이 채워진 초안을 자동으로 만들고 휴대폰 화면으로 확인</div><div class="gain">타이핑 → 자동 작성<small>오타·누락 줄임</small></div></div>
-    <div class="ba-row"><div class="task">장비 명령어 연습<small>Juniper · Cisco · Huawei</small></div><div class="b">운영 중인 실제 장비에는 함부로 칠 수 없어서, 장애가 나야 처음 쳐 보게 됨</div><div class="a">가상 장비에서 명령을 미리 쳐 보고, 결과를 읽는 법까지 확인. 위험한 명령은 막고 무슨 일이 생기는지 설명</div><div class="gain">실전 전에 미리<small>3개 제조사 연습</small></div></div>
+    <div class="ba-row"><div class="task">장비 명령어 연습<small>Juniper · Cisco · Huawei</small></div><div class="b">운영 중인 실제 장비에는 함부로 칠 수 없어서, 장애가 나야 처음 쳐 보게 됨</div><div class="a">가상 장비에서 명령을 미리 쳐 보고, 결과를 읽는 법까지 확인. 위험한 명령은 막고 무슨 일이 생기는지 설명</div><div class="gain">실전 전에 미리<small>아래 05에서 바로 쳐 보기</small></div></div>
   </div>
 </section>
 
-<!-- 03 근무 하루 -->
 <section id="shift">
-  <div class="sh"><div class="no">03 · 관제 근무 하루</div><h2>근무 중에 생기는 일을<br>시간 순서대로 보여 드립니다</h2><p>그래프는 모두 사이트에 들어 있는 가상 데이터로 그렸습니다.</p></div>
-
-  <div class="shift">
-    <div class="item">
-      <div class="time">09:00<small>월초</small></div>
-      <h3>고객사 월간 트래픽 자료 보내기</h3>
-      <p class="why">고객사마다 지난달 회선별 5분 데이터와 요약값을 요청합니다. 회선이 많을수록 정리하는 데 시간이 오래 걸렸습니다.</p>
-      <div class="panel2">
-        <div class="viz">
-          <div class="vt"><b>내려받는 파일 (예: 예시미디어, 10월)</b><span>zip 1개</span></div>
-          <div class="files mono">
-            <div>IDC_B_FS1_UP1_2026-10.csv<span>8,928행</span></div>
-            <div>IDC_B_FS2_IX1_2026-10.csv<span>8,928행</span></div>
-            <div>summary_2026-10.csv<span>최대·최소·평균·95%</span></div>
+  <div class="sh"><div class="no">03 · 관제 중에 생기는 일</div><h2>실제로 겪는 상황을<br>날짜와 시각으로 정리했습니다</h2><p>모든 그래프는 사이트에 들어 있는 가상 데이터로 그렸습니다.</p></div>
+  <div class="tline">
+    <div class="ev">
+      <div class="when"><small>주간 · 월간 요청</small><b>09:00</b></div><div class="rail"><i></i></div>
+      <div class="body">
+        <h3>고객사 트래픽 자료 보내기</h3>
+        <p class="why">고객사마다 회선별 트래픽 요청 자료가 다릅니다. 한 번 설정해 두고, 고객사에서 요청이 있을 때마다 정리해서 보내드릴 수 있습니다.</p>
+        <div class="panel2">
+          <div class="viz">
+            <div class="vt"><b>내려받는 파일 (예: 예시미디어, 10월)</b><span>zip 1개</span></div>
+            <div class="files mono">
+              <div>IDC_B_FS1_UP1_2026-10.csv<span>8,928행</span></div>
+              <div>IDC_B_FS2_IX1_2026-10.csv<span>8,928행</span></div>
+              <div>summary_2026-10.csv<span>최대·최소·평균·95%</span></div>
+            </div>
+            <div class="mail"><b>[TEP IDC] 10월 트래픽 자료 송부</b><br>안녕하세요, 요청하신 10월 1일~31일 회선별 트래픽 자료를 첨부드립니다. 95% 값은 …</div>
           </div>
-          <div class="mail"><b>[TEP IDC] 10월 트래픽 자료 송부</b><br>안녕하세요, 요청하신 10월 1일~31일 회선별 트래픽 자료를 첨부드립니다. 95% 값은 …</div>
-        </div>
-        <div class="steps2">
-          <div class="lab">바꾼 방식</div>
-          <ol><li>대상 월 선택 (기본: 지난달)</li><li>회선별 5분 CSV + 요약표 자동 생성</li><li>zip과 메일 초안을 한 번에</li><li>이번 달 발송 현황 체크</li></ol>
-          <div class="res"><b>30분 → 5분</b><span>한 고객사 기준</span></div>
-          <div class="more"><a href="https://traffic-event-prep.vercel.app/#monthly" target="_blank" rel="noopener">사이트에서 보기 ↗</a><button data-lb="06-monthly">화면 크게 보기</button></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="item hot">
-      <div class="time">14:20<small>10/21</small></div>
-      <h3>안산 업링크 트래픽이 갑자기 0에 가깝게</h3>
-      <p class="why">평소 18G가 흐르던 회선이 0.4G로 떨어졌습니다. in·out이 같이 떨어지면 회선 자체 문제일 가능성이 큽니다.</p>
-      <div class="panel2">
-        <div class="viz"><div class="vt"><b>IDC_A_FS1_UP1 · out</b><span>13:30 – 15:30</span></div><svg class="mini" data-k="drop" viewBox="0 0 520 200" width="100%"></svg></div>
-        <div class="steps2">
-          <div class="lab">장애 매뉴얼 순서 (업무 메모에서 가져옴)</div>
-          <ol><li>회선 상태 확인 (Up/Down)</li><li>장비 로그 → 트래픽 전후 비교</li><li>광 신호 세기 · CRC 오류 확인</li><li>IP · ping → 연동망 문의</li><li>경과 · 완료 문자</li></ol>
-          <div class="res"><b>평소의 2%</b><span>25분간 · 지연 0분 탐지</span></div>
-          <div class="more"><a href="https://traffic-event-prep.vercel.app/#live" target="_blank" rel="noopener">시나리오 해 보기 ↗</a><button data-lb="10-live-linkdown">화면 크게 보기</button></div>
+          <div class="steps2">
+            <div class="lab">바꾼 방식</div>
+            <ol><li>고객사별 회선·주기(주간·월간) 한 번 설정</li><li>회선별 5분 CSV + 요약표 자동 생성</li><li>zip과 메일 초안을 한 번에</li><li>이번 달 발송 현황 체크</li></ol>
+            <div class="res"><b class="big" style="color:#1d8a7d">30분 → 5분</b><span>한 고객사 기준</span></div>
+            <div class="more"><a href="https://traffic-event-prep.vercel.app/#monthly" target="_blank" rel="noopener">사이트에서 보기 ↗</a><button data-lb="06-monthly">화면 크게 보기</button></div>
+          </div>
         </div>
       </div>
     </div>
-
-    <div class="item hot">
-      <div class="time">15:10<small>10/26</small></div>
-      <h3>분당 서버실 랙 하나만 온도가 오름</h3>
-      <p class="why">냉각 이상으로 IDC_B_R08 입구 온도가 22°C에서 34°C까지 올랐습니다. 짝 장비는 다른 랙에 있어서 영향이 없었습니다.</p>
-      <div class="panel2">
-        <div class="viz"><div class="vt"><b>IDC_B_R08 입구 온도</b><span>12:00 – 19:00</span></div><svg class="mini" data-k="temp" viewBox="0 0 520 200" width="100%"></svg>
-          <div class="legend"><span><i style="background:var(--amber)"></i>27°C 주의</span><span><i style="background:#ff7a45"></i>30°C 경고</span><span><i style="background:var(--red)"></i>33°C 위험</span></div></div>
-        <div class="steps2">
-          <div class="lab">바꾼 방식</div>
-          <ol><li>랙 46개 입구 온도를 한 화면에</li><li>장비 LED(전원·상태·팬) 표시</li><li>육안점검 기록 · 점검표 CSV</li><li>3D 서버실에서 랙·장비 확대</li></ol>
-          <div class="res"><b>최고 34.2°C</b><span>경고 15:10 ~ 16:45</span></div>
-          <div class="more"><a href="https://traffic-event-prep.vercel.app/#room3d" target="_blank" rel="noopener">서버실 3D ↗</a><button data-lb="03-room3d-slot">화면 크게 보기</button></div>
+    <div class="ev hot">
+      <div class="when"><small>10월 21일</small><b>14:20</b></div><div class="rail"><i></i></div>
+      <div class="body">
+        <h3>안산 센터의 트래픽이 갑자기 Down되었습니다</h3>
+        <p class="why">평소 out 18G가 흐르던 안산 업링크가 0.4G로 떨어졌습니다. in과 out이 같이 떨어지면 회선 자체 문제일 가능성이 큽니다.</p>
+        <div class="panel2">
+          <div class="viz"><div class="vt"><b>IDC_A_FS1_UP1 · in / out</b><span>13:30 – 15:30</span></div><svg class="mini" data-k="drop" viewBox="0 0 520 210"></svg>
+            <div class="legend"><span><i style="background:var(--out)"></i>OUT</span><span><i style="background:var(--in)"></i>IN</span></div></div>
+          <div class="steps2">
+            <div class="lab">장애 매뉴얼 순서 (업무 메모에서 가져옴)</div>
+            <ol><li>회선 상태 확인 (Up/Down)</li><li>장비 로그 → 트래픽 전후 비교</li><li>광 신호 세기 · CRC 오류 확인</li><li>IP · ping → 연동망 문의</li><li>경과 · 완료 문자</li></ol>
+            <div class="res"><b>in·out이 함께 떨어지는 순간 바로 알려 줘서, 빠른 장애 조치가 가능하게 합니다.</b><span>평소의 2% · 25분간 · 지연 0분 탐지</span></div>
+            <div class="more"><a href="#scenario" data-go="link">회선 다운 대응 보기 ↓</a><button data-lb="10-live-linkdown">화면 크게 보기</button></div>
+          </div>
         </div>
       </div>
     </div>
-
-    <div class="item">
-      <div class="time">19:30<small>10/03</small></div>
-      <h3>축구 결승, 분당 업링크 90%까지</h3>
-      <p class="why">경기 시간에는 시청 트래픽이 몰려 평소의 두 배가 됩니다. 미리 넘칠 회선을 찾아 다른 쪽으로 나누고 고객사에 알려야 합니다.</p>
-      <div class="panel2">
-        <div class="viz"><div class="vt"><b>IDC_B_FS1_UP1 · 사용률</b><span>18:00 – 22:30</span></div><svg class="mini" data-k="final" viewBox="0 0 520 200" width="100%"></svg>
-          <div class="legend"><span><i style="background:var(--amber)"></i>결승 당일</span><span><i style="background:#5d6675"></i>1주 전 같은 시각</span><span><i style="background:var(--red)"></i>80% 경고선</span></div></div>
-        <div class="steps2">
-          <div class="lab">바꾼 방식</div>
-          <ol><li>경기 일정과 회선을 묶어 예상치 계산</li><li>80% 넘을 회선 미리 찾기</li><li>분산 제안 → "이쪽으로 보내겠습니다" 통보문</li><li>끝나고 예상 vs 실제 비교</li></ol>
-          <div class="res"><b>최대 90.3%</b><span>1주 전 같은 시각 46.5%</span></div>
-          <div class="more"><a href="https://traffic-event-prep.vercel.app/#event" target="_blank" rel="noopener">이벤트 대비 ↗</a><button data-lb="05-event">화면 크게 보기</button></div>
+    <div class="ev hot">
+      <div class="when"><small>10월 26일</small><b>15:10</b></div><div class="rail"><i></i></div>
+      <div class="body">
+        <h3>분당센터 랙 하나에서 온도 상승 알림 발생</h3>
+        <p class="why">냉각 장치 이상으로 IDC_B_R08 입구 온도가 22°C에서 34°C까지 올랐습니다. 짝 장비는 다른 랙에 있어서 서비스 영향은 없었습니다.</p>
+        <div class="panel2">
+          <div class="viz"><div class="vt"><b>IDC_B_R08 입구 온도</b><span>12:00 – 19:00</span></div><svg class="mini" data-k="temp" viewBox="0 0 520 210"></svg>
+            <div class="legend"><span><i style="background:var(--amber)"></i>27°C 주의</span><span><i style="background:#ff7a45"></i>30°C 경고</span><span><i style="background:var(--red)"></i>33°C 위험</span></div></div>
+          <div class="steps2">
+            <div class="lab">바꾼 방식</div>
+            <ol><li>랙 46개 입구 온도를 한 화면에</li><li>장비 LED(전원·상태·팬) 표시</li><li>육안점검 기록 · 점검표 CSV</li><li>3D 서버실에서 랙·장비 위치 확인</li></ol>
+            <div class="res"><b class="big">랙 입구 온도가 30°C를 넘으면 바로 알림이 옵니다.</b><span>이번 경우 15:10 알림 · 최고 34.2°C</span></div>
+            <div class="more"><a href="https://traffic-event-prep.vercel.app/#room3d" target="_blank" rel="noopener">서버실 3D ↗</a><button data-lb="03-room3d-slot">화면 크게 보기</button></div>
+          </div>
         </div>
       </div>
     </div>
-
-    <div class="item hot" style="padding-bottom:0">
-      <div class="time">03:10<small>10/29</small></div>
-      <h3>새벽, 일정에 없는 급증 → DDoS</h3>
-      <p class="why">직접 겪었던 상황입니다. 트래픽 급증을 보고 공격으로 판단해 블랙홀로 막았습니다. 아래에서 단계별로 따라가 볼 수 있습니다.</p>
-      <a class="btn pri" href="#scenario">DDoS 대응 단계별로 보기 ↓</a>
+    <div class="ev">
+      <div class="when"><small>10월 3일</small><b>19:30</b></div><div class="rail"><i></i></div>
+      <div class="body">
+        <h3>아시안게임 축구 결승날, 많은 시청으로 트래픽이 올랐습니다</h3>
+        <p class="why">경기가 시작되자 분당 업링크 사용률이 1주 전 같은 시각의 두 배까지 올랐습니다. 미리 넘칠 회선을 찾아 다른 쪽으로 나누고 고객사에 알립니다.</p>
+        <div class="panel2">
+          <div class="viz"><div class="vt"><b>IDC_B_FS1_UP1 · 사용률</b><span>18:00 – 22:30</span></div><svg class="mini" data-k="final" viewBox="0 0 520 210"></svg>
+            <div class="legend"><span><i style="background:var(--amber)"></i>결승 당일</span><span><i style="background:#5d6675"></i>1주 전 같은 시각</span><span><i style="background:var(--red)"></i>80% 경고선</span></div></div>
+          <div class="steps2">
+            <div class="lab">바꾼 방식</div>
+            <ol><li>경기 일정과 회선을 묶어 예상치 계산</li><li>80% 넘을 회선 미리 찾기</li><li>분산 제안 → "이쪽으로 보내겠습니다" 통보문</li><li>끝나고 예상 vs 실제 비교</li></ol>
+            <div class="res"><b>경기 시작(19:30)부터 경기 끝(21:25)까지 80% 위를 유지했습니다.</b><span>최대 90.3% · 1주 전 같은 시각 46.5%</span></div>
+            <div class="more"><a href="https://traffic-event-prep.vercel.app/#event" target="_blank" rel="noopener">이벤트 대비 ↗</a><button data-lb="05-event">화면 크게 보기</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ev hot">
+      <div class="when"><small>10월 29일</small><b>03:10</b></div><div class="rail"><i></i></div>
+      <div class="body">
+        <h3>새벽에 갑자기 들어온 DDoS 공격</h3>
+        <p class="why">직접 겪었던 상황입니다. 일정에 없는 새벽 급증을 보고 공격으로 판단해 블랙홀로 막았습니다. 어제 같은 시각 1.1G이던 회선에 6.8G가 몰렸습니다.</p>
+        <div class="panel2">
+          <div class="viz"><div class="vt"><b>IDC_B_FS1_UP2 · in</b><span>02:30 – 04:30</span></div><svg class="mini" data-k="ddos" viewBox="0 0 520 210"></svg>
+            <div class="legend"><span><i style="background:var(--in)"></i>10/29 공격 당일</span><span><i style="background:#5d6675"></i>어제 같은 시각</span><span><i style="background:#8a93a0"></i>어제의 3배 = 알림 기준</span></div></div>
+          <div class="steps2">
+            <div class="lab">대응 순서</div>
+            <ol><li>급증 알림 → 이벤트 일정인지 확인</li><li>대상 IP · 공격 유형 · 공격량 파악</li><li>발생 문자 (알림 후 8분 안)</li><li>우리 장비 블랙홀 → 상위 연동망 요청</li><li>정상화 확인 · 완료 문자 · 해제 예약</li></ol>
+            <div class="res"><b class="big" style="color:#1d8a7d">조치부터 결과 기록까지 20분 → 3분</b><span>단계마다 명령·문자 초안이 자동으로 준비됨</span></div>
+            <div class="more"><a href="#scenario" data-go="ddos">DDoS 대응 단계별로 보기 ↓</a></div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 </div>
 
-<!-- 04 시나리오 -->
 <div class="dark" style="margin-top:112px;padding-bottom:112px">
 <div class="wrap">
 <section id="scenario">
-  <div class="sh"><div class="no">04 · 장애 시나리오</div><h2>DDoS 공격, 알림부터 블랙홀 해제까지</h2><p>‘재생’을 누르거나 왼쪽 단계를 눌러 보세요. 실제 사이트에서는 가상 시계가 흐르며 직접 명령을 입력합니다.</p></div>
-  <div class="player">
-    <div class="p-top"><h3>DDoS 공격 수신</h3><span class="tag">10단계</span><span class="tag">IDC_B_FS1_UP2</span>
+  <div class="sh"><div class="no">04 · 장애 시나리오</div><h2 id="sHead">DDoS 공격, 알림부터 블랙홀 해제까지</h2><p>‘재생’을 누르거나 왼쪽 단계를 눌러 보세요. 아래 카드를 누르면 그 시나리오가 이 자리에서 재생됩니다.</p></div>
+  <div class="player" id="player">
+    <div class="p-top"><h3 id="pTitle"></h3><span class="tag" id="pTag1"></span><span class="tag" id="pTag2"></span>
       <div class="ctl"><button id="pPrev">◀ 이전</button><button class="go" id="pPlay">▶ 재생</button><button id="pNext">다음 ▶</button></div></div>
     <div class="p-prog"><i id="pBar"></i></div>
     <div class="p-grid">
@@ -516,36 +553,32 @@ section{padding:112px 0 0}
         <h4 id="pH"></h4>
         <p class="ds" id="pD"></p>
         <div class="p-cols">
-          <div class="box"><div class="bl">IN 트래픽 (Gbps)</div><svg id="pChart" viewBox="0 0 440 200" width="100%"></svg></div>
+          <div class="box"><div class="bl" id="pCl"></div><svg id="pChart" viewBox="0 0 440 210"></svg></div>
           <div class="box" id="pBox"></div>
         </div>
       </div>
     </div>
   </div>
-  <div class="others">
-    <button class="oth" data-lb="10-live-linkdown"><img src="img/10-live-linkdown.jpg" alt="업링크 회선 다운 시나리오 화면" loading="lazy"><div><b>업링크 회선 다운 · 9단계</b><span>원인 3가지 중 하나를 고르면 조치와 문자가 달라짐</span></div></button>
-    <button class="oth" data-lb="11-live-redundancy"><img src="img/11-live-redundancy.jpg" alt="이중화 시나리오 화면" loading="lazy"><div><b>이중화로 무사히 넘기기</b><span>장비가 꺼져도 짝 장비가 받아 냄, 없었다면 끊겼을 회선 계산</span></div></button>
-    <button class="oth" data-lb="16-soar"><img src="img/16-soar.jpg" alt="자동 대응 화면" loading="lazy"><div><b>자동 대응 (규칙 기반)</b><span>차단·문자 발송은 근무자가 확인한 뒤에만 실행</span></div></button>
-  </div>
+  <div class="others" id="others"></div>
 </section>
 </div>
 </div>
 
 <div class="wrap">
-<!-- 05 화면 -->
-<section id="screens">
-  <div class="sh"><div class="no">05 · 화면</div><h2>사이트 화면</h2><p>누르면 크게 볼 수 있습니다.</p></div>
-  <div class="gal">
-    <button class="w4" data-lb="01-monitor"><img src="img/01-monitor.jpg" alt="관제 화면" loading="lazy"><span>관제 · 회선 15개</span></button>
-    <button class="w2" data-lb="07b-sms-phone"><img src="img/07b-sms-phone.jpg" alt="문자 전파 화면" loading="lazy"><span>문자 전파</span></button>
-    <button class="w2" data-lb="04-terminal"><img src="img/04-terminal.jpg" alt="장비 터미널 화면" loading="lazy"><span>장비 터미널</span></button>
-    <button class="w4" data-lb="03-room3d-slot"><img src="img/03-room3d-slot.jpg" alt="서버실 3D 화면" loading="lazy"><span>서버실 3D</span></button>
-    <button class="w3" data-lb="02-room"><img src="img/02-room.jpg" alt="서버실 온도 화면" loading="lazy"><span>서버실 온도·LED</span></button>
-    <button class="w3" data-lb="12-design"><img src="img/12-design.jpg" alt="설계도 화면" loading="lazy"><span>설계도</span></button>
+<section id="practice">
+  <div class="sh"><div class="no">05 · 터미널 연습</div><h2>운영 장비에 치기 전에,<br>여기서 먼저 쳐 볼 수 있습니다</h2><p>사이트의 연습 모드를 옮겼습니다. 제조사를 고르고 명령을 입력하거나 오른쪽 목록을 눌러 보세요. 출력은 모두 가상이고, 위험한 명령은 실행되지 않고 실제 장비라면 어떻게 되는지 알려 줍니다.</p></div>
+  <div class="prac">
+    <div class="tw">
+      <div class="tw-top"><button class="vb" data-v="juniper">Juniper</button><button class="vb" data-v="cisco">Cisco</button><button class="vb" data-v="huawei">Huawei</button><span class="dv mono" id="tDev"></span></div>
+      <div class="tw-out" id="tOut"></div>
+      <div class="tw-sug" id="tSug"></div>
+      <div class="tw-in"><label for="tIn" id="tPr"></label><input id="tIn" autocomplete="off" spellcheck="false" placeholder="명령 입력 후 Enter · Tab 자동 완성 · ↑↓ 이전 명령"></div>
+    </div>
+    <div class="cheat" id="tCheat"></div>
   </div>
+  <div class="pnote"><span>· 친 명령은 저장하지 않습니다</span><span>· 오타를 치면 비슷한 명령을 알려 줍니다</span><span>· 실제 장비와 출력 형식·숫자가 다를 수 있습니다</span></div>
 </section>
 
-<!-- 06 만든 방식 -->
 <section id="how">
   <div class="sh"><div class="no">06 · 만든 방식과 검증</div><h2>정말 잡히는지,<br>정답표를 만들어 확인했습니다</h2><p>데이터에 일부러 장애를 심어 두고, 사이트가 그걸 찾아내는지 매번 시험합니다.</p></div>
   <div class="flow">
@@ -573,7 +606,6 @@ section{padding:112px 0 0}
   <div class="stack"><span>HTML · CSS · JavaScript</span><span>Python (pandas)</span><span>three.js</span><span>Node 테스트</span><span>Playwright 화면 점검</span><span>Vercel</span><span>Git</span><span>Claude (AI 코딩)</span></div>
 </section>
 
-<!-- 07 정직 -->
 <section>
   <div class="sh"><div class="no">07 · 직접 겪은 것과 가정한 것</div><h2>모든 데이터는 가상입니다</h2><p>실제 회사·고객사 자료는 쓰지 않았습니다. 센터 이름은 지명만 빌렸습니다.</p></div>
   <div class="honest">
@@ -588,7 +620,6 @@ section{padding:112px 0 0}
 </div>
 </main>
 
-<!-- 08 소개 -->
 <div class="dark" id="about" style="margin-top:112px">
 <div class="wrap about">
   <div>
@@ -613,243 +644,6 @@ section{padding:112px 0 0}
 </div>
 
 <div class="lb" id="lb"><div><img id="lbImg" alt=""><p id="lbCap"></p></div></div>
-
-<script>
-/* ---------- 데이터 (트래픽 관제 사이트의 가상 데이터에서 가져옴) ---------- */
-const MON={"ddos":{"links":[{"id":"IDC_B_FS1_UP2","desc":"분당 → 중앙 백본 (B)","cap":100,"in":[1.18,1.21,1.22,1.23,1.2,1.17,1.21,1.17,1.15,1.19,1.21,1.13,1.14,1.2,6.76,5.69,6.84,7.33,6.59,7.9,1.26,1.19,1.22,1.19,1.25,1.19,1.21,1.26,1.28,1.26,1.24],"out":[3.41,3.42,3.37,3.46,3.35,3.28,3.36,3.22,3.41,3.29,3.42,3.37,3.3,3.38,3.21,3.31,3.33,3.31,3.29,3.38,3.44,3.41,3.44,3.42,3.49,3.42,3.5,3.47,3.61,3.72,3.65],"pin":[1.2,1.23,1.17,1.16,1.1,1.23,1.2,1.13,1.14,1.12,1.17,1.18,1.15,1.15,1.11,1.15,1.21,1.14,1.18,1.21,1.2,1.22,1.22,1.3,1.23,1.14,1.2,1.21,1.18,1.28,1.32],"pout":[3.39,3.43,3.47,3.46,3.33,3.38,3.42,3.33,3.31,3.41,3.36,3.33,3.2,3.33,3.3,3.27,3.33,3.42,3.5,3.42,3.32,3.38,3.4,3.4,3.53,3.48,3.45,3.59,3.74,3.68,3.65]},{"id":"IDC_B_FS1_UP1","desc":"분당 → 중앙 백본 (A)","cap":100,"in":[1.83,1.88,1.84,1.77,1.82,1.77,1.78,1.77,1.66,1.61,1.75,1.7,1.67,1.7,1.78,1.76,1.78,1.77,1.72,1.8,1.8,1.78,1.8,1.85,1.79,1.89,1.89,1.88,1.97,1.85,1.92],"out":[5.13,5.26,5.08,5.05,5.16,5.09,4.78,5.0,5.01,4.95,4.99,4.79,4.69,4.87,5.0,4.66,4.91,4.82,5.01,5.25,5.06,5.1,5.23,5.18,5.2,5.36,5.36,5.4,5.4,5.44,5.64],"pin":[1.86,1.81,1.87,1.81,1.81,1.79,1.79,1.78,1.81,1.81,1.72,1.76,1.79,1.73,1.68,1.71,1.71,1.73,1.73,1.81,1.77,1.85,1.75,1.8,1.83,1.88,1.91,1.85,1.94,1.84,1.98],"pout":[5.17,5.26,5.03,5.16,5.12,5.03,5.07,5.02,5.05,4.85,5.04,5.07,5.0,5.03,4.96,5.07,5.0,4.9,5.12,4.89,5.11,5.07,5.1,5.2,5.15,5.32,5.32,5.3,5.56,5.5,5.61]},{"id":"IDC_A_FS1_UP1","desc":"안산 → 중앙 백본 (Juniper)","cap":100,"in":[1.65,1.58,1.64,1.56,1.62,1.57,1.54,1.57,1.58,1.55,1.54,1.56,1.53,1.55,1.55,1.55,1.56,1.56,1.55,1.58,1.56,1.61,1.6,1.63,1.59,1.63,1.68,1.69,1.73,1.75,1.69],"out":[4.61,4.66,4.67,4.43,4.62,4.46,4.49,4.42,4.33,4.56,4.53,4.46,4.49,4.36,4.4,4.26,4.4,4.49,4.43,4.59,4.67,4.52,4.58,4.7,4.56,4.71,4.65,4.91,4.84,4.95,4.84],"pin":[1.67,1.64,1.61,1.56,1.61,1.56,1.55,1.48,1.49,1.55,1.56,1.59,1.53,1.54,1.47,1.52,1.52,1.57,1.6,1.58,1.57,1.54,1.57,1.63,1.62,1.55,1.66,1.69,1.63,1.73,1.74],"pout":[4.6,4.71,4.65,4.54,4.38,4.53,4.42,4.35,4.42,4.39,4.36,4.26,4.54,4.47,4.52,4.42,4.42,4.46,4.39,4.39,4.52,4.64,4.6,4.58,4.68,4.51,4.64,4.65,4.83,4.79,4.86]}],"t0":"2026-10-29 02:00","n":31},"drop":{"links":[{"id":"IDC_A_FS1_UP1","desc":"안산 → 중앙 백본 (Juniper)","cap":100,"in":[5.75,5.83,6.19,5.99,6.02,6.25,6.26,6.15,6.19,6.16,5.97,6.43,0.12,0.12,0.13,0.13,0.13,0.13,6.46,5.99,6.45,6.54,6.87,6.36,6.61,6.44,6.59],"out":[17.61,16.5,17.32,17.2,17.39,17.61,17.96,17.95,17.9,17.8,17.53,18.2,0.37,0.36,0.37,0.36,0.36,0.36,18.38,18.38,18.32,18.0,19.24,18.68,18.95,18.53,18.61],"pin":[6.06,6.02,6.23,5.85,6.03,6.28,5.87,6.4,5.84,6.19,6.14,6.36,6.21,5.79,6.43,6.45,6.37,6.32,6.5,6.37,6.56,6.53,6.64,6.68,6.37,6.62,6.64],"pout":[16.99,17.04,17.28,17.04,17.16,17.89,17.26,18.15,17.77,17.38,17.2,18.1,17.07,17.68,17.47,17.8,18.37,18.6,18.14,18.6,18.91,18.2,19.14,18.91,18.58,18.84,18.79]},{"id":"IDC_A_FR1_UP1","desc":"안산 → 중앙 백본 (Cisco)","cap":100,"in":[3.97,3.82,3.86,3.73,3.82,3.7,3.96,3.85,3.82,3.78,3.75,3.84,4.02,3.93,3.84,3.99,3.94,4.16,4.04,3.99,4.03,3.96,4.07,4.13,3.97,4.08,4.06],"out":[10.51,11.03,11.06,10.49,11.23,11.01,10.84,10.91,11.12,11.14,11.09,11.13,11.24,11.09,11.47,10.91,11.32,11.39,11.13,11.49,11.44,11.7,11.47,11.86,11.38,11.63,11.59],"pin":[3.83,3.71,3.73,3.78,3.81,3.82,3.71,3.78,3.73,3.76,3.95,3.95,3.8,4.01,3.85,4.01,3.82,3.88,3.82,4.06,4.04,3.95,4.06,4.06,4.12,4.02,4.24],"pout":[10.46,10.47,10.63,10.71,10.47,10.89,10.94,10.48,11.05,11.31,11.17,11.27,11.09,11.17,11.44,11.28,11.43,11.34,11.32,11.49,11.29,11.38,11.67,11.81,11.71,11.96,12.09]},{"id":"IDC_B_FS1_UP1","desc":"분당 → 중앙 백본 (A)","cap":100,"in":[6.67,7.03,6.74,6.49,6.92,6.96,6.77,6.87,6.79,7.05,7.0,6.8,7.03,6.93,7.34,7.26,7.1,7.17,7.36,7.17,7.37,7.53,7.2,7.62,7.61,7.44,7.35],"out":[19.26,19.39,19.49,19.61,19.72,20.05,19.71,19.44,19.77,20.19,19.24,19.31,20.46,20.77,19.71,20.33,20.2,20.32,20.63,20.05,20.2,20.62,20.77,20.45,21.35,20.94,21.05],"pin":[6.78,6.64,6.96,6.91,7.11,7.01,6.83,7.14,6.99,7.1,7.11,6.99,7.05,7.03,6.93,6.72,7.0,7.19,7.37,7.35,7.18,7.14,7.26,7.14,6.97,7.11,7.69],"pout":[19.33,19.31,18.91,19.5,18.81,19.39,19.47,19.87,20.57,20.12,20.54,20.28,20.54,20.9,19.93,19.97,20.63,20.43,20.59,20.48,20.41,21.41,20.37,21.21,21.24,20.45,20.88]}],"t0":"2026-10-21 13:20","n":27},"final":{"links":[{"id":"IDC_B_FS1_UP1","desc":"분당 → 중앙 백본 (A)","cap":100,"in":[12.13,12.13,12.67,12.4,13.1,13.21,12.87,14.38,15.57,15.89,17.29,18.1,18.7,18.99,19.63,19.05,19.34,19.07,19.33,20.11,19.51,18.81,18.41,17.34,19.25,20.42,20.37,20.09,19.86,19.56,20.12,20.41,20.28,19.88,20.36,16.59,15.86,15.48,15.09,14.4,15.15,14.07,13.87],"out":[34.97,33.81,34.02,37.72,38.24,39.29,41.0,47.14,54.73,61.3,67.97,75.64,86.36,83.27,86.41,85.01,84.13,76.64,84.83,88.0,87.97,75.67,67.95,71.08,80.51,87.05,90.27,88.61,88.71,79.65,86.08,88.14,88.97,90.28,86.37,59.71,47.57,43.82,42.41,41.71,40.71,39.23,39.37],"pin":[11.94,12.22,12.14,12.55,12.31,12.72,13.25,13.84,13.93,13.97,13.96,14.1,13.79,14.18,14.35,15.02,15.31,15.37,15.67,15.36,15.05,15.5,15.31,15.92,15.56,15.7,16.02,15.46,16.11,15.17,15.77,15.55,15.83,14.88,14.71,15.45,14.88,14.83,14.45,14.84,14.41,14.18,13.46],"pout":[33.59,34.38,35.1,34.46,36.65,36.58,38.46,38.55,39.59,38.46,39.52,39.35,40.3,42.41,43.09,41.33,42.33,43.05,43.99,42.26,42.68,44.78,42.83,44.34,45.01,45.33,44.87,44.67,45.71,45.11,44.14,44.57,44.64,45.54,44.39,44.39,42.4,42.02,41.78,41.32,40.05,41.28,40.32]},{"id":"IDC_A_FS1_UP1","desc":"안산 → 중앙 백본 (Juniper)","cap":100,"in":[10.89,10.85,11.54,11.45,11.74,11.48,12.69,12.93,13.68,14.56,14.99,15.71,16.89,16.69,16.35,17.52,16.42,16.71,17.66,17.41,17.92,16.4,16.19,16.56,17.17,18.24,18.17,17.56,17.53,17.8,17.72,18.03,18.01,17.68,17.97,15.02,13.27,13.12,12.97,12.53,13.12,12.31,11.92],"out":[31.52,30.96,32.84,33.05,33.6,34.43,35.31,41.72,47.38,54.63,61.9,67.3,72.05,73.93,76.33,75.56,73.9,65.81,77.72,77.2,78.08,66.78,61.08,59.44,69.36,78.92,77.31,80.59,77.34,70.98,79.26,81.63,79.72,78.57,77.43,52.78,42.44,37.74,36.8,36.17,38.12,35.4,35.83],"pin":[10.22,10.81,10.88,10.95,11.31,11.61,11.53,11.55,12.61,12.13,12.04,12.63,12.07,12.41,12.34,13.93,13.09,13.46,13.67,13.77,13.6,13.21,13.98,14.64,13.78,13.95,13.62,13.24,14.12,13.82,13.45,13.69,13.71,13.41,13.91,13.41,13.94,13.31,13.4,13.01,12.56,13.27,12.28],"pout":[29.35,29.19,31.18,31.62,31.75,33.82,32.62,33.59,35.14,34.74,35.33,35.88,36.35,35.16,37.42,37.65,37.84,38.64,37.24,39.04,39.28,40.07,40.73,39.31,40.17,39.9,39.47,39.13,41.02,39.22,40.16,40.34,40.65,40.22,39.87,40.1,39.28,38.34,38.14,37.2,35.88,35.11,34.47]},{"id":"IDC_B_FS2_IX1","desc":"국내 연동(IX)","cap":100,"in":[10.22,10.19,10.11,10.63,11.44,11.43,11.5,12.87,13.31,14.29,13.98,14.99,15.99,15.95,16.76,16.23,16.97,15.36,16.3,16.72,16.58,16.23,15.31,15.24,16.66,17.25,17.42,17.29,16.87,16.13,17.22,16.44,16.96,16.75,16.81,13.95,13.62,12.62,12.18,12.77,12.46,12.18,11.5],"out":[29.27,30.28,30.52,31.04,32.88,32.96,34.84,39.86,46.35,50.29,57.93,62.48,74.25,70.27,75.95,74.24,69.3,65.97,71.33,73.46,74.66,65.34,60.88,59.47,68.36,73.97,75.25,74.55,74.28,67.07,76.92,74.92,75.47,75.52,75.88,50.11,39.75,36.39,36.02,36.7,35.13,33.49,35.68],"pin":[9.76,10.59,10.02,10.7,11.03,11.19,10.77,11.28,11.02,11.9,11.96,11.8,12.16,12.5,12.24,12.59,12.97,12.18,12.77,12.38,13.34,13.21,12.88,12.93,13.52,13.05,13.28,13.3,13.46,13.36,13.42,13.08,12.98,13.95,12.99,12.46,12.73,12.08,12.37,12.23,12.38,11.63,11.38],"pout":[29.25,28.65,30.34,30.06,30.31,31.22,30.9,32.25,32.47,32.72,34.84,33.72,34.81,35.43,34.72,35.75,36.91,35.68,36.58,36.38,37.66,37.17,37.3,38.29,37.76,37.44,38.83,38.02,38.71,38.66,37.46,37.7,36.16,37.33,37.62,36.65,37.0,36.62,35.13,34.7,35.12,33.06,32.41]}],"t0":"2026-10-03 18:30","n":43}};
-const D={
- ddos:[1.21,1.17,1.15,1.19,1.21,1.13,1.14,1.2,6.76,5.69,6.84,7.33,6.59,7.9,1.26,1.19,1.22,1.19,1.25,1.19,1.21,1.26,1.28,1.26,1.24],
- drop:[17.32,17.2,17.39,17.61,17.96,17.95,17.9,17.8,17.53,18.2,0.37,0.36,0.37,0.36,0.36,0.36,18.38,18.38,18.32,18,19.24,18.68,18.95,18.53,18.61],
- final:[33.3,32.1,33.6,33.6,33.9,35.1,35,33.8,34,37.7,38.2,39.3,41,47.1,54.7,61.3,68,75.6,86.4,83.3,86.4,85,84.1,76.6,84.8,88,88,75.7,68,71.1,80.5,87,90.3,88.6,88.7,79.6,86.1,88.1,89,90.3,86.4,59.7,47.6,43.8,42.4,41.7,40.7,39.2,39.4,39.5,37.2,37,35.5,36.4,34.9],
- fprev:[32.7,32.2,32.8,33.5,35,33.3,34.2,34.3,35.5,36.2,36.1,37.3,36.8,38.1,40.4,40.3,40.6,40.1,40.1,40.9,42.2,43.4,43.8,44,43.1,44,44,44.3,46.5,43.2,44.7,46.1,43.7,44.4,44.4,44.6,43.2,45,44.8,44.3,42.8,43.2,42,42,43.6,41.3,39.7,40.2,38.3,37.8,37.2,36.9,37.2,36.2,35.3],
- temp:[22.5,22.4,22.3,22.2,22.4,22.5,22.3,22.5,22.4,22.5,22.4,22.4,22.6,22.5,22.6,22.4,22.4,22.3,22.4,22.5,22.4,22.4,22.6,22.6,22.4,22.5,22.4,22.4,22.4,22.5,22.5,23.4,24.4,25.3,26.4,27.4,28.3,29.6,30.3,31.1,32.1,33.1,33.9,33.9,33.8,33.9,34.1,34.1,34,34.2,34.1,33.8,33.9,34,34.1,32.7,31.6,30.1,29,27.7,26.6,25.2,24.1,22.6,22.8,22.6,22.9,22.7,22.6,22.8,22.8,22.6,22.7,22.8,22.8,23,22.9,23,22.9,23.1,22.9,23,23.2,23,23]
-};
-const $=s=>document.querySelector(s);
-const pad=n=>String(n).padStart(2,"0");
-const hmOf=(t0,i)=>{const d=new Date(t0.replace(" ","T"));d.setMinutes(d.getMinutes()+i*5);return pad(d.getHours())+":"+pad(d.getMinutes())};
-const mdhmOf=(t0,i)=>{const d=new Date(t0.replace(" ","T"));d.setMinutes(d.getMinutes()+i*5);return pad(d.getMonth()+1)+"/"+pad(d.getDate())+" "+pad(d.getHours())+":"+pad(d.getMinutes())};
-const niceMax=v=>{if(v<=0)return 1;const p=Math.pow(10,Math.floor(Math.log10(v))),m=v/p;return([1,1.5,2,2.5,3,4,5,6,8,10].find(x=>x>=m)||10)*p};
-const EVENT={final:{a:12,b:35,name:"축구 결승"}};
-
-/* ---------- 탐지 규칙 (사이트 lib.js 규칙을 단순하게 옮김) ---------- */
-function detect(key,l,i){
-  const a=l.in[i],b=l.out[i],pa=l.pin[i],pb=l.pout[i],u=Math.max(a,b)/l.cap;
-  const ev=EVENT[key], inGame=ev&&i>=ev.a&&i<=ev.b;
-  if(a>=3*pa&&a>2) return {kind:"crit",chip:"급증",title:`${l.id} in 급증`,msg:`어제 같은 시각 ${pa.toFixed(1)}G → ${a.toFixed(1)}G (${(a/pa).toFixed(1)}배) · 일정에 없음`};
-  if(a<.3*pa&&b<.3*pb) return {kind:"crit",chip:"급감",title:`${l.id} in·out 동시 급감`,msg:`out ${pb.toFixed(1)}G → ${b.toFixed(1)}G (평소의 ${Math.round(b/pb*100)}%) · 회선 확인 필요`};
-  if(u>=.8) return inGame?{kind:"game",chip:"경기 겹침",title:`${l.id} 사용률 ${Math.round(u*100)}%`,msg:`${ev.name} 시간대라 ‘경기 겹침’으로 분류 · 분산 계획 확인`}:{kind:"crit",chip:"경고",title:`${l.id} 사용률 ${Math.round(u*100)}%`,msg:"용량 80% 초과"};
-  return null;
-}
-
-/* ---------- 사이트와 같은 모양의 회선 그래프 ---------- */
-function drawPanel(root,l,s,e,o={}){
-  const box=root.querySelector(".svgbox"),tip=root.querySelector(".tip");
-  const w=o.w||400,h=o.h||176,L=38,R=8,T=8,B=20;
-  let mx=0;for(let i=s;i<=e;i++)mx=Math.max(mx,l.out[i],l.in[i]);
-  const ymax=(o.cap||mx>=l.cap*.5)?l.cap:niceMax(mx*1.15);
-  const X=i=>L+(i-s)/Math.max(1,(o.span||e-s))*(w-L-R),Y=v=>T+(1-v/ymax)*(h-T-B);
-  const path=arr=>{let d="";for(let i=s;i<=e;i++)d+=(i===s?"M":"L")+X(i).toFixed(1)+","+Y(arr[i]).toFixed(1);return d};
-  let g="";
-  for(let k=0;k<=4;k++){const v=ymax*k/4,y=Y(v);g+=`<line x1="${L}" x2="${w-R}" y1="${y}" y2="${y}" stroke="#26323d"/><text x="${L-5}" y="${y+4}" text-anchor="end" font-size="10" fill="#7b8a98">${ymax<10?v.toFixed(1):Math.round(v)}</text>`}
-  const span=o.span||e-s;for(let k=0;k<=span;k+=3){const i=s+k;if(i>e)break;g+=`<text x="${X(i)}" y="${h-5}" text-anchor="${k===0?"start":X(i)>w-R-24?"end":"middle"}" font-size="10" fill="#7b8a98">${hmOf(o.t0,i)}</text>`}
-  const ev=o.ev;if(ev&&ev.b>=s&&ev.a<=e){const x1=X(Math.max(ev.a,s)),x2=X(Math.min(ev.b,e));g+=`<rect x="${x1}" y="${T}" width="${Math.max(2,x2-x1)}" height="${h-T-B}" fill="#6ea8d9" opacity=".08"/><text x="${x1+3}" y="${T+10}" font-size="10" fill="#6ea8d9">${ev.name}</text>`}
-  const wl=l.cap*.8;if(wl<=ymax)g+=`<line x1="${L}" x2="${w-R}" y1="${Y(wl)}" y2="${Y(wl)}" stroke="#e5604d" stroke-dasharray="4 3" opacity=".8"/><text x="${w-R-2}" y="${Y(wl)-3}" text-anchor="end" font-size="10" fill="#e5604d">80%</text>`;
-  g+=`<path d="${path(l.out)}L${X(e)},${Y(0)}L${X(s)},${Y(0)}Z" fill="#e5a93d" opacity=".12"/><path d="${path(l.out)}" fill="none" stroke="#e5a93d" stroke-width="1.8"/><path d="${path(l.in)}" fill="none" stroke="#4db6ac" stroke-width="1.8"/>`;
-  for(let i=s;i<=e;i++)g+=`<circle cx="${X(i)}" cy="${Y(l.out[i])}" r="2.2" fill="#e5a93d"/><circle cx="${X(i)}" cy="${Y(l.in[i])}" r="2.2" fill="#4db6ac"/>`;
-  g+=`<line class="xh" y1="${T}" y2="${h-B}" stroke="#d6dee6" opacity=".45" style="display:none"/><circle class="co" r="4" fill="#e5a93d" style="display:none"/><circle class="ci" r="4" fill="#4db6ac" style="display:none"/><rect class="ov" x="${L}" y="${T}" width="${w-L-R}" height="${h-T-B}" fill="transparent"/>`;
-  box.innerHTML=`<svg viewBox="0 0 ${w} ${h}">${g}</svg>`;
-  const svg=box.firstChild,ov=svg.querySelector(".ov"),xh=svg.querySelector(".xh"),co=svg.querySelector(".co"),ci=svg.querySelector(".ci");
-  const move=ev=>{const r=svg.getBoundingClientRect(),px=(ev.clientX-r.left)*(w/r.width);
-    const i=Math.min(e,Math.max(s,Math.round(s+(px-L)/(w-L-R)*span)));
-    xh.setAttribute("x1",X(i));xh.setAttribute("x2",X(i));xh.style.display="";
-    co.setAttribute("cx",X(i));co.setAttribute("cy",Y(l.out[i]));co.style.display="";
-    ci.setAttribute("cx",X(i));ci.setAttribute("cy",Y(l.in[i]));ci.style.display="";
-    const rowIn=`<span class="i">IN&nbsp; ${l.in[i].toFixed(2)} G</span>`,rowOut=`<span class="o">OUT ${l.out[i].toFixed(2)} G</span> (${(Math.max(l.out[i],l.in[i])/l.cap*100).toFixed(0)}%)`;
-    tip.innerHTML=`2026/${mdhmOf(o.t0,i)}<br>${l.in[i]>l.out[i]?rowIn+"<br>"+rowOut:rowOut+"<br>"+rowIn}`;
-    tip.style.display="block";const pr=root.getBoundingClientRect();
-    let left=ev.clientX-pr.left+14;if(left+170>pr.width)left=ev.clientX-pr.left-175;
-    tip.style.left=left+"px";tip.style.top=Math.max(30,ev.clientY-pr.top-20)+"px";o.onHover&&o.onHover(true)};
-  ov.addEventListener("pointermove",move);ov.addEventListener("pointerdown",move);
-  ov.addEventListener("pointerleave",()=>{xh.style.display=co.style.display=ci.style.display=tip.style.display="none";o.onHover&&o.onHover(false)});
-}
-
-/* ---------- 01 관제 보기: 가상 시계 + 알림 ---------- */
-(function monitor(){
-  const WIN=12; let key="ddos",i=WIN,timer=null,playing=true,hover=false,badge=0,fired={};
-  const grid=$("#mGrid"),toasts=$("#mToasts");
-  function build(){
-    const sc=MON[key];
-    grid.innerHTML=sc.links.map((l,k)=>`<div class="panel" id="mp${k}"><div class="hd"><b>${l.id}</b><span class="chip">정상</span></div><div class="sub">${l.desc} · ${l.cap}G</div><div class="now"></div><div class="svgbox"></div><div class="tip"></div></div>`).join("");
-  }
-  function render(){
-    const sc=MON[key];$("#mClock").textContent=mdhmOf(sc.t0,i);
-    sc.links.forEach((l,k)=>{
-      const root=$("#mp"+k),s=Math.max(0,i-WIN);
-      let st=null;for(let j=s;j<=i;j++){const r=detect(key,l,j);if(r)st=r}
-      root.className="panel"+(st?" "+st.kind:"");root.querySelector(".chip").textContent=st?st.chip:"정상";
-      root.querySelector(".now").innerHTML=`<span class="o">OUT ${l.out[i].toFixed(1)}G</span><span class="i">IN ${l.in[i].toFixed(1)}G</span><span class="m">${Math.round(Math.max(l.out[i],l.in[i])/l.cap*100)}%</span>`;
-      drawPanel(root,l,s,i,{t0:sc.t0,span:WIN,ev:EVENT[key],onHover:h=>hover=h});
-      const r=detect(key,l,i);
-      if(r&&!fired[l.id]){fired[l.id]=1;notify(r,mdhmOf(sc.t0,i))}
-    });
-  }
-  function notify(r,t){
-    badge++;const b=$("#mBadge");b.textContent=badge;b.style.display="grid";
-    const bell=$("#mBell");bell.classList.remove("ring");void bell.offsetWidth;bell.classList.add("ring");
-    const el=document.createElement("div");el.className="toast"+(r.kind==="game"?" game":"");
-    el.innerHTML=`<div class="tt"><i class="dot"></i>${r.title}<small>${t}</small></div><p>${r.msg}</p><div class="acts">${key==="ddos"?'<a class="pri" href="#scenario">대응 단계 보기</a>':'<button class="pri">확인</button>'}<button>닫기</button></div>`;
-    el.querySelectorAll("button").forEach(x=>x.onclick=()=>el.remove());
-    toasts.prepend(el);while(toasts.children.length>2)toasts.lastChild.remove();
-  }
-  function tick(){if(!playing||hover)return;const n=MON[key].n;if(i>=n-1){setTimeout(()=>{if(i>=n-1&&playing)reset()},3500);return}i++;render()}
-  function reset(){i=WIN;fired={};toasts.innerHTML="";render()}
-  function load(k){key=k;badge=0;$("#mBadge").style.display="none";document.querySelectorAll("[data-s]").forEach(b=>b.classList.toggle("on",b.dataset.s===k));build();reset()}
-  function start(){clearInterval(timer);timer=setInterval(tick,+$("#mSpeed").value)}
-  document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>load(b.dataset.s));
-  $("#mPlay").onclick=()=>{playing=!playing;$("#mPlay").textContent=playing?"❚❚ 멈춤":"▶ 재생"};
-  $("#mSpeed").onchange=start;$("#mReset").onclick=reset;
-  $("#mBell").onclick=()=>{badge=0;$("#mBadge").style.display="none"};
-  load("ddos");
-  let started=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;start()}}).observe($("#mon"));
-})();
-
-/* ---------- 공용 선 그래프 (근무 하루·시나리오) ---------- */
-function chart(svg,o){
-  const W=+svg.viewBox.baseVal.width,H=+svg.viewBox.baseVal.height,L=34,R=8,T=10,B=24,n=o.n;
-  const x=i=>L+(W-L-R)*i/(n-1),y=v=>T+(H-T-B)*(1-(v-o.min)/(o.max-o.min));
-  let h="";
-  o.ticks.forEach(v=>{h+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#273040"/><text x="${L-6}" y="${y(v)+4}" fill="#6b7482" font-size="11" text-anchor="end">${v}${o.unit||""}</text>`});
-  (o.xl||[]).forEach(([i,t])=>{h+=`<text x="${x(i)}" y="${H-6}" fill="#6b7482" font-size="11" text-anchor="${i===n-1?"end":i===0?"start":"middle"}">${t}</text>`});
-  (o.bands||[]).forEach(([a,b,c,t])=>{h+=`<rect x="${x(a)}" y="${T}" width="${x(b)-x(a)}" height="${H-T-B}" fill="${c}"/>${t?`<text x="${x(a)+5}" y="${T+13}" fill="#97a0ae" font-size="11">${t}</text>`:""}`});
-  (o.lines||[]).forEach(([v,c,t])=>{h+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${c}" stroke-dasharray="4 4"/>${t?`<text x="${W-R}" y="${y(v)-5}" fill="${c}" font-size="11" text-anchor="end">${t}</text>`:""}`});
-  (o.series||[]).forEach(s=>{const p=s.d.map((v,i)=>`${i?"L":"M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("");
-    if(s.fill)h+=`<path d="${p}L${x(s.d.length-1)},${y(o.min)}L${x(0)},${y(o.min)}Z" fill="${s.fill}"/>`;
-    h+=`<path d="${p}" fill="none" stroke="${s.c}" stroke-width="${s.w||2}" stroke-linejoin="round"/>`});
-  (o.marks||[]).forEach(([i,c,t])=>{h+=`<line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${H-B}" stroke="${c}" stroke-dasharray="3 3"/><text x="${x(i)+4}" y="${T+12}" fill="${c}" font-size="11">${t}</text>`});
-  if(o.dot!=null){h+=`<circle cx="${x(o.dot)}" cy="${y(o.series[o.series.length-1].d[o.dot])}" r="4" fill="${o.series[o.series.length-1].c}" stroke="#0b0e13" stroke-width="2"/>`}
-  svg.innerHTML=h;
-}
-const minis={
- drop:s=>chart(s,{n:25,min:0,max:24,ticks:[0,10,20],unit:"G",xl:[[0,"13:30"],[10,"14:20"],[16,"14:50"],[24,"15:30"]],bands:[[10,15,"rgba(229,83,75,.12)","급감 25분"]],series:[{d:D.drop,c:"#f0a63a",fill:"rgba(240,166,58,.08)"}]}),
- temp:s=>chart(s,{n:85,min:20,max:36,ticks:[20,25,30,35],unit:"°",xl:[[0,"12:00"],[36,"15:00"],[72,"18:00"]],lines:[[27,"#f0a63a"],[30,"#ff7a45"],[33,"#e5534b"]],series:[{d:D.temp,c:"#e6e9ef",fill:"rgba(229,83,75,.07)"}],marks:[[38,"#e5534b","경고 15:10"]]}),
- final:s=>chart(s,{n:55,min:0,max:100,ticks:[0,50,80,100],unit:"%",xl:[[0,"18:00"],[18,"19:30"],[41,"21:25"],[54,"22:30"]],bands:[[18,41,"rgba(90,162,240,.08)","경기"]],lines:[[80,"#e5534b","80%"]],series:[{d:D.fprev,c:"#5d6675"},{d:D.final,c:"#f0a63a",fill:"rgba(240,166,58,.08)"}]})
-};
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){minis[e.target.dataset.k](e.target);io.unobserve(e.target)}}),{rootMargin:"0px 0px -10% 0px"});
-document.querySelectorAll(".mini").forEach(s=>io.observe(s));
-
-/* ---------- 첫 화면: 그래프 3장이 차례로 넘어감 ---------- */
-(function hero(){
-  const SL=[
-    {key:"final",tab:"급증 감지",title:"축구 결승 · 사용률 80% 넘음",alertAt:12,show:"out",
-      log:{6:["","19:00 사용률 37% · 평소 수준"],12:["b","19:30 사용률 86% · 축구 결승 시간대 → 경기 겹침"],16:["y","19:50 분산 계획대로 진행 중인지 확인"],22:["","20:20 최대 90% · 경고선 위 유지"]},
-      on:"사용률 86% · 80% 넘음 · 축구 결승 시간대",cls:"game",after:null},
-    {key:"drop",tab:"트래픽 급감",title:"안산 업링크 · in·out 동시 급감",alertAt:12,show:"out",
-      log:{6:["","13:50 out 17.9G · 평소 수준"],12:["r","14:20 in·out 동시 급감 · 평소의 2%"],13:["y","14:21 회선 상태 · 로그 · 광 신호 세기 확인"],14:["y","14:25 발생 문자 · 연동망 문의"],18:["g","14:50 트래픽 복구 · 완료 문자"]},
-      on:"out 17.5G → 0.4G · 평소의 2%",cls:"on",okAt:18,ok:"14:50 트래픽 복구 · 18.4G"},
-    {key:"ddos",tab:"DDoS 공격",title:"분당 업링크 · 새벽 in 급증",alertAt:14,show:"in",
-      log:{8:["","02:40 in 1.2G · 평소 수준"],14:["r","03:10 in 급증 · 어제 같은 시각의 6.1배 · 일정 없음"],15:["y","03:13 발생 문자 · 대상 가상물산"],16:["","03:15 IDC_B_FS1# set routing-options static route … discard"],17:["y","03:18 상위 연동망에 블랙홀 요청"],20:["g","03:40 정상화 · 경과 문자"]},
-      on:"in 1.1G → 6.8G · 어제 같은 시각의 6.1배 · DDoS 의심",cls:"on",okAt:20,ok:"03:40 블랙홀 후 정상화 · 1.26G"}
-  ];
-  const tabs=$("#hTabs"),wrap=$("#hSlides"),WIN=12;
-  tabs.innerHTML=SL.map((s,k)=>`<button data-k="${k}"><b>0${k+1}</b>${s.tab}<i></i></button>`).join("");
-  wrap.innerHTML=SL.map((s,k)=>{const l=MON[s.key].links[0];return `<div class="slide" id="hs${k}">
-    <div class="c-head"><b>${l.id}</b>${l.desc} · ${l.cap}G<span class="clock mono"></span></div>
-    <div class="alert"><i></i><span>정상</span></div>
-    <div class="c-meta"><div class="o"><span>OUT</span><b class="mono">-</b></div><div class="i"><span>IN</span><b class="mono">-</b></div><div class="u"><span>사용률</span><b class="mono">-</b></div></div>
-    <div class="c-body panel" style="background:none;border:0;padding:4px 6px 0;box-shadow:none"><div class="svgbox"></div><div class="tip"></div></div>
-    <div class="c-log mono"></div></div>`}).join("");
-  let cur=-1,i=0,timer=null,hover=false,lines=[];
-  function go(k){
-    if(cur>=0){const old=$("#hs"+cur);old.classList.remove("on");old.classList.add("out");setTimeout(()=>old.classList.remove("out"),600)}
-    cur=k;const sl=SL[k],sc=MON[sl.key];i=Math.max(0,sl.alertAt-8);lines=[];
-    const el=$("#hs"+k);el.classList.add("on");el.querySelector(".c-log").innerHTML="";
-    const a=el.querySelector(".alert");a.className="alert";a.querySelector("span").textContent="정상 · 감시 중";
-    tabs.querySelectorAll("button").forEach((b,j)=>{b.classList.toggle("on",j===k);const bar=b.querySelector("i");bar.style.transition="none";bar.style.width=j<k?"100%":"0"});
-    frame();clearInterval(timer);timer=setInterval(()=>{if(!hover)step()},620);
-  }
-  function frame(){
-    const sl=SL[cur],sc=MON[sl.key],l=sc.links[0],el=$("#hs"+cur),s=Math.max(0,i-WIN);
-    el.querySelector(".clock").textContent=mdhmOf(sc.t0,i);
-    const m=el.querySelectorAll(".c-meta b");m[0].textContent=l.out[i].toFixed(1)+"G";m[1].textContent=l.in[i].toFixed(1)+"G";m[2].textContent=Math.round(Math.max(l.in[i],l.out[i])/l.cap*100)+"%";
-    drawPanel(el.querySelector(".panel"),l,s,i,{t0:sc.t0,span:WIN,w:560,h:220,cap:sl.key==="final",ev:EVENT[sl.key],onHover:h=>hover=h});
-    const a=el.querySelector(".alert");
-    if(i===sl.alertAt){a.className="alert "+sl.cls;a.querySelector("span").textContent=sl.on}
-    if(sl.okAt&&i===sl.okAt){a.className="alert ok";a.querySelector("span").textContent=sl.ok}
-    const lg=sl.log[i];if(lg){lines.push(`<div class="${lg[0]}">${lg[1]}</div>`);el.querySelector(".c-log").innerHTML=lines.slice(-3).join("")}
-    const end=sl.alertAt+10,st=Math.max(0,sl.alertAt-8),bar=tabs.querySelectorAll("button")[cur].querySelector("i");
-    bar.style.transition="width .6s linear";bar.style.width=Math.min(100,(i-st)/(end-st)*100)+"%";
-  }
-  function step(){const sl=SL[cur];if(i>=sl.alertAt+10){go((cur+1)%SL.length);return}i++;frame()}
-  tabs.onclick=e=>{const b=e.target.closest("button");if(b)go(+b.dataset.k)};
-  go(0);
-})();
-
-/* ---------- 숫자 올라가기 ---------- */
-const kio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,to=+el.dataset.count,t0=performance.now();
-  (function f(t){const p=Math.min(1,(t-t0)/900);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0);kio.unobserve(el)}));
-document.querySelectorAll("[data-count]").forEach(e=>kio.observe(e));
-addEventListener("scroll",()=>$("#top").classList.toggle("solid",scrollY>40),{passive:true});
-
-/* ---------- 04 DDoS 플레이어 ---------- */
-const SMS=(st,extra)=>`<div class="bl">휴대폰 미리보기 · ${st} 문자</div><div class="sms">[TEP IDC]
-[Web발신]
-[주의_분당_${st}] DDoS 공격 수신
-
-■ 대상 : 가상물산(198.51.100.77)
-■ 일시 : 10/29 03:10 ~${st==="완료"?" 03:40":""}
-■ 원인 : DDoS 공격 (TCP SYN)
-■ 공격량 : 최대 7.9Gbps${extra||""}
-■ 서비스영향 : ${st==="발생"?"확인 중":"대상 IP 접속 불가 (블랙홀)"}</div>`;
-const P=[
- {t:"03:10",i:8,h:"급증 알림 확인",d:"새벽 3시 10분, IDC_B_FS1_UP2의 in이 어제 같은 시각 1.1G에서 6.8G로 뛰었습니다. 어제 같은 시각의 3배를 넘으면 바로 빨간 알림이 뜹니다.",
-  box:`<div class="bl">알림</div><ul class="check"><li>IDC_B_FS1_UP2 · in 급증</li><li>어제 같은 시각 1.11G → 6.76G</li><li>6.1배 · 기준 3배</li><li class="x">원인 아직 모름</li></ul>`},
- {t:"03:11",i:8,h:"이벤트 일정인지 확인",d:"경기나 행사 때문에 오른 거라면 공격이 아닙니다. 일정표와 먼저 맞춰 봅니다.",
-  box:`<div class="bl">일정 조회 · 10/29 03:00 전후</div><ul class="check"><li class="x">경기 · 행사 일정 없음</li><li class="x">작업 공지 없음</li><li>새벽 시간대 · 한 회선만 급증</li></ul><p style="color:#f0a63a;margin:10px 0 0">→ 공격 의심으로 판단</p>`},
- {t:"03:12",i:9,h:"대상 · 유형 · 공격량 파악",d:"어느 고객사 IP로 몰리는지, 어떤 종류의 패킷인지 확인합니다.",
-  box:`<div class="bl">공격 구성 · 03:15 기준</div><div class="bars"><div>TCP SYN<i><b style="width:95%"></b></i>95%</div><div>목적지 443<i><b style="width:91%"></b></i>91%</div><div>60~80바이트<i><b style="width:93%"></b></i>93%</div><div>출발지 대역<i><b style="width:54%;background:#5aa2f0"></b></i>4,800개</div></div><p style="color:#97a0ae;margin:8px 0 0">대상: 가상물산 198.51.100.77</p>`},
- {t:"03:13",i:9,h:"발생 문자 보내기",d:"알림 후 8분 안에 보내야 합니다. 양식에 대상·시각·공격량이 자동으로 채워집니다.",box:SMS("발생")},
- {t:"03:14",i:10,h:"차단 방법 고르기",d:"클린존에 가입한 고객이면 공격만 걸러 내고, 아니면 블랙홀로 대상 IP를 통째로 막습니다.",
-  box:`<div class="bl">차단 방법</div><div class="cmp"><div><b>클린존</b><span>공격만 걸러 내고 정상 트래픽은 전달. 가입 고객만</span></div><div class="pick"><b>블랙홀 ✓</b><span>대상 IP로 가는 트래픽 전부 버림. 대상도 접속 불가</span></div></div><p style="color:#97a0ae;margin:10px 0 0">가상물산: 클린존 미가입 → 블랙홀</p>`},
- {t:"03:15",i:10,h:"우리 장비에서 블랙홀",d:"대상 IP 하나만 버리도록 경로를 넣습니다.",
-  box:`<div class="bl">터미널 · IDC_B_FS1 (Juniper, 가상)</div><div class="term mono"><span class="p">admin@IDC_B_FS1#</span> set routing-options static route 198.51.100.77/32 discard
-<span class="p">admin@IDC_B_FS1#</span> show | compare
-<span class="c">+ route 198.51.100.77/32 discard;</span>
-<span class="p">admin@IDC_B_FS1#</span> commit
-commit complete</div>`},
- {t:"03:18",i:11,h:"상위 연동망에 블랙홀 요청",d:"우리 장비에서 버려도 회선까지는 공격이 들어옵니다. 들어오기 전에 막아 달라고 상위 사업자에 요청합니다.",
-  box:`<div class="bl">요청 메일 (가상)</div><div class="term">제목: [TEP IDC] 블랙홀 요청 198.51.100.77/32
-
-대상: 198.51.100.77/32
-커뮤니티: 65535:666 (RFC 7999 표준 블랙홀)
-사유: DDoS 공격 수신, 최대 7.9Gbps
-요청: 해당 IP 블랙홀 적용 부탁드립니다.</div>`},
- {t:"03:25",i:12,h:"경과 문자",d:"완료 전까지는 항상 '경과'로 보냅니다. 완료는 정말 다 끝났을 때만 씁니다.",box:SMS("경과","\n■ 조치 : 03:15 블랙홀 적용, 03:18 상위망 요청")},
- {t:"03:40",i:24,h:"정상화 확인 · 완료 문자",d:"회선 in이 평소 수준(1.26G)으로 돌아왔습니다. 블랙홀은 바로 풀지 않고 유지합니다.",box:SMS("완료","\n■ 조치 : 블랙홀 유지 (24~48시간)")},
- {t:"+48h",i:24,h:"블랙홀 해제 알림 설정",d:"공격이 다시 올 수 있어서 24~48시간 뒤에 풉니다. 잊지 않도록 해제 예정 시각을 알림에 걸어 둡니다.",
-  box:`<div class="bl">내 업무 · 알림</div><ul class="check"><li>10/31 03:15 블랙홀 해제 예정</li><li>해제 전 트래픽 다시 확인</li><li>상위망 블랙홀도 함께 해제 요청</li><li class="x">시각이 지나면 "확인 필요"로 바뀌고 배지 숫자가 늘어남</li></ul>`}
-];
-let cur=0,ptimer=null;
-$("#pSteps").innerHTML=P.map((p,k)=>`<button data-k="${k}"><span class="n">${k+1}</span><span>${p.h}<small class="mono">${p.t}</small></span></button>`).join("");
-function show(k){
-  cur=(k+P.length)%P.length;const p=P[cur];
-  document.querySelectorAll("#pSteps button").forEach((b,j)=>b.className=j<cur?"done":j===cur?"on":"");
-  $("#pSt").textContent=`단계 ${cur+1} / ${P.length} · ${p.t}`;$("#pH").textContent=p.h;$("#pD").textContent=p.d;$("#pBox").innerHTML=p.box;
-  $("#pBar").style.width=((cur+1)/P.length*100)+"%";
-  const marks=[[8,"#e5534b","급증"]];if(cur>=5)marks.push([10,"#f0a63a","블랙홀"]);
-  chart($("#pChart"),{n:25,min:0,max:10,ticks:[0,4,8],xl:[[0,"02:30"],[8,"03:10"],[14,"03:40"],[24,"04:30"]],lines:[[3.6,"#5d6675","평소 3배"]],marks,
-    series:[{d:D.ddos.slice(0,p.i+1),c:"#2fb5a5",fill:"rgba(47,181,165,.1)"}],dot:p.i});
-}
-function play(on){clearInterval(ptimer);ptimer=null;$("#pPlay").textContent=on?"❚❚ 멈춤":"▶ 재생";if(on){ptimer=setInterval(()=>{if(cur===P.length-1)return play(false);show(cur+1)},3200)}}
-$("#pSteps").addEventListener("click",e=>{const b=e.target.closest("button");if(b){play(false);show(+b.dataset.k)}});
-$("#pPrev").onclick=()=>{play(false);show(cur-1)};$("#pNext").onclick=()=>{play(false);show(cur+1)};
-$("#pPlay").onclick=()=>{if(ptimer)play(false);else{if(cur===P.length-1)show(0);play(true)}};
-show(0);
-
-/* ---------- 크게 보기 ---------- */
-const CAP={"01-monitor":"관제 · 회선 15개 5분 그래프","02-room":"서버실 · 랙 온도와 장비 LED","03-room3d-slot":"서버실 3D","04-terminal":"장비 터미널 · 자주 쓰던 명령","05-event":"이벤트 대비 기록","06-monthly":"월간 자료","07b-sms-phone":"문자 전파 · 휴대폰 미리보기","10-live-linkdown":"업링크 회선 다운 시나리오","11-live-redundancy":"이중화 시나리오","12-design":"설계도","16-soar":"자동 대응 (규칙 기반, 사람 확인)"};
-document.addEventListener("click",e=>{const b=e.target.closest("[data-lb]");if(!b)return;$("#lbImg").src="img/"+b.dataset.lb+".jpg";$("#lbCap").textContent=CAP[b.dataset.lb]||"";$("#lb").classList.add("on")});
-$("#lb").onclick=()=>$("#lb").classList.remove("on");
-addEventListener("keydown",e=>{if(e.key==="Escape")$("#lb").classList.remove("on")});
-</script>
+<script src="app.js"></script>
 </body>
 </html>
