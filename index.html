@@ -87,10 +87,11 @@ img{max-width:100%}
 .kpi .k{margin-top:12px;font-weight:600;font-size:15px}
 .kpi .d{font-size:13px;color:var(--ds)}
 section{padding:112px 0 0}
-.sh{margin-bottom:40px;max-width:760px}
+.sh{margin-bottom:40px}
 .sh .no{font-size:13px;font-weight:700;color:var(--mute);letter-spacing:.08em}
 .sh h2{font-size:36px;letter-spacing:-.03em;margin:8px 0 10px;font-weight:800;line-height:1.25}
 .sh p{margin:0;color:var(--sub);font-size:16px}
+.sh p span{display:block}
 .dark .sh p{color:var(--ds)}
 .mon{background:#0c1116;border:1px solid #26323d;border-radius:12px;color:#d6dee6;overflow:hidden;position:relative}
 .mon.alarm{animation:monAlarm 1s 4}
@@ -183,7 +184,7 @@ section{padding:112px 0 0}
 .ev .body{padding-bottom:76px;min-width:0}
 .ev:last-child .body{padding-bottom:0}
 .ev h3{font-size:25px;letter-spacing:-.025em;margin:20px 0 6px;line-height:1.35}
-.ev .why{color:var(--sub);margin:0 0 22px;max-width:680px}
+.ev .why{color:var(--sub);margin:0 0 22px}
 .panel2{display:grid;grid-template-columns:1.25fr 1fr;gap:20px}
 .viz{background:var(--d1);border-radius:12px;padding:16px 16px 10px;color:var(--dt)}
 .viz .vt{display:flex;justify-content:space-between;font-size:12px;color:var(--ds);margin-bottom:4px}
@@ -284,6 +285,16 @@ section{padding:112px 0 0}
 .cheat button span{display:block;font-size:12.5px;color:var(--sub)}
 .cheat button.danger code{color:#c2382f}
 .pnote{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:13.5px;color:var(--sub)}
+.story{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.st-row{display:grid;grid-template-columns:56px 1.1fr 1.4fr .85fr;gap:24px;padding:22px 24px;border-top:1px solid var(--line);align-items:start}
+.st-row:first-child{border-top:0;background:#faf9f5;padding:12px 24px;font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.04em}
+.st-row .n{font-size:28px;font-weight:800;color:#c9c5b8;line-height:1;letter-spacing:-.03em}
+.st-row h4{margin:0;font-size:17px;letter-spacing:-.01em;line-height:1.45}
+.st-row p{margin:0;font-size:14.5px;color:var(--sub)}
+.st-row .r b{display:block;font-size:19px;color:#1d8a7d;letter-spacing:-.02em;line-height:1.3}
+.st-row .r span{font-size:13px;color:var(--sub)}
+.st-next{display:flex;gap:16px;align-items:baseline;margin-top:16px;padding:16px 20px;border:1px dashed #cfcab9;border-radius:12px;font-size:14.5px;color:var(--sub)}
+.st-next b{color:var(--ink);white-space:nowrap}
 .flow{display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .flow>div{padding:22px 20px;position:relative}
 .flow>div+div{border-left:1px solid var(--line)}
@@ -306,9 +317,10 @@ section{padding:112px 0 0}
 .honest h3 i{width:10px;height:10px;border-radius:50%}
 .honest ul{margin:0;padding-left:18px;color:var(--sub)}
 .honest li{margin-bottom:6px}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding:96px 0}
+.about{display:grid;grid-template-columns:1.5fr 1fr;gap:56px;padding:96px 0}
 .about h2{font-size:44px;margin:8px 0 16px;letter-spacing:-.03em;line-height:1.2}
-.about p{color:var(--ds);margin:0 0 28px;font-size:16.5px;max-width:480px}
+.about p{color:var(--ds);margin:0 0 28px;font-size:16px}
+.about p span{display:block;margin-top:8px}
 .tl{border-left:2px solid var(--dl);padding-left:24px;margin-top:8px}
 .tl>div{position:relative;padding-bottom:28px}
 .tl>div:last-child{padding-bottom:0}
@@ -351,6 +363,7 @@ section{padding:112px 0 0}
   .p-steps button>span:last-child{display:none}
   .others{grid-template-columns:1fr}
   .cmp.three{grid-template-columns:1fr}
+  .st-row{grid-template-columns:40px 1fr;gap:6px 14px}.st-row:first-child{display:none}.st-row>*:nth-child(n+3){grid-column:2}.st-next{flex-direction:column;gap:4px}
   .flow{grid-template-columns:1fr}.flow>div+div{border-left:0;border-top:1px solid var(--line)}.flow>div+div::before{display:none}
   .top nav{display:none}.top .open{margin-left:auto}
   .wrap{padding:0 16px}
@@ -365,7 +378,7 @@ section{padding:112px 0 0}
 <body>
 <header class="top" id="top"><div class="wrap">
   <a class="logo" href="#">안은호</a>
-  <nav><a href="#monitor">관제 보기</a><a href="#scenario">DDoS 대응</a><a href="#how">만든 방식</a><a href="#before-after">고민</a><a href="#about">소개</a></nav>
+  <nav><a href="#monitor">관제 보기</a><a href="#scenario">장애 대응</a><a href="#how">만든 방식</a><a href="#story">고민</a><a href="#about">소개</a></nav>
   <a class="open" href="https://traffic-event-prep.vercel.app/#monitor" target="_blank" rel="noopener">트래픽 관제 사이트</a>
 </div></header>
 
@@ -399,7 +412,7 @@ section{padding:112px 0 0}
 <main>
 <div class="wrap">
 <section id="monitor">
-  <div class="sh"><div class="no">01 · 관제 보기</div><h2>그래프가 이렇게 움직이면<br>알림이 먼저 옵니다</h2><p>사이트의 관제 화면을 그대로 옮겼습니다. 상황을 고르면 가상 시계가 흐르고, 장애가 생기면 그 회선이 빨갛게 깜빡이면서 알림이 뜹니다. 그래프 위에 마우스를 올리면 시각과 IN·OUT 값이 보입니다.</p></div>
+  <div class="sh"><div class="no">01 · 관제 보기</div><h2>그래프의 이상이 탐지되면 사람이 알 수 있게 알림을 줍니다</h2><p><span>사이트의 관제 화면을 그대로 옮겼습니다. 상황을 고르면 가상 시계가 흐르고, 장애가 생기면 그 회선이 빨갛게 깜빡이면서 알림이 뜹니다.</span><span>그래프 위에 마우스를 올리면 시각과 IN·OUT 값이 보입니다.</span></p></div>
   <div class="mon" id="mon">
     <div class="m-bar">
       <span class="ttl">백본 트래픽 관제</span><span class="vt">가상 데이터</span><span class="siren">장애 발생</span>
@@ -428,7 +441,7 @@ section{padding:112px 0 0}
 </section>
 
 <section id="before-after">
-  <div class="sh"><div class="no">02 · 전후 비교</div><h2>현장에서 불편했던 5가지를<br>이렇게 바꿨습니다</h2><p>왼쪽은 실제로 하던 방식, 오른쪽은 사이트에서 바꾼 방식입니다.</p></div>
+  <div class="sh"><div class="no">02 · 전후 비교</div><h2>실무에서 불편했던 부분들을 이렇게 바꿨습니다</h2><p>왼쪽은 실제로 하던 방식, 오른쪽은 사이트에서 바꾼 방식입니다.</p></div>
   <div class="ba-table">
     <div class="ba-row"><div>업무</div><div>전에는</div><div>지금은</div><div>달라진 점</div></div>
     <div class="ba-row"><div class="task">회선 그래프 감시<small>회선 15개 · 5분 간격</small></div><div class="b">하나씩 눈으로 보고, 경기 때문에 오른 건지 일정표를 따로 확인</div><div class="a">80% 넘으면 경고, 경기 시간과 겹치면 따로 묶음</div><div class="gain">11 → 3건<small>확인해야 할 알림</small></div></div>
@@ -440,7 +453,7 @@ section{padding:112px 0 0}
 </section>
 
 <section id="shift">
-  <div class="sh"><div class="no">03 · 관제 중에 생기는 일</div><h2>실제로 겪는 상황을<br>날짜와 시각으로 정리했습니다</h2><p>모든 그래프는 사이트에 들어 있는 가상 데이터로 그렸습니다.</p></div>
+  <div class="sh"><div class="no">03 · 관제 중에 생기는 일</div><h2>실제로 겪는 상황을 날짜와 시각으로 정리했습니다</h2><p>모든 그래프는 사이트에 들어 있는 가상 데이터로 그렸습니다.</p></div>
   <div class="tline">
     <div class="ev">
       <div class="when"><small>주간 · 월간 요청</small><b>09:00</b></div><div class="rail"><i></i></div>
@@ -566,7 +579,7 @@ section{padding:112px 0 0}
 
 <div class="wrap">
 <section id="practice">
-  <div class="sh"><div class="no">05 · 터미널 연습</div><h2>운영 장비에 치기 전에,<br>여기서 먼저 쳐 볼 수 있습니다</h2><p>사이트의 연습 모드를 옮겼습니다. 제조사를 고르고 명령을 입력하거나 오른쪽 목록을 눌러 보세요. 출력은 모두 가상이고, 위험한 명령은 실행되지 않고 실제 장비라면 어떻게 되는지 알려 줍니다.</p></div>
+  <div class="sh"><div class="no">05 · 터미널 연습</div><h2>실제 가동 중인 운영 장비에 치기 전에, 여기서 먼저 연습해 볼 수 있습니다</h2><p><span>사이트의 연습 모드를 옮겼습니다. 제조사를 고르고 명령을 입력하거나 오른쪽 목록을 눌러 보세요.</span><span>출력은 모두 가상이고, 위험한 명령은 실행되지 않고 실제 장비라면 어떻게 되는지 알려 줍니다.</span></p></div>
   <div class="prac">
     <div class="tw">
       <div class="tw-top"><button class="vb" data-v="juniper">Juniper</button><button class="vb" data-v="cisco">Cisco</button><button class="vb" data-v="huawei">Huawei</button><span class="dv mono" id="tDev"></span></div>
@@ -579,8 +592,21 @@ section{padding:112px 0 0}
   <div class="pnote"><span>· 친 명령은 저장하지 않습니다</span><span>· 오타를 치면 비슷한 명령을 알려 줍니다</span><span>· 실제 장비와 출력 형식·숫자가 다를 수 있습니다</span></div>
 </section>
 
+<section id="story">
+  <div class="sh"><div class="no">06 · 고민</div><h2>이 사이트를 만들면서 부딪힌 문제와 푼 방법</h2><p>막혔던 지점마다 무엇을 바꿨고, 그 결과가 어땠는지 정리했습니다.</p></div>
+  <div class="story">
+    <div class="st-row"><div></div><div>어려웠던 점</div><div>이렇게 풀었습니다</div><div>결과</div></div>
+    <div class="st-row"><div class="n">01</div><h4>실제 데이터를 쓸 수 없었습니다</h4><p>회사 자료와 고객사 정보는 가져올 수 없어서, 기억하는 업무 흐름으로 가상 데이터 생성기를 만들었습니다. 이벤트는 실제 아시안게임 일정에 맞췄고, 실행할 때마다 같은 값이 나오게 고정했습니다.</p><div class="r"><b>53일 · 약 93만 행</b><span>회선 15개 · 랙 46개 · 장비 120대</span></div></div>
+    <div class="st-row"><div class="n">02</div><h4>탐지가 맞는지 증명할 방법이 없었습니다</h4><p>데이터에 장애를 일부러 심어 정답표를 만들고, 사이트의 탐지를 파이썬으로 따로 다시 계산해 결과가 같은지 비교했습니다. 79.9%와 80.0%처럼 기준 바로 위·아래도 시험합니다.</p><div class="r"><b>4건 중 4건 탐지</b><span>없는 장애를 잡은 경우 0건</span></div></div>
+    <div class="st-row"><div class="n">03</div><h4>경기 때마다 알림이 쏟아졌습니다</h4><p>현장에서도 경기 시간에는 경고가 몰려서 진짜 장애가 묻혔습니다. 경기 일정과 겹치는 80% 경고는 ‘경기 겹침’으로 따로 묶어, 확인해야 할 알림만 남겼습니다.</p><div class="r"><b>11 → 3건</b><span>확인해야 할 알림</span></div></div>
+    <div class="st-row"><div class="n">04</div><h4>자동 대응이 위험한 일까지 혼자 했습니다</h4><p>처음에는 규칙대로 차단까지 자동으로 진행됐습니다. 차단·설정 변경·외부 요청·현장 교체·문자 발송은 명령, 근거, 영향, 되돌리는 방법을 보여 주고 근무자가 승인해야만 실행되게 바꿨습니다.</p><div class="r"><b>위험 작업 5종 사람 확인</b><span>기한이 지나도 자동 실행 안 함 · 감사 기록</span></div></div>
+    <div class="st-row"><div class="n">05</div><h4>장비 출력과 용어가 정확하지 않았습니다</h4><p>업무 메모를 일반화해서 명령 순서를 만들고, 광 신호 정상 범위와 블랙홀 표준값(RFC 7999)은 자료로 확인했습니다. 한때 바꿨던 ‘블랙셧다운’ 표기도 업계 표준인 ‘블랙홀’로 되돌렸습니다.</p><div class="r"><b>3개 제조사 명령 연습</b><span>가정한 부분은 따로 표시</span></div></div>
+  </div>
+  <div class="st-next"><b>남은 과제</b><span>지금 정답표 데이터는 잡음이 적어서 탐지 기준이 느슨해도 통과합니다. 완만한 감소나 짧은 하락처럼 애매한 사례를 추가해 기준을 더 다듬을 계획입니다.</span></div>
+</section>
+
 <section id="how">
-  <div class="sh"><div class="no">06 · 만든 방식과 검증</div><h2>정말 잡히는지,<br>정답표를 만들어 확인했습니다</h2><p>데이터에 일부러 장애를 심어 두고, 사이트가 그걸 찾아내는지 매번 시험합니다.</p></div>
+  <div class="sh"><div class="no">07 · 만든 방식과 검증</div><h2>정말 잡히는지, 정답표를 만들어 매번 확인했습니다</h2><p>데이터에 일부러 장애를 심어 두고, 사이트가 그걸 찾아내는지 매번 시험합니다.</p></div>
   <div class="flow">
     <div><div class="s">1</div><b>가상 데이터</b><p>53일치 5분 데이터. 평소 곡선 + 경기 8개 + 급증·급감·온도 이상을 심음. <code>gen_data.py</code></p></div>
     <div><div class="s">2</div><b>탐지 규칙</b><p>80% 경고, 평소의 3배 급증, in·out 동시 급감, 온도 기준. <code>lib.js</code></p></div>
@@ -607,7 +633,7 @@ section{padding:112px 0 0}
 </section>
 
 <section>
-  <div class="sh"><div class="no">07 · 직접 겪은 것과 가정한 것</div><h2>모든 데이터는 가상입니다</h2><p>실제 회사·고객사 자료는 쓰지 않았습니다. 센터 이름은 지명만 빌렸습니다.</p></div>
+  <div class="sh"><div class="no">08 · 직접 겪은 것과 가정한 것</div><h2>모든 데이터는 가상입니다</h2><p>실제 회사·고객사 자료는 쓰지 않았습니다. 센터 이름은 지명만 빌렸습니다.</p></div>
   <div class="honest">
     <div><h3><i style="background:var(--teal)"></i>직접 겪은 것</h3><ul>
       <li>5분 간격 트래픽 그래프 확인</li><li>고객사 트래픽 자료 전달</li><li>서버실 온도 체크, 장비 불빛 육안점검</li>
@@ -623,9 +649,9 @@ section{padding:112px 0 0}
 <div class="dark" id="about" style="margin-top:112px">
 <div class="wrap about">
   <div>
-    <div class="sh" style="margin:0"><div class="no">08 · 소개</div></div>
+    <div class="sh" style="margin:0"><div class="no">09 · 소개</div></div>
     <h2>안은호</h2>
-    <p>SK브로드밴드 IDC DC운영팀에서 2년 3개월 동안 관제 업무를 맡았습니다. 반복된 일을 줄여 장애를 더 빠르게 해소할 수 있는 방법을 찾고 있습니다.</p>
+    <p>SK브로드밴드 IDC DC운영팀에서 2년 3개월 동안 관제 업무를 맡았습니다.<span>매뉴얼대로 반복하던 일을 자동화해, 장애를 더 빨리 알아차리고 더 빨리 해소하는 방법을 찾고 있습니다.</span></p>
     <dl class="contact">
       <dt>이메일</dt><dd><a href="mailto:ddho0216@gmail.com">ddho0216@gmail.com</a></dd>
       <dt>GitHub</dt><dd><a href="https://github.com/ddho0216">github.com/ddho0216</a></dd>

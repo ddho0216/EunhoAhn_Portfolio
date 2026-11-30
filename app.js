@@ -46,7 +46,7 @@ function drawLink(box,tip,root,l,t,o){
   let g=`<defs><clipPath id="${id}"><rect x="${L}" y="0" width="${w-L-R}" height="${h}"/></clipPath><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e5a93d" stop-opacity=".28"/><stop offset="1" stop-color="#e5a93d" stop-opacity="0"/></linearGradient></defs>`;
   for(let k=0;k<=4;k++){const v=ymax*k/4,y=Y(v);g+=`<line x1="${L}" x2="${w-R}" y1="${y}" y2="${y}" stroke="#1f2a33"/><text x="${L-5}" y="${y+4}" text-anchor="end" font-size="10" fill="#7b8a98">${Number.isInteger(v)?v:v.toFixed(1)}</text>`}
   g+=`<g clip-path="url(#${id})">`;
-  for(let i=Math.ceil(s);i<=t;i++){if(i%3)continue;g+=`<text x="${X(i)}" y="${h-5}" text-anchor="middle" font-size="10" fill="#7b8a98">${hmOf(o.t0,i)}</text>`}
+  for(let i=Math.ceil(s);i<=t;i++){if(i%3||X(i)<L+16||X(i)>w-R-16)continue;g+=`<text x="${X(i)}" y="${h-5}" text-anchor="middle" font-size="10" fill="#7b8a98">${hmOf(o.t0,i)}</text>`}
   const ev=o.ev;if(ev&&ev.b>=s&&ev.a<=t){const x1=X(Math.max(ev.a,s)),x2=X(Math.min(ev.b,t));g+=`<rect x="${x1}" y="${T}" width="${Math.max(2,x2-x1)}" height="${h-T-B}" fill="#6ea8d9" opacity=".09"/><text x="${x1+4}" y="${T+11}" font-size="10" fill="#6ea8d9">${ev.name}</text>`}
   const wl=l.cap*.8;if(wl<=ymax)g+=`<line x1="${L}" x2="${w-R}" y1="${Y(wl)}" y2="${Y(wl)}" stroke="#e5604d" stroke-dasharray="4 3" opacity=".85"/><text x="${w-R-2}" y="${Y(wl)-3}" text-anchor="end" font-size="10" fill="#e5604d">80%</text>`;
   const po=pts(l.out),pi=pts(l.in);
