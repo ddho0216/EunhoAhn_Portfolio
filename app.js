@@ -629,3 +629,43 @@ document.getElementById("pdfBtn").addEventListener("click",()=>{document.querySe
   const el=$("#scPrint");if(!el)return;
   el.innerHTML=Object.keys(SC).filter(k=>SC[k].img).map(k=>{const s=SC[k];return `<div class="sp"><div class="sp-h">${s.name}</div><table class="ptbl"><tr><th>시각</th><th>단계</th><th>누가</th><th>내용</th></tr>${s.steps.map(p=>`<tr><td class="mono">${p.t}</td><td><b>${p.h}</b></td><td>${WHO[p.w||"a"][1]}</td><td>${p.d}</td></tr>`).join("")}</table></div>`}).join("");
 })();
+
+/* ---------- 발표 모드: 사이트 내용을 한 화면에 한 장씩 (← → · Space · Esc) ---------- */
+(function present(){
+  const stage=$("#stage"),slide=$("#stSlide");
+  const q=s=>document.querySelector(s),evs=()=>[...document.querySelectorAll("#shift .ev")];
+  const SL=[
+    {t:"표지",dark:1,n:()=>[q(".hero")]},
+    {t:"01 · 관제 보기",n:()=>[q("#monitor .sh"),q("#mon")]},
+    {t:"01 · 장비의 이상이 화면까지 오는 길",n:()=>[q(".flow1")]},
+    {t:"02 · 전후 비교",n:()=>[q("#before-after")]},
+    {t:"03 · 09:00 고객사 자료 요청",lab:"03 · 관제 중에 생기는 일",n:()=>[evs()[0]]},
+    {t:"03 · 14:20 회선 Down",lab:"03 · 관제 중에 생기는 일",n:()=>[evs()[1]]},
+    {t:"03 · 15:10 온도 상승",lab:"03 · 관제 중에 생기는 일",n:()=>[evs()[2]]},
+    {t:"03 · 19:30 축구 결승 분산",lab:"03 · 관제 중에 생기는 일",n:()=>[evs()[3]]},
+    {t:"04 · 장애 시나리오",dark:1,n:()=>[q("#scenario")]},
+    {t:"05 · 터미널 연습",n:()=>[q("#practice")]},
+    {t:"06 · 고민",n:()=>[q("#story")]},
+    {t:"07 · 소개",dark:1,n:()=>[q(".about")]}];
+  let cur=0,moved=[],ro=null,on=false;
+  function putBack(){moved.forEach(([node,ph])=>{ph.parentNode.insertBefore(node,ph);ph.remove()});moved=[];slide.innerHTML=""}
+  function fit(){const v=stage.querySelector(".st-view"),W=v.clientWidth,H=v.clientHeight;slide.style.transform="none";const h=slide.scrollHeight,w=1240;const k=Math.min(W/w,H/h,1.6);slide.style.transform=`scale(${k})`}
+  function show(i){
+    putBack();cur=(i+SL.length)%SL.length;const d=SL[cur];
+    stage.classList.toggle("dark",!!d.dark);slide.classList.toggle("dark",!!d.dark);
+    if(d.lab){const l=document.createElement("div");l.className="st-label";l.textContent=d.lab;slide.appendChild(l)}
+    d.n().filter(Boolean).forEach(node=>{const ph=document.createComment("pres");node.parentNode.insertBefore(ph,node);slide.appendChild(node);moved.push([node,ph])});
+    $("#stT").innerHTML=`<b>${cur+1} / ${SL.length}</b>${d.t}`;
+    $("#stDots").innerHTML=SL.map((_,k)=>`<i class="${k===cur?"on":""}" data-k="${k}" title="${SL[k].t}"></i>`).join("");
+    requestAnimationFrame(()=>{fit();setTimeout(fit,300)});
+  }
+  function start(){on=true;document.body.classList.add("presenting");show(0);ro=new ResizeObserver(()=>fit());ro.observe(slide);addEventListener("resize",fit)}
+  function end(){on=false;putBack();document.body.classList.remove("presenting");ro&&ro.disconnect();removeEventListener("resize",fit);if(document.fullscreenElement)document.exitFullscreen()}
+  $("#presBtn").onclick=start;$("#stEnd").onclick=end;$("#stPrev").onclick=()=>show(cur-1);$("#stNext").onclick=()=>show(cur+1);
+  $("#stFull").onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
+  $("#stDots").addEventListener("click",e=>{const d=e.target.closest("[data-k]");if(d)show(+d.dataset.k)});
+  addEventListener("keydown",e=>{if(!on)return;if(e.target.matches("input,textarea"))return;
+    if(e.key==="ArrowRight"||e.key==="PageDown"||e.key===" "){e.preventDefault();show(cur+1)}
+    else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();show(cur-1)}
+    else if(e.key==="Escape"&&!document.querySelector("#case.on")){end()}});
+})();

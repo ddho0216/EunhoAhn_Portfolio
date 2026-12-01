@@ -720,6 +720,29 @@ section{padding:112px 0 0}
 .tflow svg{display:block;width:100%;height:auto}
 .tflow .flowp{fill:none;stroke-linecap:round;stroke-dasharray:2 12;animation:flowDash .8s linear infinite;transition:stroke-width .7s,stroke .4s}
 @keyframes flowDash{to{stroke-dashoffset:-14}}
+/* 발표 모드 */
+.top .pres{border-color:var(--amber);color:var(--amber)}
+.top .pres:hover{background:var(--amber);color:#1a1205}
+body.presenting{overflow:hidden}
+#stage{display:none;position:fixed;inset:0;z-index:200;background:var(--bg);overflow:hidden}
+body.presenting #stage{display:block}
+#stage.dark{background:var(--d0);color:var(--dt)}
+.st-view{position:absolute;inset:0 0 64px 0;display:flex;justify-content:center;align-items:flex-start;overflow:hidden}
+.st-slide{width:1240px;flex:none;transform-origin:top center;padding:28px 40px 20px}
+.st-slide>section,.st-slide>.hero,.st-slide>.about{padding-top:0!important}
+.st-slide .hero{padding-top:20px!important}
+.st-label{font-size:13px;font-weight:700;color:var(--mute);letter-spacing:.08em;margin-bottom:10px}
+.st-bar{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;gap:10px;padding:0 20px;background:rgba(11,14,19,.94);color:#e6e9ef;border-top:1px solid #273040}
+.st-bar button{background:#1a212c;color:#e6e9ef;border:1px solid #273040;border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer}
+.st-bar button:hover{border-color:#97a0ae}
+.st-bar button.go{background:var(--amber);border-color:var(--amber);color:#1a1205;font-weight:700}
+.st-bar .st-t{font-size:14px;color:#97a0ae;min-width:280px}
+.st-bar .st-t b{color:#fff;margin-right:8px;font-variant-numeric:tabular-nums}
+.st-bar .st-dots{display:flex;gap:5px;flex:1;justify-content:center}
+.st-bar .st-dots i{width:8px;height:8px;border-radius:50%;background:#3a4452;cursor:pointer}
+.st-bar .st-dots i.on{background:var(--amber);width:22px;border-radius:4px}
+.st-bar .sp{flex:0}
+@media print{#stage{display:none!important}}
 /* 인쇄 전용 */
 .print-only{display:none}
 @media (max-width:900px){
@@ -850,7 +873,7 @@ section{padding:112px 0 0}
 <header class="top" id="top"><div class="wrap">
   <a class="logo" href="#"><img src="logo.svg" alt="" width="26" height="26">안은호 · IDC 트래픽 관제</a>
   <nav><a href="#monitor">관제 보기</a><a href="#scenario">장애 대응</a><a href="#practice">터미널 연습</a><a href="#story">고민</a><a href="#about">소개</a></nav>
-  <button class="pdf" id="pdfBtn" type="button" title="인쇄 창에서 ‘PDF로 저장’을 고르면 파일로 받을 수 있습니다">PDF로 받기</button><a class="open" href="https://traffic-event-prep.vercel.app/#monitor" target="_blank" rel="noopener">트래픽 관제 사이트</a>
+  <button class="pdf pres" id="presBtn" type="button" title="한 화면에 한 장씩 넘기며 발표합니다 (← → 키로 이동, Esc로 끝내기)">▶ 발표 모드</button><button class="pdf" id="pdfBtn" type="button" title="인쇄 창에서 ‘PDF로 저장’을 고르면 파일로 받을 수 있습니다">PDF로 받기</button><a class="open" href="https://traffic-event-prep.vercel.app/#monitor" target="_blank" rel="noopener">트래픽 관제 사이트</a>
 </div></header>
 
 <div class="dark">
@@ -1140,9 +1163,10 @@ section{padding:112px 0 0}
     </div>
   </div>
 </div>
-<div class="wrap foot">© 안은호 · IDC 트래픽 관제 포트폴리오 · v2.4</div>
+<div class="wrap foot">© 안은호 · IDC 트래픽 관제 포트폴리오 · v2.5</div>
 </div>
 
+<div id="stage"><div class="st-view"><div class="st-slide" id="stSlide"></div></div><div class="st-bar"><button id="stPrev">◀ 이전</button><div class="st-t" id="stT"></div><div class="st-dots" id="stDots"></div><button id="stFull">전체 화면</button><button class="go" id="stNext">다음 ▶</button><button id="stEnd">끝내기 ✕</button></div></div>
 <div class="lb" id="lb"><div><img id="lbImg" alt=""><p id="lbCap"></p></div></div>
 <div class="case" id="case"><div class="case-in"><div class="case-h"><span class="sev" id="cSev">긴급</span><h3 id="cTitle"></h3><button class="x" id="cX">닫기 ✕</button></div><div id="cBody"></div></div></div>
 <script src="app.js"></script>
