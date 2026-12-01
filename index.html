@@ -30,6 +30,8 @@ img{max-width:100%}
 .top .logo{font-weight:800;font-size:18px;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:10px}
 .top nav{display:flex;gap:24px;margin-left:auto;font-size:14.5px;color:var(--ds)}
 .top nav a{text-decoration:none}.top nav a:hover{color:#fff}
+.top .pdf{font:inherit;font-size:14px;font-weight:600;padding:6px 14px;border-radius:999px;background:transparent;color:var(--dt);border:1px solid #4a5462;cursor:pointer;white-space:nowrap}
+.top .pdf:hover{border-color:var(--dt)}
 .top .open{font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;background:var(--dt);color:var(--d0);text-decoration:none;white-space:nowrap}
 .dark{background:var(--d0);color:var(--dt)}
 .hero{padding:124px 0 0;overflow:hidden}
@@ -115,6 +117,12 @@ section{padding:112px 0 0}
 .m-ctl .lab{font-size:13px;color:#7b8a98;margin-right:2px}
 .pill{background:#121820;color:#d6dee6;border:1px solid #26323d;border-radius:999px;padding:6px 13px;font:inherit;font-size:13px;cursor:pointer}
 .pill.on{background:#1b2f46;border-color:#3d6a99;color:#fff;font-weight:600}
+.pill.pick{display:inline-flex;align-items:center;gap:7px;border-color:#3a4a5a;padding:7px 14px;transition:background .2s,border-color .2s,transform .15s}
+.pill.pick i{font-style:normal;font-size:10px;color:var(--amber)}
+.pill.pick:hover{border-color:var(--amber);transform:translateY(-1px)}
+.pill.pick.on{background:var(--amber);border-color:var(--amber);color:#1a1205}
+.pill.pick.on i{color:#1a1205}
+.m-ctl .lab{color:var(--amber);font-weight:600}
 .m-ctl .sp{flex:1}
 .m-ctl select{background:#121820;color:#d6dee6;border:1px solid #26323d;border-radius:999px;padding:6px 10px;font:inherit;font-size:13px}
 .m-hint{padding:8px 16px 0;font-size:12px;color:#7b8a98}
@@ -342,7 +350,8 @@ section{padding:112px 0 0}
 .m-note button{all:unset;cursor:pointer;display:block;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;transition:border-color .2s,transform .2s}
 .m-note button:hover{border-color:var(--ink);transform:translateY(-2px)}
 .m-note button b{display:flex;align-items:center;font-size:15px;margin-bottom:4px}
-.m-note button b em{margin-left:auto;font-style:normal;font-size:12.5px;font-weight:600;color:var(--sub)}
+.m-note button b em{margin-left:auto;font-style:normal;font-size:12px;font-weight:700;color:#fff;background:var(--ink);border-radius:999px;padding:3px 10px;transition:background .2s}
+.m-note button:hover b em{background:var(--amber);color:#1a1205}
 .m-note button b i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
 .m-note button span{font-size:14px;color:var(--sub)}
 /* 처리 창 (팝업) */
@@ -549,6 +558,16 @@ section{padding:112px 0 0}
   .toasts{top:auto;bottom:12px}
   .tw,.cheat{height:440px}
 }
+@media print{
+  @page{size:A4 landscape;margin:10mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .top{position:static}.top nav,.top .pdf,.top .open,.case,.lb,.toasts{display:none!important}
+  section{padding-top:36px}
+  .hero{padding-top:30px}
+  .kpis,.mon,.m-note,.ba-view,.ba-list,.ev,.mailbox,.panel2,.evsim,.player,.others,.prac,.story,.st-next,.src>div,.honest>div,.about>div{break-inside:avoid}
+  .sh{break-after:avoid}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -556,7 +575,7 @@ section{padding:112px 0 0}
 <header class="top" id="top"><div class="wrap">
   <a class="logo" href="#"><img src="logo.svg" alt="" width="26" height="26">안은호 · IDC 트래픽 관제</a>
   <nav><a href="#monitor">관제 보기</a><a href="#scenario">장애 대응</a><a href="#practice">터미널 연습</a><a href="#story">고민</a><a href="#about">소개</a></nav>
-  <a class="open" href="https://traffic-event-prep.vercel.app/#monitor" target="_blank" rel="noopener">트래픽 관제 사이트</a>
+  <button class="pdf" id="pdfBtn" type="button" title="인쇄 창에서 ‘PDF로 저장’을 고르면 파일로 받을 수 있습니다">PDF로 받기</button><a class="open" href="https://traffic-event-prep.vercel.app/#monitor" target="_blank" rel="noopener">트래픽 관제 사이트</a>
 </div></header>
 
 <div class="dark">
@@ -579,7 +598,7 @@ section{padding:112px 0 0}
   </div>
   <div class="kpis">
     <div class="kpi"><div class="v"><s>20분</s><span class="ar">→</span><em>3분</em></div><div class="k">DDoS 조치부터 결과 기록까지</div><div class="d">알림 확인 · 차단 · 전파 문자 · 기록 저장</div></div>
-    <div class="kpi"><div class="v"><span data-count="120">0</span><small>대</small></div><div class="k">가상 장비 · 46랙 · 4센터</div><div class="d">Juniper · Cisco · Huawei 명령 연습</div></div>
+    <div class="kpi"><div class="v"><span data-count="120">0</span><small>대</small></div><div class="k">장비 · 46랙 · 4센터 구현</div><div class="d">Juniper · Cisco · Huawei 명령 연습</div></div>
     <div class="kpi"><div class="v"><span data-count="4">0</span><small>종</small></div><div class="k">직접 대응해 볼 수 있는 장애</div><div class="d">DDoS · 회선 다운(원인 3가지) · 급감 · 이중화</div></div>
     <div class="kpi"><div class="v"><s>30분</s><span class="ar">→</span><em>5분</em></div><div class="k">고객사 자료 요청 대응</div><div class="d">회선별 CSV · 요약표 · 메일 초안</div></div>
   </div>
@@ -589,18 +608,18 @@ section{padding:112px 0 0}
 <main>
 <div class="wrap">
 <section id="monitor">
-  <div class="sh"><div class="no">01 · 관제 보기</div><h2>그래프의 이상이 탐지되면 사람이 알 수 있게 알림을 줍니다</h2><p><span>사이트의 관제 화면을 그대로 옮겼습니다. 상황을 고르면 가상 시계가 흐르고, 장애가 생기면 그 회선이 빨갛게 깜빡이면서 알림이 뜹니다.</span><span>그래프 위에 마우스를 올리면 시각과 IN·OUT 값이 보입니다.</span></p></div>
+  <div class="sh"><div class="no">01 · 관제 보기</div><h2>그래프의 이상이 탐지되면 사람이 알 수 있게 알림을 줍니다</h2><p><span>제가 만든 관제 화면을 그대로 옮겼습니다. 날짜별 상황 버튼을 누르면 그날 트래픽이 흘러가고, 장애가 생기는 순간 회선이 빨갛게 깜빡이며 알림이 뜹니다.</span><span>그래프에 마우스를 올리면 그 시각의 IN·OUT 값이 보입니다.</span></p></div>
   <div class="mon" id="mon">
     <div class="m-bar">
-      <span class="ttl">백본 트래픽 관제</span><span class="vt">가상 데이터</span><span class="siren">장애 발생</span>
-      <span class="clk mono"><span>가상 시각</span><b id="mClock">--</b></span>
+      <span class="ttl">백본 트래픽 관제</span><span class="siren">장애 발생</span>
+      <span class="clk mono"><span>시각</span><b id="mClock">--</b></span>
       <div class="bell" id="mBell" title="알림"><svg viewBox="0 0 24 24" fill="none" stroke="#d6dee6" stroke-width="1.8"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><b id="mBadge">0</b></div>
     </div>
     <div class="m-ctl">
-      <span class="lab">상황</span>
-      <button class="pill" data-s="ddos">새벽 DDoS · 10/29</button>
-      <button class="pill" data-s="drop">회선 급감 · 10/21</button>
-      <button class="pill" data-s="final">축구 결승 · 10/03</button>
+      <span class="lab">눌러서 상황 바꾸기 →</span>
+      <button class="pill pick" data-s="final"><i>▶</i>축구 결승 · 10/03</button>
+      <button class="pill pick" data-s="drop"><i>▶</i>회선 급감 · 10/21</button>
+      <button class="pill pick" data-s="ddos"><i>▶</i>새벽 DDoS · 10/29</button>
       <span class="sp"></span>
       <button class="pill" id="mPlay">❚❚ 멈춤</button>
       <select id="mSpeed" aria-label="속도"><option value="900">보통</option><option value="450">빠르게</option><option value="1600">천천히</option></select>
@@ -611,9 +630,9 @@ section{padding:112px 0 0}
     <div class="toasts" id="mToasts"></div>
   </div>
   <div class="m-note">
-    <button data-case="ddos"><b><i style="background:var(--crit)"></i>급증<em>처리 과정 보기</em></b><span>어제 같은 시각보다 in이 3배 넘게 오르면 알림. 일정에 없는 새벽 급증은 DDoS를 먼저 의심합니다.</span></button>
-    <button data-case="link"><b><i style="background:var(--crit)"></i>급감<em>처리 과정 보기</em></b><span>in과 out이 함께 평소의 30% 밑으로 떨어지면 알림. 회선이나 장비 문제일 가능성이 큽니다.</span></button>
-    <button data-case="game"><b><i style="background:var(--blue)"></i>사용률 80%<em>처리 과정 보기</em></b><span>용량의 80%를 넘으면 경고. 경기 시간과 겹치면 ‘경기 겹침’으로 따로 묶어 진짜 장애와 구분합니다.</span></button>
+    <button data-case="ddos"><b><i style="background:var(--crit)"></i>급증<em>눌러서 처리 과정 보기 →</em></b><span>어제 같은 시각보다 in이 3배 넘게 오르면 알림. 일정에 없는 새벽 급증은 DDoS를 먼저 의심합니다.</span></button>
+    <button data-case="link"><b><i style="background:var(--crit)"></i>급감<em>눌러서 처리 과정 보기 →</em></b><span>in과 out이 함께 평소의 30% 밑으로 떨어지면 알림. 회선이나 장비 문제일 가능성이 큽니다.</span></button>
+    <button data-case="game"><b><i style="background:var(--blue)"></i>사용률 80%<em>눌러서 처리 과정 보기 →</em></b><span>용량의 80%를 넘으면 경고. 경기 시간과 겹치면 ‘경기 겹침’으로 따로 묶어 진짜 장애와 구분합니다.</span></button>
   </div>
 </section>
 
@@ -742,7 +761,7 @@ section{padding:112px 0 0}
 
 <div class="wrap">
 <section id="practice">
-  <div class="sh"><div class="no">05 · 터미널 연습</div><h2>실제 가동 중인 운영 장비에 치기 전에, 여기서 먼저 연습해 볼 수 있습니다</h2><p><span>사이트의 연습 모드를 옮겼습니다. 제조사를 고르고 명령을 입력하거나 오른쪽 목록을 눌러 보세요.</span><span>출력은 모두 가상이고, 위험한 명령은 실행되지 않고 실제 장비라면 어떻게 되는지 알려 줍니다.</span></p></div>
+  <div class="sh"><div class="no">05 · 터미널 연습</div><h2>실제 가동 중인 운영 장비에 치기 전에, 여기서 먼저 연습해 볼 수 있습니다</h2><p><span>사이트의 연습 모드를 옮겼습니다. 제조사를 고르고 명령을 입력하거나 오른쪽 목록을 눌러 보세요.</span><span>위험한 명령은 실행되지 않고, 실제 장비였다면 어떻게 되는지 알려 줍니다.</span></p></div>
   <div class="prac">
     <div class="tw">
       <div class="tw-top"><button class="vb" data-v="juniper">Juniper</button><button class="vb" data-v="cisco">Cisco</button><button class="vb" data-v="huawei">Huawei</button><span class="dv mono" id="tDev"></span></div>
@@ -759,7 +778,7 @@ section{padding:112px 0 0}
   <div class="sh"><div class="no">06 · 고민</div><h2>이 사이트를 만들면서 부딪힌 문제와 푼 방법</h2><p>막혔던 지점마다 무엇을 바꿨고, 그 결과가 어땠는지 정리했습니다.</p></div>
   <div class="story">
     <div class="st-row"><div></div><div>어려웠던 점</div><div>이렇게 풀었습니다</div><div>결과</div></div>
-    <div class="st-row"><div class="n">01</div><h4>실제 데이터를 쓸 수 없었습니다</h4><p>회사 자료와 고객사 정보는 가져올 수 없어서, 기억하는 업무 흐름으로 가상 데이터 생성기를 만들었습니다. 이벤트는 실제 아시안게임 일정에 맞췄고, 실행할 때마다 같은 값이 나오게 고정했습니다.</p><div class="r"><b>53일 · 약 93만 행</b><span>회선 15개 · 랙 46개 · 장비 120대</span></div></div>
+    <div class="st-row"><div class="n">01</div><h4>회사 데이터 없이 실무를 재현해야 했습니다</h4><p>기억하는 업무 흐름으로 데이터 생성기를 만들었습니다. 이벤트는 실제 아시안게임 일정에 맞췄고, 실행할 때마다 같은 값이 나오게 고정했습니다.</p><div class="r"><b>53일 · 약 93만 행</b><span>회선 15개 · 랙 46개 · 장비 120대</span></div></div>
     <div class="st-row"><div class="n">02</div><h4>탐지가 맞는지 증명할 방법이 없었습니다</h4><p>데이터에 장애를 일부러 심어 정답표를 만들고, 사이트의 탐지를 파이썬으로 따로 다시 계산해 결과가 같은지 비교했습니다. 79.9%와 80.0%처럼 기준 바로 위·아래도 시험합니다.</p><div class="r"><b>4건 중 4건 탐지</b><span>없는 장애를 잡은 경우 0건</span></div></div>
     <div class="st-row"><div class="n">03</div><h4>자동 대응이 위험한 일까지 혼자 했습니다</h4><p>처음에는 규칙대로 차단까지 자동으로 진행됐습니다. 차단·설정 변경·외부 요청·현장 교체·문자 발송은 명령, 근거, 영향, 되돌리는 방법을 보여 주고 근무자가 승인해야만 실행되게 바꿨습니다.</p><div class="r"><b>위험 작업 5종 사람 확인</b><span>기한이 지나도 자동 실행 안 함 · 감사 기록</span></div></div>
   </div>
@@ -767,14 +786,15 @@ section{padding:112px 0 0}
 </section>
 
 <section id="data">
-  <div class="sh"><div class="no">07 · 데이터 출처</div><h2>모든 데이터는 가상입니다. 실제 데이터를 쓸 수 없는 이유도 함께 적었습니다</h2><p>센터 이름은 지명만 빌렸고, 회선·장비·고객사·IP·장비 출력은 모두 제가 만든 값입니다.</p></div>
+  <div class="sh"><div class="no">07 · 데이터 출처</div><h2>실제 관제 데이터 대신 직접 만든 데이터를 썼습니다</h2><p>센터 이름은 지명만 빌렸고, 회선·장비·고객사·IP는 제가 만든 값입니다.</p></div>
   <div class="src">
     <div class="src-why">
-      <h3>왜 가상 데이터인가</h3>
+      <h3>실제 데이터를 쓸 수 없는 이유</h3>
       <ol>
         <li><b>고객사 정보가 들어 있습니다.</b> 회선별 트래픽에는 어느 고객사가 언제 얼마나 쓰는지가 그대로 드러납니다. 고객 계약 정보라 회사 밖으로 가져올 수 없습니다.</li>
         <li><b>망 구성이 드러납니다.</b> 장비 이름, 포트, IP, 연결 구조는 공격자에게 지도가 됩니다. 관제 화면을 외부에 보여 주는 것 자체가 보안 문제입니다.</li>
         <li><b>퇴사 후에는 접근 권한이 없습니다.</b> 관제 시스템과 장비 로그는 사내망 안에서만 볼 수 있고, 지금은 접근할 수 없습니다.</li>
+        <li><b>같은 환경을 직접 갖추기에는 비용이 너무 큽니다.</b> 백본 라우터·스위치, 100G급 회선, 관제 시스템을 개인이 구축하고 운영하는 건 불가능에 가깝습니다. 그래서 장비와 트래픽을 모두 소프트웨어로 만들어 비용 없이 재현했습니다.</li>
       </ol>
       <p class="src-how">그래서 실제로 겪은 업무 흐름(5분 그래프, 경기 때 급증, 새벽 DDoS, 회선 다운)은 그대로 두고, 숫자와 이름만 지어냈습니다. 실제 아시안게임 일정에 맞춰 트래픽이 오르도록 만들었습니다.</p>
     </div>
@@ -811,7 +831,7 @@ section{padding:112px 0 0}
     </div>
   </div>
 </div>
-<div class="wrap foot">포트폴리오의 센터·장비·고객사·수치·IP·장비 출력은 모두 가상이며, 실제 회사 자료가 아닙니다.</div>
+<div class="wrap foot">© 안은호 · IDC 트래픽 관제 포트폴리오</div>
 </div>
 
 <div class="lb" id="lb"><div><img id="lbImg" alt=""><p id="lbCap"></p></div></div>

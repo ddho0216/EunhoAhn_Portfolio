@@ -196,7 +196,7 @@ const sms=(center,title,st,rows)=>`<div class="bl">휴대폰 미리보기 · ${s
 [주의_${center}_${st}] ${title}
 
 ${rows.map(r=>"■ "+r).join("\n")}</div>`;
-const tm=(dev,lines)=>`<div class="bl">터미널 · ${dev} (가상)</div><div class="term mono">${lines}</div>`;
+const tm=(dev,lines)=>`<div class="bl">터미널 · ${dev}</div><div class="term mono">${lines}</div>`;
 const gate=(t,rows,ok)=>`<div class="bl">근무자 확인 요청</div><div class="gate"><div class="gt">${t}</div><dl>${rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl><div class="gb"><span class="ok">${ok||"승인"}</span><span>거절</span><span>직접 하기</span></div></div>`;
 const DDOS_SMS=st=>sms("분당","DDoS 공격 수신",st,["대상 : 가상물산(198.51.100.77)",`일시 : 10/29 03:10 ~${st==="완료"?" 03:40":""}`,"원인 : DDoS 공격 (TCP SYN)","공격량 : 최대 7.9Gbps",...(st==="발생"?[]:["조치 : 03:15 블랙홀, 03:18 상위망 요청"]),`서비스영향 : ${st==="발생"?"확인 중":"대상 IP 접속 불가 (블랙홀)"}`]);
 const SC={
@@ -213,7 +213,7 @@ const SC={
 <span class="c">+ route 198.51.100.77/32 discard;</span>
 <span class="p">admin@IDC_B_FS1#</span> commit
 commit complete`)},
-   {t:"03:18",i:11,h:"상위 연동망에 블랙홀 요청",d:"우리 장비에서 버려도 회선까지는 공격이 들어옵니다. 들어오기 전에 막아 달라고 상위 사업자에 요청합니다.",box:`<div class="bl">요청 메일 (가상)</div><div class="term">제목: [TEP IDC] 블랙홀 요청 198.51.100.77/32
+   {t:"03:18",i:11,h:"상위 연동망에 블랙홀 요청",d:"우리 장비에서 버려도 회선까지는 공격이 들어옵니다. 들어오기 전에 막아 달라고 상위 사업자에 요청합니다.",box:`<div class="bl">요청 메일</div><div class="term">제목: [TEP IDC] 블랙홀 요청 198.51.100.77/32
 
 대상: 198.51.100.77/32
 커뮤니티: 65535:666 (RFC 7999 표준 블랙홀)
@@ -387,8 +387,8 @@ loadSC("ddos",false);
     print(`<span class="e">${esc(err)}</span>`+(best&&best[1]<=Math.max(4,c.length*.35)?`\n<span class="w">혹시 이 명령인가요? → ${esc(best[0])}</span>`:`\n<span class="c">help를 치면 쓸 수 있는 명령이 나옵니다.</span>`));
   }
   function setV(n){v=n;const x=V[v];document.querySelectorAll(".vb").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
-    $("#tDev").textContent=`가상 장비 ${x.dev}`;$("#tPr").textContent=x.pr;out.innerHTML="";hist=[];hp=0;
-    print(`<span class="c">가상 장비 ${x.dev} (${x.name})에 연결됐습니다. 실제 장비가 아닙니다.\n오른쪽 목록을 누르거나 직접 입력해 보세요. help = 명령 목록</span>`);
+    $("#tDev").textContent=`장비 ${x.dev}`;$("#tPr").textContent=x.pr;out.innerHTML="";hist=[];hp=0;
+    print(`<span class="c">${x.dev} (${x.name})에 연결됐습니다.\n오른쪽 목록을 누르거나 직접 입력해 보세요. help = 명령 목록</span>`);
     $("#tCheat").innerHTML=x.groups.map(([g,list,d])=>`<h4>${g}</h4>`+list.map(([c,t])=>`<button class="${d?"danger":""}" data-c="${esc(c)}"><code>${esc(c)}</code><span>${t}</span></button>`).join("")).join("");sug.textContent=""}
   document.querySelectorAll(".vb").forEach(b=>b.onclick=()=>setV(b.dataset.v));
   $("#tCheat").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){run(b.dataset.c);inp.focus({preventScroll:true})}});
@@ -415,7 +415,7 @@ SC.game={name:"사용률 80% · 경기 겹침",tags:["6단계","IDC_B_FS1_UP1"],
   {t:"19:31",i:18,h:"일정·예상치와 비교",d:"경기 전에 세워 둔 예상치와 실제 값을 비교합니다. 예상 범위 안이면 계획대로 진행합니다.",box:`<div class="bl">이벤트 대비 기록</div><ul class="check"><li>축구 결승 · 예상 배율 1.8배</li><li>1주 전 같은 시각 46.5%</li><li class="r">조치 없으면 최대 90% 예상</li></ul>`},
   {t:"19:32",i:19,h:"분산 계획 확인",d:"경기 전에 정해 둔 대로, 트래픽 20%를 같은 센터의 B 업링크로 보내도록 했는지 확인합니다.",box:`<div class="bl">분산 계획</div><div class="cmp"><div class="pick"><b>분산 20% ✓</b><span>UP1 → UP2로 20%. 두 회선 모두 80% 아래</span></div><div><b>분산 30%</b><span>받는 UP2가 87%까지 올라 오히려 넘침</span></div></div>`},
   {t:"20:00",i:30,h:"분산 후 사용률 확인",d:"분산한 뒤 두 회선 모두 80% 아래로 흐르는지 계속 봅니다.",box:`<div class="bl">분산 후 (계산값)</div><ul class="check"><li>UP1 최대 72%</li><li>UP2 최대 78%</li><li>둘 다 80% 아래 유지</li></ul>`},
-  {t:"20:05",i:31,h:"고객사 통보문",d:"분산으로 경로가 바뀌는 고객사에는 미리 알립니다.",box:`<div class="bl">통보문 (가상)</div><div class="term">[TEP IDC] 축구 결승 트래픽 분산 안내
+  {t:"20:05",i:31,h:"고객사 통보문",d:"분산으로 경로가 바뀌는 고객사에는 미리 알립니다.",box:`<div class="bl">통보문</div><div class="term">[TEP IDC] 축구 결승 트래픽 분산 안내
 
 경기 시간(19:30~21:25) 동안 일부 트래픽을
 분당 B 업링크로 나누어 보냅니다.
@@ -576,3 +576,6 @@ SC.game={name:"사용률 80% · 경기 겹침",tags:["6단계","IDC_B_FS1_UP1"],
   $("#esPick").addEventListener("click",e=>{const b=e.target.closest("[data-o]");if(b){cur=b.dataset.o;show()}});
   show();
 })();
+
+/* ---------- PDF로 받기 (지금은 브라우저 인쇄 → PDF로 저장. 나중에 정리된 PDF 파일로 바꿀 예정) ---------- */
+document.getElementById("pdfBtn").addEventListener("click",()=>{document.querySelectorAll("img[loading=lazy]").forEach(i=>i.loading="eager");document.querySelectorAll(".mini").forEach(s=>{if(!s.innerHTML&&minis[s.dataset.k])minis[s.dataset.k](s)});setTimeout(()=>window.print(),300)});
