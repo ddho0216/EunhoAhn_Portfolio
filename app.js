@@ -287,26 +287,29 @@ xe-0/0/5   up    up   예시미디어 10G`)},
 03:14 상위망 요청 · 근무자 승인
 03:40 완료 문자 · 근무자 승인</div>`}]}
 };
+const WHO={a:["auto","자동","사이트가 자동으로 처리합니다."],c:["check","사람 확인","초안·명령은 자동으로 준비되고, 실행·발송은 제가 확인하고 승인합니다."],h:["human","사람","제가 직접 판단하거나 외부에 연락합니다."]};
+const WMAP={"ddos": "a a a c h c h c c a", "link": "a a c a a h h a c", "red": "a a a c h a a a c", "auto": "a a c c c c a"};
+Object.keys(WMAP).forEach(k=>WMAP[k].split(" ").forEach((w,i)=>{if(SC[k].steps[i])SC[k].steps[i].w=w}));
 let SK="ddos",cur=0,ptimer=null;
-function renderOthers(){$("#others").innerHTML=Object.keys(SC).filter(k=>k!==SK&&SC[k].img).map(k=>{const s=SC[k];return `<button class="oth" data-sc="${k}"><img src="img/${s.img}.jpg" alt="${s.name} 화면" loading="lazy"><div><b>${s.name}<em>여기서 재생 ↑</em></b><span>${s.desc}</span></div></button>`}).join("")}
+function renderOthers(){const T=$("#pTabs");T.innerHTML=Object.keys(SC).filter(k=>SC[k].img).map(k=>`<button data-sc="${k}" class="${k===SK?"on":""}">${SC[k].name}</button>`).join("");const c={a:0,c:0,h:0};SC[SK].steps.forEach(s=>c[s.w||"a"]++);$("#pCnt").innerHTML=`이 장애: 자동 ${c.a} · 사람 확인 ${c.c} · 사람 ${c.h}`;return;$("#others").innerHTML=Object.keys(SC).filter(k=>k!==SK&&SC[k].img).map(k=>{const s=SC[k];return `<button class="oth" data-sc="${k}"><img src="img/${s.img}.jpg" alt="${s.name} 화면" loading="lazy"><div><b>${s.name}<em>여기서 재생 ↑</em></b><span>${s.desc}</span></div></button>`}).join("")}
 function loadSC(k,scroll){
   if(!SC[k])return;const pl=$("#player");play(false);pl.classList.add("swap");
   setTimeout(()=>{SK=k;const s=SC[k];$("#pTitle").textContent=s.name;$("#pTag1").textContent=s.tags[0];$("#pTag2").textContent=s.tags[1];$("#sHead").textContent=s.head;$("#pCl").textContent=s.cl;
-    $("#pSteps").innerHTML=s.steps.map((p,j)=>`<button data-k="${j}"><span class="n">${j+1}</span><span>${p.h}<small class="mono">${p.t}</small></span></button>`).join("");
+    $("#pSteps").innerHTML=s.steps.map((p,j)=>`<button data-k="${j}"><span class="n">${j+1}</span><span>${p.h}<span class="wtag ${WHO[p.w||"a"][0]}">${WHO[p.w||"a"][1]}</span><small class="mono">${p.t}</small></span></button>`).join("");
     show(0);renderOthers();pl.classList.remove("swap")},220);
   if(scroll)$("#scenario").scrollIntoView({behavior:"smooth"});
 }
 function show(k){
   const S=SC[SK].steps;cur=(k+S.length)%S.length;const p=S[cur];
   document.querySelectorAll("#pSteps button").forEach((b,j)=>b.className=j<cur?"done":j===cur?"on":"");
-  $("#pSt").textContent=`단계 ${cur+1} / ${S.length} · ${p.t}`;$("#pH").textContent=p.h;$("#pD").textContent=p.d;$("#pBox").innerHTML=p.box;
+  $("#pSt").textContent=`단계 ${cur+1} / ${S.length} · ${p.t}`;const w=WHO[p.w||"a"];$("#pWho").innerHTML=`<span class="wtag ${w[0]}">${w[1]}</span> ${w[2]}`;$("#pH").textContent=p.h;$("#pD").textContent=p.d;$("#pBox").innerHTML=p.box;
   $("#pBar").style.width=((cur+1)/S.length*100)+"%";SC[SK].chart($("#pChart"),p,cur);
 }
-function play(on){clearInterval(ptimer);ptimer=null;$("#pPlay").textContent=on?"❚❚ 멈춤":"▶ 재생";if(on){ptimer=setInterval(()=>{if(cur===SC[SK].steps.length-1)return play(false);show(cur+1)},3200)}}
+function play(on){clearInterval(ptimer);ptimer=null;$("#pPlay").textContent=on?"❚❚ 멈춤":"▶ 재생";if(on){ptimer=setInterval(()=>{if(cur===SC[SK].steps.length-1)return play(false);show(cur+1)},1600)}}
 $("#pSteps").addEventListener("click",e=>{const b=e.target.closest("button");if(b){play(false);show(+b.dataset.k)}});
 $("#pPrev").onclick=()=>{play(false);show(cur-1)};$("#pNext").onclick=()=>{play(false);show(cur+1)};
 $("#pPlay").onclick=()=>{if(ptimer)play(false);else{if(cur===SC[SK].steps.length-1)show(0);play(true)}};
-$("#others").addEventListener("click",e=>{const b=e.target.closest("[data-sc]");if(b){loadSC(b.dataset.sc);$("#player").scrollIntoView({behavior:"smooth",block:"start"})}});
+$("#pTabs").addEventListener("click",e=>{const b=e.target.closest("[data-sc]");if(b)loadSC(b.dataset.sc)});
 document.addEventListener("click",e=>{const a=e.target.closest("[data-go]");if(a){e.preventDefault();loadSC(a.dataset.go,true)}});
 loadSC("ddos",false);
 
@@ -444,46 +447,42 @@ SC.game={name:"사용률 80% · 경기 겹침",tags:["6단계","IDC_B_FS1_UP1"],
 
 /* ---------- 02 전후 비교 ---------- */
 (function beforeAfter(){
-  const heat=()=>Array.from({length:48},(_,i)=>`<i class="${i===19?"h":i===18?"w":""}"></i>`).join("");
+  const heat=n=>Array.from({length:48},(_,i)=>`<i class="${i===19?"h":i===18||i===27?"w":""}" style="animation-delay:${(i*25)}ms${i===19?`,1.8s`:""}"></i>`).join("");
   const B=[
-   {n:"회선 그래프 감시",s:"회선 15개 · 5분 간격",
-    m:`<div class="mv"><s>11</s> → <em>3건</em></div><div class="mk"><b>확인해야 할 알림</b>경기 때문에 오른 8건은 자동으로 분리</div><div class="mbars"><div><span>전</span><i style="width:100%"></i></div><div class="a"><span>후</span><i style="width:27%"></i></div></div>`,
-    bt:"그래프 15개를 5분마다 하나씩 눈으로 확인하고, 튀면 경기 때문인지 일정표를 따로 찾아봤습니다.",
-    b:`<div class="mk-grid">${"<i></i>".repeat(15)}</div><div class="mk-eye">하나씩 눈으로 · 일정표는 따로 확인</div>`,
-    at:"80%를 넘으면 알림이 오고, 경기 시간과 겹치는 알림은 따로 묶여서 진짜 확인할 것만 남습니다.",
-    a:`<div class="mk-alerts"><div><i></i>IDC_B_FS1_UP2 in 급증 · 03:10</div><div><i></i>IDC_A_FS1_UP1 in·out 급감 · 14:20</div><div><i></i>IDC_B_FS2_IX1 in·out 급감 · 20:10</div><div class="g"><i></i>경기 겹침 8건 · 묶어서 접어 둠</div></div>`},
    {n:"고객사 월간 자료",s:"회선별 한 달치",
-    m:`<div class="mv"><s>30분</s> → <em>5분</em></div><div class="mk"><b>한 고객사 자료 준비</b>찾기·내려받기·정리·메일 작성을 한 번에</div><div class="mbars"><div><span>전</span><i style="width:100%"></i></div><div class="a"><span>후</span><i style="width:17%"></i></div></div>`,
+    m:`<div class="mv"><s>30분</s> → <em>5분</em></div><div class="mk"><b>한 고객사 자료 준비</b>찾기 · 내려받기 · 정리 · 메일 작성을 한 번에</div><div class="mbars"><div><span>전</span><i style="width:100%"></i></div><div class="a"><span>후</span><i style="width:17%"></i></div></div>`,
     bt:"고객사 회선을 찾아 하나씩 내려받고, 엑셀로 최대·평균·95%값을 계산한 뒤 메일을 따로 썼습니다.",
-    b:`<div class="mk-steps"><div><b>1</b>고객사 회선 목록 찾기</div><div><b>2</b>회선마다 한 달치 내려받기</div><div><b>3</b>엑셀로 최대·평균·95% 계산</div><div><b>4</b>파일 묶기</div><div><b>5</b>메일 본문 직접 작성</div></div>`,
+    b:`<div class="mk-steps big"><div><b>1</b>고객사 회선 목록 찾기</div><div><b>2</b>회선마다 한 달치 내려받기</div><div><b>3</b>엑셀로 최대·평균·95% 계산</div><div><b>4</b>파일 묶기</div><div><b>5</b>메일 본문 직접 작성</div></div>`,
     at:"고객사와 기간만 고르면 회선별 CSV와 요약표가 만들어지고 메일 초안까지 한 번에 나옵니다.",
-    a:`<div class="mk-files"><div>IDC_B_FS1_UP1_2026-10.csv<span>8,928행</span></div><div>IDC_A_FS1_UP1_2026-10.csv<span>8,928행</span></div><div>summary_2026-10.csv<span>최대·평균·95%</span></div><div class="btn1">zip + 메일 초안 만들기</div></div>`},
+    a:`<div class="mk-files big"><div>IDC_B_FS1_UP1_2026-10.csv<span>8,928행</span></div><div>IDC_A_FS1_UP1_2026-10.csv<span>8,928행</span></div><div>IDC_B_FS2_IX1_2026-10.csv<span>8,928행</span></div><div>summary_2026-10.csv<span>최대·평균·95%</span></div><div class="btn1">zip + 메일 초안 만들기</div></div>`,
+    p:"30분 → 5분 · 찾기·내려받기·정리·메일 작성을 한 번에"},
    {n:"서버실 온도·육안점검",s:"랙 46개",
     m:`<div class="mv"><s>현장 순회</s> → <em>자리에서</em></div><div class="mk"><b>서버실에 올라가지 않고 확인</b>이상한 랙 하나가 바로 보임</div>`,
     bt:"서버실에 직접 올라가 랙을 돌며 온도를 적고, 장비 불빛을 보고 이상 여부를 판단했습니다.",
-    b:`<div class="mk-path"><span>관제실</span><b>→</b><span>이동</span><b>→</b><span>서버실 출입</span><b>→</b><span>랙 46개 순회</span><b>→</b><span>점검표 기록</span><b>→</b><span>복귀</span></div>`,
+    b:`<div class="mk-path2">${[["관제실","출발"],["엘리베이터 · 출입 기록",""],["서버실 랙 46개 순회","온도 기록"],["장비 불빛 확인","육안점검"],["점검표 작성 · 복귀",""]].map((x,i)=>`<span style="animation-delay:${i*350}ms"><i>${i+1}</i>${x[0]}<small>${x[1]}</small></span>`).join("")}</div>`,
     at:"사이트에서 랙 46개의 입구 온도와 장비 LED를 한 화면에 봅니다. 30°C를 넘는 랙은 바로 빨갛게 표시됩니다.",
-    a:`<div class="mk-heat">${heat()}</div><div class="mk-cap">IDC_B_R08 · 34.2°C · 냉각 이상</div>`},
+    a:`<div class="mk-heat big">${heat()}</div><div class="mk-cap">IDC_B_R08 · 34.2°C · 냉각 이상 → 설비팀 연락</div>`,
+    p:"현장 순회 → 자리에서 확인 · 30°C 넘는 랙은 바로 빨갛게"},
    {n:"장애 전파 문자",s:"발생 · 경과 · 완료",
-    m:`<div class="mv"><s>6칸</s> → <em>0칸</em></div><div class="mk"><b>직접 타이핑할 항목</b>대상·일시·원인·공격량·영향·VOC 자동 채움</div><div class="mbars"><div><span>전</span><i style="width:100%"></i></div><div class="a"><span>후</span><i style="width:2%"></i></div></div>`,
-    bt:"양식에 맞춰 대상·일시·원인·공격량을 매번 손으로 쳤습니다. 급할수록 오타와 빠진 칸이 생겼습니다.",
-    b:`<div class="mk-sms blank">[TEP IDC]
+    m:`<div class="mv"><s>10분</s> → <em>2분</em></div><div class="mk"><b>문자 작성 시간</b>화면과 대조하며 복사·붙여넣기 → 자동 채움<br>정정 문자 <b style="display:inline;color:#1d8a7d">100건 중 20건 → 2건</b> (90% 감소)<span class="est">예상</span></div><div class="mbars"><div><span>전</span><i style="width:100%"></i></div><div class="a"><span>후</span><i style="width:20%"></i></div></div>`,
+    bt:"화면을 보며 대상·시각·공격량을 하나씩 복사해 붙였습니다. 급하면 시각을 잘못 쓰거나 공격량을 못 찾아, 정정 문자를 다시 보내야 했습니다.",
+    b:`<div class="mk-type">[TEP IDC]
 [주의_분당_발생] DDoS 공격 수신
 
-■ 대상 : <span class="cur"></span>
-■ 일시 :
-■ 원인 :
-■ 공격량 :
-■ 서비스영향 :</div>`,
-    at:"장비·시각·공격량이 채워진 초안이 자동으로 만들어지고, 휴대폰에서 보이는 모습 그대로 확인하고 보냅니다.",
+■ 대상 : 가상물산(198.51.100.77)
+■ 일시 : 10/29 <span class="typo">12:10</span> ~   <span class="err">지금은 11:10</span>
+■ 원인 : DDoS 공격
+■ 공격량 : <span class="hunt">찾는 중…</span><span class="cur"></span></div><div class="mk-note">→ 시각 오타 = 정정 문자 다시 발송</div>`,
+    at:"알림이 뜬 시각, 대상 IP, 공격량이 장비 값에서 그대로 채워집니다. 저는 확인하고 보내기만 합니다.",
     a:`<div class="mk-sms">[TEP IDC]
 [주의_분당_발생] DDoS 공격 수신
 
 ■ 대상 : <mark>가상물산(198.51.100.77)</mark>
-■ 일시 : <mark>10/29 03:10 ~</mark>
+■ 일시 : <mark>10/29 11:10 ~</mark>
 ■ 원인 : <mark>DDoS 공격 (TCP SYN)</mark>
 ■ 공격량 : <mark>최대 7.9Gbps</mark>
-■ 서비스영향 : <mark>확인 중</mark></div>`},
+■ 서비스영향 : <mark>확인 중</mark></div>`,
+    p:"10분 → 2분 · 정정 문자 100건 중 20건 → 2건 (예상)"},
    {n:"장비 명령어 연습",s:"Juniper · Cisco · Huawei",
     m:`<div class="mv"><em>실전 전에</em></div><div class="mk"><b>운영 장비에 치기 전에 미리</b>3개 제조사 · 위험 명령은 막고 설명 · 아래 05에서 직접 쳐 볼 수 있음</div>`,
     bt:"운영 중인 장비는 함부로 칠 수 없어서, 장애가 나서야 처음 쳐 보는 명령이 많았습니다.",
@@ -493,67 +492,42 @@ SC.game={name:"사용률 80% · 경기 겹침",tags:["6단계","IDC_B_FS1_UP1"],
   Receiver signal average optical power : -3.12 dBm
 <span class="p">연습@IDC_B_FS1&gt;</span> request system reboot
 <span class="w">[연습] 실행하지 않았습니다.
-실제 장비라면 이 장비의 모든 회선이 몇 분간 끊깁니다.</span></div>`}
+실제 장비라면 이 장비의 모든 회선이 몇 분간 끊깁니다.</span></div>`,
+    p:"실전 전에 미리 · 3개 제조사 명령"}
   ];
-  let cur=0;
-  function show(k){cur=k;const x=B[k];
+  function show(k){const x=B[k];
     $("#baList").innerHTML=B.map((b,j)=>`<button data-b="${j}" class="${j===k?"on":""}"><b>${b.n}</b><span>${b.s}</span></button>`).join("");
     $("#baMetric").innerHTML=x.m;$("#baBt").textContent=x.bt;$("#baB").innerHTML=x.b;$("#baAt").textContent=x.at;$("#baA").innerHTML=x.a;
-    const bars=$("#baMetric").querySelectorAll(".mbars i");bars.forEach(i=>{const w=i.style.width;i.style.width="0";requestAnimationFrame(()=>requestAnimationFrame(()=>i.style.width=w))});
+    $("#baMetric").querySelectorAll(".mbars i").forEach(i=>{const w=i.style.width;i.style.width="0";requestAnimationFrame(()=>requestAnimationFrame(()=>i.style.width=w))});
   }
   $("#baList").addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(b)show(+b.dataset.b)});
   show(0);
+  $("#baPrint").innerHTML=`<table class="ptbl"><tr><th>업무</th><th>전에는</th><th>지금은</th><th>달라진 점</th></tr>${B.map(b=>`<tr><td><b>${b.n}</b></td><td>${b.bt}</td><td>${b.at}</td><td><b>${b.p}</b></td></tr>`).join("")}</table>`;
 })();
 
-/* ---------- 03 고객사 메일 → 자료 회신 ---------- */
-(function mail(){
-  const LINKS=[["IDC_B_FS1_UP1","분당 → 중앙 백본 (A)",100,90.3,4.6,19.9,44.0],["IDC_A_FS1_UP1","안산 → 중앙 백본",100,81.6,0.4,17.7,39.2],["IDC_B_FS2_IX1","국내 연동(IX)",100,76.9,3.9,16.8,37.2],["IDC_S_FS2_TOB1","서초 → 분당",200,126.7,12.6,52.2,116.6]];
-  const bar=(t,r)=>`<div class="mb-bar"><b>${t}</b><span>${r}</span></div>`;
+/* ---------- 03 09:00 고객사 메일 (맥 메일 화면, 자동으로 넘어감) ---------- */
+(function macMail(){
+  const LINKS=[["IDC_B_FS1_UP1",100,90.3,19.9,44.0],["IDC_A_FS1_UP1",100,81.6,17.7,39.2],["IDC_B_FS2_IX1",100,76.9,16.8,37.2],["IDC_S_FS2_TOB1",200,126.7,52.2,116.6]];
   const S=[
-   {n:"메일 확인",h:()=>bar("받은편지함","noc@tep-idc.example · 오늘 08:52")+`<div class="mb-body"><dl class="mb-meta"><dt>보낸 사람</dt><dd>김데이터 &lt;data@yesi-media.example&gt;</dd><dt>받는 사람</dt><dd>TEP IDC 관제센터</dd></dl><p class="mb-subj">[예시미디어] 10월 회선 트래픽 자료 요청드립니다</p><div class="mb-text">안녕하세요, 예시미디어 인프라팀 김데이터입니다.
-
-10월 1일부터 31일까지 저희 회선 트래픽 자료를 받을 수 있을까요?
-5분 단위 원본과, 회선별 최대·평균·95% 값 요약 부탁드립니다.
-
-감사합니다.</div></div>`},
-   {n:"고객사 확인",h:()=>bar("고객사 확인","보낸 주소 도메인으로 자동 확인")+`<div class="mb-body"><span class="mb-chip">yesi-media.example → 예시미디어 · 회선 4개</span><table class="mb-tbl"><tr><th>회선</th><th>구간</th><th class="n">용량</th></tr>${LINKS.map(l=>`<tr><td class="mono">${l[0]}</td><td>${l[1]}</td><td class="n">${l[2]}G</td></tr>`).join("")}</table><div class="mb-text" style="margin-top:10px;color:var(--sub);font-size:13px">고객사마다 받을 회선·주기(주간·월간)·형식을 한 번 등록해 두면, 다음 요청부터는 고를 필요가 없습니다.</div></div>`},
-   {n:"자료 정리",h:()=>bar("자료 정리","2026-10-01 ~ 10-31 · out 기준 · 단위 Gbps")+`<div class="mb-body"><table class="mb-tbl"><tr><th>회선</th><th class="n">최대</th><th class="n">최소</th><th class="n">평균</th><th class="n">95%값</th><th class="n">행 수</th></tr>${LINKS.map(l=>`<tr><td class="mono">${l[0]}</td><td class="n">${l[3]}</td><td class="n">${l[4]}</td><td class="n">${l[5]}</td><td class="n"><b>${l[6]}</b></td><td class="n">8,928</td></tr>`).join("")}</table><div class="mb-att">${LINKS.map(l=>`<span>${l[0]}_2026-10.csv</span>`).join("")}<span>summary_2026-10.csv</span></div><div class="mb-text" style="margin-top:8px;color:var(--sub);font-size:13px">95%값 = 한 달치 5분 값을 크기순으로 놓고 위 5%를 뺀 가장 큰 값. 순간 튀는 값을 빼고 실제로 쓰는 양을 볼 때 씁니다.</div></div>`},
-   {n:"회신",h:()=>bar("회신 초안","보내기 전 확인")+`<div class="mb-body"><dl class="mb-meta"><dt>받는 사람</dt><dd>data@yesi-media.example</dd><dt>첨부</dt><dd>yesi-media_traffic_2026-10.zip (5개 파일)</dd></dl><p class="mb-subj">[TEP IDC] 10월 회선 트래픽 자료 송부</p><div class="mb-text">안녕하세요, TEP IDC 관제센터입니다.
-
-요청하신 10월 1일~31일 회선 4개의 트래픽 자료를 보내드립니다.
-· 5분 단위 원본 4개 (회선별 8,928행)
-· 요약표 1개 (최대·최소·평균·95%값)
-
-10월 중 가장 높은 값은 10월 3일 축구 결승 시간대였습니다.
-문의 사항은 회신 주세요.</div></div>`}
-  ];
-  let k=0;
-  function show(n){k=n;$("#mbSteps").innerHTML=S.map((s,j)=>`<button data-m="${j}" class="${j===k?"on":j<k?"done":""}"><i>${j+1}</i>${s.n}</button>`).join("")+(k<S.length-1?`<button class="nx" data-m="${k+1}">다음 단계 →</button>`:`<button class="nx" data-m="0">처음부터 ↺</button>`);$("#mbScreen").innerHTML=S[k].h()}
-  $("#mbSteps").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(b)show(+b.dataset.m)});
+   {n:"요청 메일 도착",t:"받은 편지함",h:`<div class="mm-from"><span class="av">김</span><div><b>김데이터 · 예시미디어</b><span>data@yesi-media.example · 오늘 08:52</span></div></div><p class="mm-subj">[예시미디어] 10월 회선 트래픽 자료 요청드립니다</p><div class="mm-text">안녕하세요, 예시미디어 인프라팀입니다.
+10월 1일~31일 저희 회선 트래픽 자료 부탁드립니다.
+5분 단위 원본과 회선별 최대·평균·95% 값 요약이 필요합니다.</div>`},
+   {n:"고객사 자동 확인",t:"고객사 자료 규칙",h:`<p class="mm-subj">보낸 주소로 고객사 확인</p><span class="mb-chip">yesi-media.example → 예시미디어 · 회선 4개 · 월간</span><table class="mb-tbl"><tr><th>회선</th><th class="n">용량</th></tr>${LINKS.map(l=>`<tr><td class="mono">${l[0]}</td><td class="n">${l[1]}G</td></tr>`).join("")}</table>`},
+   {n:"자료 자동 정리",t:"자료 정리",h:`<p class="mm-subj">10월 요약 (OUT 기준 · Gbps)</p><table class="mb-tbl"><tr><th>회선</th><th class="n">최대</th><th class="n">평균</th><th class="n">95%값</th></tr>${LINKS.map(l=>`<tr><td class="mono">${l[0]}</td><td class="n">${l[2]}</td><td class="n">${l[3]}</td><td class="n"><b>${l[4]}</b></td></tr>`).join("")}</table><div class="mb-att">${LINKS.map(l=>`<span>${l[0]}_2026-10.csv</span>`).join("")}<span>summary_2026-10.csv</span></div>`},
+   {n:"회신 초안 · 확인 후 발송",t:"새로운 메시지",h:`<div class="mm-from"><span class="av us">T</span><div><b>받는 사람: data@yesi-media.example</b><span>첨부: yesi-media_traffic_2026-10.zip (5개)</span></div></div><p class="mm-subj">[TEP IDC] 10월 회선 트래픽 자료 송부</p><div class="mm-text">안녕하세요, TEP IDC 관제센터입니다.
+요청하신 10월 회선 4개의 5분 단위 원본과 요약표를 보내드립니다.
+10월 중 가장 높은 값은 10월 3일 축구 결승 시간대였습니다.</div>`}];
+  let k=0,timer=null,hover=false;
+  function show(n){k=n;$("#macTitle").textContent=S[k].t;$("#macMain").innerHTML=S[k].h;
+    $("#macSteps").innerHTML=S.map((s,j)=>`<div class="${j===k?"on":j<k?"done":""}"><i>${j<k?"✓":j+1}</i>${s.n}</div>`).join("")}
+  const win=document.querySelector(".mac");win.addEventListener("mouseenter",()=>{hover=true;$("#macAuto").textContent="잠시 멈춤"});win.addEventListener("mouseleave",()=>{hover=false;$("#macAuto").textContent="자동 진행 중"});
+  let started=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;timer=setInterval(()=>{if(!hover)show((k+1)%S.length)},3200)}}).observe(win);
   show(0);
+  const pr=document.createElement("div");pr.className="print-only mail-print";pr.innerHTML=S.map((s,j)=>`<div><div class="mp-h">${j+1}. ${s.n}</div>${s.h}</div>`).join("");win.after(pr);
 })();
 
-/* ---------- 03 매뉴얼 (페이지 안에서 바로 보기) ---------- */
-(function runbooks(){
-  const li=(t,h,c,r,key)=>`<li class="${key?"key":""}"><span class="t">${t}</span><div><b>${h}</b>${c?`<code>${H(c)}</code>`:""}<span>${r}</span></div></li>`;
-  $("#rbDrop").innerHTML=[
-   li("14:20","회선 상태 확인","show interfaces descriptions","xe-0/0/0 Admin up / Link down → 선이 끊긴 상태"),
-   li("14:21","다운 전·후 트래픽 비교","","out 18.2G → 0.37G · in 6.4G → 0.12G"),
-   li("14:24","발생 문자","","알림 후 8분 안 · 양식 자동 채움",1),
-   li("14:25","광 신호 세기 · CRC","show interfaces diagnostics optics xe-0/0/0","수신 -40 dBm → 빛이 안 들어옴 · CRC 0"),
-   li("14:26","ARP · ping","ping 10.100.1.2 rapid count 100","ARP 없음 · 100% 손실"),
-   li("14:28","연동망 3가지 문의","","작업 · 구간 이슈 · 보안 이슈 → 상대 센터 포트 점검 작업 확인"),
-   li("14:30","원인별 조치","","상대 작업이면 대기 · 일시 오류면 재발 감시 · 광/SFP 고장이면 현장 교체 요청"),
-   li("14:50","복구 확인","","광값 -3.12 dBm · ping 0% 손실"),
-   li("14:52","완료 문자","","복구를 확인한 뒤에만 ‘완료’",1)].join("");
-  $("#rbTemp").innerHTML=[
-   li("15:10","온도 알림 확인","","IDC_B_R08 입구 30.3°C · 30°C 경고선 넘음"),
-   li("15:11","주변 랙과 비교","","같은 열의 다른 랙은 22°C → 이 랙 앞 냉기 공급 문제"),
-   li("15:12","장비 상태 확인","show chassis environment","팬 정상 · 장비 온도 센서 상승 중 · 짝 장비는 다른 랙이라 정상"),
-   li("15:15","전기·설비팀에 바로 연락","","콜드존 냉기가 제대로 안 나오는 경우 → 항온항습기·타공 타일 점검 요청",1),
-   li("15:20","조장 보고 · 전파","","고객 영향 없음 · 계속 감시 중"),
-   li("16:45","정상화 확인 · 기록","","입구 온도 정상 범위로 복귀 · 육안점검 기록 남김")].join("");
-})();
+/* ---------- 03 15:10 서버실 온도 지도 ---------- */
+(function heatmap(){const el=$("#heatMap");if(!el)return;el.innerHTML=Array.from({length:40},(_,i)=>`<i class="${i===17?"h":i===16||i===18?"w":""}"></i>`).join("")})();
 
 /* ---------- 03 축구 결승: 분산? 증설? ---------- */
 (function eventSim(){
@@ -571,6 +545,9 @@ SC.game={name:"사용률 80% · 경기 겹침",tags:["6단계","IDC_B_FS1_UP1"],
       series:[{d:b,c:"#6ea8d9"},{d:a,c:"#f0a63a",fill:"rgba(240,166,58,.08)"}],marks:[[18,"#9cc6ee","경기 시작 19:30","end"],[41,"#9cc6ee","경기 끝 21:25","start"]]});
     $("#esLegend").innerHTML=`<span style="color:#f0a63a">━ UP1 (A)</span> &nbsp; <span style="color:#6ea8d9">━ UP2 (B · 분산 받는 쪽)</span>`;
     const verdict=cur==="none"?"80%를 넘어 눌림 · 고객 체감 저하 위험":cur==="s30"?"보내는 쪽은 줄었지만 받는 UP2가 넘침":cur==="up"?"충분하지만 회선 공사가 필요해 하루짜리 이벤트에는 과함":"두 회선 모두 80% 아래 · 무사히 통과";
+    const pc=v=>v>=80?"#ff4d3d":v>=70?"#f0a63a":"#2fb5a5";
+    const mv=cur==="s20"?"UP1 트래픽의 <b>20%</b>를 UP2로 보냄":cur==="s30"?"UP1 트래픽의 <b>30%</b>를 UP2로 보냄":cur==="up"?"UP1 용량을 <b>100G → 200G</b>로 늘림":"아무것도 옮기지 않음";
+    $("#esPipes").innerHTML=`<div class="pipe-move">${mv} · 경기 중 최대 사용률</div><div class="pipe"><span>UP1 (A 회선)</span><div class="bar"><i style="width:${Math.min(100,m1)}%;background:${pc(m1)}"></i></div><b style="color:${pc(m1)}">${m1.toFixed(0)}%</b></div><div class="pipe"><span>UP2 (B 회선)</span><div class="bar"><i style="width:${Math.min(100,m2)}%;background:${pc(m2)}"></i></div><b style="color:${pc(m2)}">${m2.toFixed(0)}%</b></div>`;
     $("#esRes").innerHTML=`<div>UP1 최대<b class="${ok1?"ok":"bad"}">${m1.toFixed(1)}%</b></div><div>UP2 최대<b class="${ok2?"ok":"bad"}">${m2.toFixed(1)}%</b></div><div>판단<b class="${ok1&&ok2&&cur!=="up"?"ok":cur==="up"?"":"bad"}" style="font-size:15px;line-height:1.4">${verdict}</b></div>`;
   }
   $("#esPick").addEventListener("click",e=>{const b=e.target.closest("[data-o]");if(b){cur=b.dataset.o;show()}});
@@ -579,3 +556,9 @@ SC.game={name:"사용률 80% · 경기 겹침",tags:["6단계","IDC_B_FS1_UP1"],
 
 /* ---------- PDF로 받기 (지금은 브라우저 인쇄 → PDF로 저장. 나중에 정리된 PDF 파일로 바꿀 예정) ---------- */
 document.getElementById("pdfBtn").addEventListener("click",()=>{document.querySelectorAll("img[loading=lazy]").forEach(i=>i.loading="eager");document.querySelectorAll(".mini").forEach(s=>{if(!s.innerHTML&&minis[s.dataset.k])minis[s.dataset.k](s)});setTimeout(()=>window.print(),300)});
+
+/* ---------- 인쇄용: 누르지 않아도 보이게 펼친 내용 ---------- */
+(function printBlocks(){
+  const el=$("#scPrint");if(!el)return;
+  el.innerHTML=Object.keys(SC).filter(k=>SC[k].img).map(k=>{const s=SC[k];return `<div class="sp"><div class="sp-h">${s.name}</div><table class="ptbl"><tr><th>시각</th><th>단계</th><th>누가</th><th>내용</th></tr>${s.steps.map(p=>`<tr><td class="mono">${p.t}</td><td><b>${p.h}</b></td><td>${WHO[p.w||"a"][1]}</td><td>${p.d}</td></tr>`).join("")}</table></div>`}).join("");
+})();
