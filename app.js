@@ -447,84 +447,91 @@ SC.game={name:"사용률 80% · 경기 겹침",tags:["6단계","IDC_B_FS1_UP1"],
 
 /* ---------- 02 전후 비교 ---------- */
 (function beforeAfter(){
-  const heat=n=>Array.from({length:48},(_,i)=>`<i class="${i===19?"h":i===18||i===27?"w":""}" style="animation-delay:${(i*25)}ms${i===19?`,1.8s`:""}"></i>`).join("");
+  const chain=(cls,label,time,steps)=>`<div class="chain ${cls}"><b>${label}<small>${time}</small></b>${steps.map((x,i)=>`${i?`<i style="animation-delay:${i*120-60}ms">→</i>`:""}<span style="animation-delay:${i*120}ms">${x}</span>`).join("")}</div>`;
+  const heat=()=>Array.from({length:48},(_,i)=>`<i class="${i===19?"h":i===18||i===27?"w":""}" style="animation-delay:${i*25}ms${i===19?",1.8s":""}"></i>`).join("");
   const B=[
-   {n:"고객사 월간 자료",s:"회선별 한 달치",
-    m:`<div class="mv"><s>30분</s> → <em>5분</em></div><div class="mk"><b>한 고객사 자료 준비</b>찾기 · 내려받기 · 정리 · 메일 작성을 한 번에</div><div class="mbars"><div><span>전</span><i style="width:100%"></i></div><div class="a"><span>후</span><i style="width:17%"></i></div></div>`,
+   {n:"고객사 월간 자료",s:"회선별 한 달치",big:`<s>30분</s> → <em>5분</em>`,
+    before:["회선 목록 찾기","회선마다 내려받기","엑셀로 계산","파일 묶기","메일 작성"],tb:"30분",after:["고객사·기간 선택","확인 후 발송"],ta:"5분",
     bt:"고객사 회선을 찾아 하나씩 내려받고, 엑셀로 최대·평균·95%값을 계산한 뒤 메일을 따로 썼습니다.",
     b:`<div class="mk-steps big"><div><b>1</b>고객사 회선 목록 찾기</div><div><b>2</b>회선마다 한 달치 내려받기</div><div><b>3</b>엑셀로 최대·평균·95% 계산</div><div><b>4</b>파일 묶기</div><div><b>5</b>메일 본문 직접 작성</div></div>`,
     at:"고객사와 기간만 고르면 회선별 CSV와 요약표가 만들어지고 메일 초안까지 한 번에 나옵니다.",
-    a:`<div class="mk-files big"><div>IDC_B_FS1_UP1_2026-10.csv<span>8,928행</span></div><div>IDC_A_FS1_UP1_2026-10.csv<span>8,928행</span></div><div>IDC_B_FS2_IX1_2026-10.csv<span>8,928행</span></div><div>summary_2026-10.csv<span>최대·평균·95%</span></div><div class="btn1">zip + 메일 초안 만들기</div></div>`,
-    p:"30분 → 5분 · 찾기·내려받기·정리·메일 작성을 한 번에"},
-   {n:"서버실 온도·육안점검",s:"랙 46개",
-    m:`<div class="mv"><s>현장 순회</s> → <em>자리에서</em></div><div class="mk"><b>서버실에 올라가지 않고 확인</b>이상한 랙 하나가 바로 보임</div>`,
+    a:`<div class="mk-files big"><div>IDC_B_FS1_UP1_2026-10.csv<span>8,928행</span></div><div>IDC_A_FS1_UP1_2026-10.csv<span>8,928행</span></div><div>IDC_B_FS2_IX1_2026-10.csv<span>8,928행</span></div><div>summary_2026-10.csv<span>최대·평균·95%</span></div><div class="btn1">zip + 메일 초안 만들기</div></div>`},
+   {n:"서버실 온도·육안점검",s:"랙 46개",big:`<s>5분+</s> → <em>1분 미만</em>`,
+    before:["관제실 출발","상면 이동·출입","랙 46개 순회","불빛 확인","기록·복귀"],tb:"5분 이상",after:["화면에서 확인"],ta:"1분 미만",
     bt:"서버실에 직접 올라가 랙을 돌며 온도를 적고, 장비 불빛을 보고 이상 여부를 판단했습니다.",
-    b:`<div class="mk-path2">${[["관제실","출발"],["엘리베이터 · 출입 기록",""],["서버실 랙 46개 순회","온도 기록"],["장비 불빛 확인","육안점검"],["점검표 작성 · 복귀",""]].map((x,i)=>`<span style="animation-delay:${i*350}ms"><i>${i+1}</i>${x[0]}<small>${x[1]}</small></span>`).join("")}</div>`,
+    b:`<div class="mk-path2">${[["관제실","출발"],["엘리베이터 · 출입 기록",""],["서버실 랙 46개 순회","온도 기록"],["장비 불빛 확인","육안점검"],["점검표 작성 · 복귀",""]].map((x,i)=>`<span style="animation-delay:${i*350}ms"><i>${i+1}</i>${x[0]}<small>${x[1]}</small></span>`).join("")}</div><div class="ba-time">상면으로 이동하는 시간만 최소 5분 이상 소요</div>`,
     at:"사이트에서 랙 46개의 입구 온도와 장비 LED를 한 화면에 봅니다. 30°C를 넘는 랙은 바로 빨갛게 표시됩니다.",
-    a:`<div class="mk-heat big">${heat()}</div><div class="mk-cap">IDC_B_R08 · 34.2°C · 냉각 이상 → 설비팀 연락</div>`,
-    p:"현장 순회 → 자리에서 확인 · 30°C 넘는 랙은 바로 빨갛게"},
-   {n:"장애 전파 문자",s:"발생 · 경과 · 완료",
-    m:`<div class="mv"><s>10분</s> → <em>2분</em></div><div class="mk"><b>문자 작성 시간</b>화면과 대조하며 복사·붙여넣기 → 자동 채움<br>정정 문자 <b style="display:inline;color:#1d8a7d">100건 중 20건 → 2건</b> (90% 감소)<span class="est">예상</span></div><div class="mbars"><div><span>전</span><i style="width:100%"></i></div><div class="a"><span>후</span><i style="width:20%"></i></div></div>`,
-    bt:"화면을 보며 대상·시각·공격량을 하나씩 복사해 붙였습니다. 급하면 시각을 잘못 쓰거나 공격량을 못 찾아, 정정 문자를 다시 보내야 했습니다.",
+    a:`<div class="mk-heat big">${heat()}</div><div class="ba-time">자리에서 바로 확인 가능 · 1분 미만 소요</div>`},
+   {n:"장애 전파 문자",s:"발생 · 경과 · 완료",big:`<s>10분</s> → <em>2분</em>`,
+    before:["대상 찾기","시각 확인","공격량 찾기","복사·붙여넣기","오타 확인","발송"],tb:"10분",after:["자동 채움","확인 후 발송"],ta:"2분",
+    extra:`정정 문자 100건 중 20건 → 2건 (90% 감소) <span class="est">예상</span>`,
+    bt:"화면을 보며 대상·시각·공격량을 하나씩 복사해 붙였습니다. 급하면 시각을 잘못 쓰거나 공격량을 못 찾아 시간이 걸렸습니다.",
     b:`<div class="mk-type">[TEP IDC]
 [주의_분당_발생] DDoS 공격 수신
 
 ■ 대상 : 가상물산(198.51.100.77)
-■ 일시 : 10/29 <span class="typo">12:10</span> ~   <span class="err">지금은 11:10</span>
+■ 일시 : 10/29 <span class="typo">12:10</span> ~ <span class="tm">(실제 시각 11:10)</span>
 ■ 원인 : DDoS 공격
-■ 공격량 : <span class="hunt">찾는 중…</span><span class="cur"></span></div><div class="mk-note">→ 시각 오타 = 정정 문자 다시 발송</div>`,
-    at:"알림이 뜬 시각, 대상 IP, 공격량이 장비 값에서 그대로 채워집니다. 저는 확인하고 보내기만 합니다.",
-    a:`<div class="mk-sms">[TEP IDC]
-[주의_분당_발생] DDoS 공격 수신
-
-■ 대상 : <mark>가상물산(198.51.100.77)</mark>
-■ 일시 : <mark>10/29 11:10 ~</mark>
-■ 원인 : <mark>DDoS 공격 (TCP SYN)</mark>
-■ 공격량 : <mark>최대 7.9Gbps</mark>
-■ 서비스영향 : <mark>확인 중</mark></div>`,
-    p:"10분 → 2분 · 정정 문자 100건 중 20건 → 2건 (예상)"},
-   {n:"장비 명령어 연습",s:"Juniper · Cisco · Huawei",
-    m:`<div class="mv"><em>실전 전에</em></div><div class="mk"><b>운영 장비에 치기 전에 미리</b>3개 제조사 · 위험 명령은 막고 설명 · 아래 05에서 직접 쳐 볼 수 있음</div>`,
-    bt:"운영 중인 장비는 함부로 칠 수 없어서, 장애가 나서야 처음 쳐 보는 명령이 많았습니다.",
-    b:`<div class="mk-warn"><b>운영 장비 · 실수 = 장애</b>재부팅이나 로그 삭제를 잘못 치면 고객 회선이 끊기거나 원인을 추적할 수 없게 됩니다.</div>`,
-    at:"가상 장비에서 명령을 미리 쳐 보고 결과 읽는 법까지 봅니다. 위험한 명령은 실행되지 않고 결과만 알려 줍니다.",
-    a:`<div class="mk-term"><span class="p">연습@IDC_B_FS1&gt;</span> show interfaces diagnostics optics xe-0/0/0
-  Receiver signal average optical power : -3.12 dBm
-<span class="p">연습@IDC_B_FS1&gt;</span> request system reboot
-<span class="w">[연습] 실행하지 않았습니다.
-실제 장비라면 이 장비의 모든 회선이 몇 분간 끊깁니다.</span></div>`,
-    p:"실전 전에 미리 · 3개 제조사 명령"}
+■ 공격량 : <span class="hunt">찾는 중…</span><span class="cur"></span> <span class="tm">1분 소요</span></div><div class="mk-alarm">시각 오타 발생 → 정정 문자 다시 발송 요망</div>`,
+    at:"버튼을 누르면 장비 값으로 양식이 바로 채워지고, 한 번 더 누르면 근무자 휴대폰으로 문자가 나갑니다.",
+    a:`<div class="smsdemo"><div><div class="sd-form" id="sdForm"></div><div class="sd-btns"><button id="sdFill" class="go">① 양식 채우기</button><button id="sdSend">② 문자 발송</button></div></div>
+      <div class="iph"><div class="iph-s"><div class="iph-island"></div><div class="iph-bar"><span>11:10</span><span>●●● ▮</span></div><div class="iph-ban" id="sdBan"><b>메시지 · TEP IDC</b><br>[주의_분당_발생] DDoS 공격 수신</div><div class="iph-head"><i></i><b>TEP IDC</b></div><div class="iph-msgs"><div class="iph-time">오늘 오전 11:10</div><div class="iph-bub" id="sdBub"></div></div></div></div></div>`},
   ];
+  const F=[["대상","가상물산(198.51.100.77)"],["일시","10/29 11:10 ~"],["원인","DDoS 공격 (TCP SYN)"],["공격량","최대 7.9Gbps"],["서비스영향","확인 중"]];
+  const head="[TEP IDC]\n[주의_분당_발생] DDoS 공격 수신\n\n";
+  function smsInit(){const f=$("#sdForm");if(!f)return;
+    f.innerHTML=head+F.map(x=>`■ ${x[0]} : <span class="f" data-v="${x[1]}">______</span>`).join("\n");
+    let filled=false;
+    $("#sdFill").onclick=()=>{if(filled)return;filled=true;$("#sdFill").classList.remove("go");
+      f.querySelectorAll(".f").forEach((s,i)=>setTimeout(()=>{s.outerHTML=`<mark>${s.dataset.v}</mark>`},i*260));
+      setTimeout(()=>$("#sdSend").classList.add("go"),F.length*260)};
+    $("#sdSend").onclick=()=>{if(!filled)return;$("#sdSend").classList.remove("go");$("#sdSend").textContent="발송 완료 ✓";
+      $("#sdBan").classList.add("on");setTimeout(()=>{$("#sdBan").classList.remove("on");$("#sdBub").textContent=head+F.map(x=>`■ ${x[0]} : ${x[1]}`).join("\n");$("#sdBub").classList.add("on")},1400)};
+  }
   function show(k){const x=B[k];
     $("#baList").innerHTML=B.map((b,j)=>`<button data-b="${j}" class="${j===k?"on":""}"><b>${b.n}</b><span>${b.s}</span></button>`).join("");
-    $("#baMetric").innerHTML=x.m;$("#baBt").textContent=x.bt;$("#baB").innerHTML=x.b;$("#baAt").textContent=x.at;$("#baA").innerHTML=x.a;
-    $("#baMetric").querySelectorAll(".mbars i").forEach(i=>{const w=i.style.width;i.style.width="0";requestAnimationFrame(()=>requestAnimationFrame(()=>i.style.width=w))});
+    const m=$("#baMetric");m.classList.add("chainm");
+    m.innerHTML=`<div class="mv2">${x.big}</div>${chain("","전",x.tb,x.before)}${chain("after","후",x.ta,x.after)}${x.extra?`<div style="grid-column:2;font-size:13px;color:var(--sub)">${x.extra}</div>`:""}`;
+    $("#baBt").textContent=x.bt;$("#baB").innerHTML=x.b;$("#baAt").textContent=x.at;$("#baA").innerHTML=x.a;smsInit();
   }
   $("#baList").addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(b)show(+b.dataset.b)});
   show(0);
-  $("#baPrint").innerHTML=`<table class="ptbl"><tr><th>업무</th><th>전에는</th><th>지금은</th><th>달라진 점</th></tr>${B.map(b=>`<tr><td><b>${b.n}</b></td><td>${b.bt}</td><td>${b.at}</td><td><b>${b.p}</b></td></tr>`).join("")}</table>`;
+  window.BA_ITEMS=B;
+  $("#baPrint").innerHTML="";
 })();
 
-/* ---------- 03 09:00 고객사 메일 (맥 메일 화면, 자동으로 넘어감) ---------- */
-(function macMail(){
-  const LINKS=[["IDC_B_FS1_UP1",100,90.3,19.9,44.0],["IDC_A_FS1_UP1",100,81.6,17.7,39.2],["IDC_B_FS2_IX1",100,76.9,16.8,37.2],["IDC_S_FS2_TOB1",200,126.7,52.2,116.6]];
+/* ---------- 03 고객사 메일 → 자료 회신 ---------- */
+(function mail(){
+  const LINKS=[["IDC_B_FS1_UP1","분당 → 중앙 백본 (A)",100,90.3,4.6,19.9,44.0],["IDC_A_FS1_UP1","안산 → 중앙 백본",100,81.6,0.4,17.7,39.2],["IDC_B_FS2_IX1","국내 연동(IX)",100,76.9,3.9,16.8,37.2],["IDC_S_FS2_TOB1","서초 → 분당",200,126.7,12.6,52.2,116.6]];
+  const bar=(t,r)=>`<div class="mb-bar"><b>${t}</b><span>${r}</span></div>`;
   const S=[
-   {n:"요청 메일 도착",t:"받은 편지함",h:`<div class="mm-from"><span class="av">김</span><div><b>김데이터 · 예시미디어</b><span>data@yesi-media.example · 오늘 08:52</span></div></div><p class="mm-subj">[예시미디어] 10월 회선 트래픽 자료 요청드립니다</p><div class="mm-text">안녕하세요, 예시미디어 인프라팀입니다.
-10월 1일~31일 저희 회선 트래픽 자료 부탁드립니다.
-5분 단위 원본과 회선별 최대·평균·95% 값 요약이 필요합니다.</div>`},
-   {n:"고객사 자동 확인",t:"고객사 자료 규칙",h:`<p class="mm-subj">보낸 주소로 고객사 확인</p><span class="mb-chip">yesi-media.example → 예시미디어 · 회선 4개 · 월간</span><table class="mb-tbl"><tr><th>회선</th><th class="n">용량</th></tr>${LINKS.map(l=>`<tr><td class="mono">${l[0]}</td><td class="n">${l[1]}G</td></tr>`).join("")}</table>`},
-   {n:"자료 자동 정리",t:"자료 정리",h:`<p class="mm-subj">10월 요약 (OUT 기준 · Gbps)</p><table class="mb-tbl"><tr><th>회선</th><th class="n">최대</th><th class="n">평균</th><th class="n">95%값</th></tr>${LINKS.map(l=>`<tr><td class="mono">${l[0]}</td><td class="n">${l[2]}</td><td class="n">${l[3]}</td><td class="n"><b>${l[4]}</b></td></tr>`).join("")}</table><div class="mb-att">${LINKS.map(l=>`<span>${l[0]}_2026-10.csv</span>`).join("")}<span>summary_2026-10.csv</span></div>`},
-   {n:"회신 초안 · 확인 후 발송",t:"새로운 메시지",h:`<div class="mm-from"><span class="av us">T</span><div><b>받는 사람: data@yesi-media.example</b><span>첨부: yesi-media_traffic_2026-10.zip (5개)</span></div></div><p class="mm-subj">[TEP IDC] 10월 회선 트래픽 자료 송부</p><div class="mm-text">안녕하세요, TEP IDC 관제센터입니다.
-요청하신 10월 회선 4개의 5분 단위 원본과 요약표를 보내드립니다.
-10월 중 가장 높은 값은 10월 3일 축구 결승 시간대였습니다.</div>`}];
-  let k=0,timer=null,hover=false;
-  function show(n){k=n;$("#macTitle").textContent=S[k].t;$("#macMain").innerHTML=S[k].h;
-    $("#macSteps").innerHTML=S.map((s,j)=>`<div class="${j===k?"on":j<k?"done":""}"><i>${j<k?"✓":j+1}</i>${s.n}</div>`).join("")}
-  const win=document.querySelector(".mac");win.addEventListener("mouseenter",()=>{hover=true;$("#macAuto").textContent="잠시 멈춤"});win.addEventListener("mouseleave",()=>{hover=false;$("#macAuto").textContent="자동 진행 중"});
-  let started=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;timer=setInterval(()=>{if(!hover)show((k+1)%S.length)},3200)}}).observe(win);
+   {n:"메일 확인",h:()=>bar("받은편지함","noc@tep-idc.example · 오늘 08:52")+`<div class="mb-body"><dl class="mb-meta"><dt>보낸 사람</dt><dd>김데이터 &lt;data@yesi-media.example&gt;</dd><dt>받는 사람</dt><dd>TEP IDC 관제센터</dd></dl><p class="mb-subj">[예시미디어] 10월 회선 트래픽 자료 요청드립니다</p><div class="mb-text">안녕하세요, 예시미디어 인프라팀 김데이터입니다.
+
+10월 1일부터 31일까지 저희 회선 트래픽 자료를 받을 수 있을까요?
+5분 단위 원본과, 회선별 최대·평균·95% 값 요약 부탁드립니다.
+
+감사합니다.</div></div>`},
+   {n:"고객사 확인",h:()=>bar("고객사 확인","보낸 주소 도메인으로 자동 확인")+`<div class="mb-body"><span class="mb-chip">yesi-media.example → 예시미디어 · 회선 4개</span><table class="mb-tbl"><tr><th>회선</th><th>구간</th><th class="n">용량</th></tr>${LINKS.map(l=>`<tr><td class="mono">${l[0]}</td><td>${l[1]}</td><td class="n">${l[2]}G</td></tr>`).join("")}</table><div class="mb-text" style="margin-top:10px;color:var(--sub);font-size:13px">고객사마다 받을 회선·주기(주간·월간)·형식을 한 번 등록해 두면, 다음 요청부터는 고를 필요가 없습니다.</div></div>`},
+   {n:"자료 정리",h:()=>bar("자료 정리","2026-10-01 ~ 10-31 · out 기준 · 단위 Gbps")+`<div class="mb-body"><table class="mb-tbl"><tr><th>회선</th><th class="n">최대</th><th class="n">최소</th><th class="n">평균</th><th class="n">95%값</th><th class="n">행 수</th></tr>${LINKS.map(l=>`<tr><td class="mono">${l[0]}</td><td class="n">${l[3]}</td><td class="n">${l[4]}</td><td class="n">${l[5]}</td><td class="n"><b>${l[6]}</b></td><td class="n">8,928</td></tr>`).join("")}</table><div class="mb-att">${LINKS.map(l=>`<span>${l[0]}_2026-10.csv</span>`).join("")}<span>summary_2026-10.csv</span></div><div class="mb-text" style="margin-top:8px;color:var(--sub);font-size:13px">95%값 = 한 달치 5분 값을 크기순으로 놓고 위 5%를 뺀 가장 큰 값. 순간 튀는 값을 빼고 실제로 쓰는 양을 볼 때 씁니다.</div></div>`},
+   {n:"회신",h:()=>bar("회신 초안","보내기 전 확인")+`<div class="mb-body"><dl class="mb-meta"><dt>받는 사람</dt><dd>data@yesi-media.example</dd><dt>첨부</dt><dd>yesi-media_traffic_2026-10.zip (5개 파일)</dd></dl><p class="mb-subj">[TEP IDC] 10월 회선 트래픽 자료 송부</p><div class="mb-text">안녕하세요, TEP IDC 관제센터입니다.
+
+요청하신 10월 1일~31일 회선 4개의 트래픽 자료를 보내드립니다.
+· 5분 단위 원본 4개 (회선별 8,928행)
+· 요약표 1개 (최대·최소·평균·95%값)
+
+10월 중 가장 높은 값은 10월 3일 축구 결승 시간대였습니다.
+문의 사항은 회신 주세요.</div></div>`}
+  ];
+  let k=0;
+  function show(n){k=n;$("#mbSteps").innerHTML=S.map((s,j)=>`<button data-m="${j}" class="${j===k?"on":j<k?"done":""}"><i>${j+1}</i>${s.n}</button>`).join("")+(k<S.length-1?`<button class="nx" data-m="${k+1}">다음 단계 →</button>`:`<button class="nx" data-m="0">처음부터 ↺</button>`);$("#mbScreen").innerHTML=S[k].h()}
+  $("#mbSteps").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(b)show(+b.dataset.m)});
   show(0);
-  const pr=document.createElement("div");pr.className="print-only mail-print";pr.innerHTML=S.map((s,j)=>`<div><div class="mp-h">${j+1}. ${s.n}</div>${s.h}</div>`).join("");win.after(pr);
+  /* 자동으로 넘어감 (마우스를 올리면 멈춤) */
+  let hover=false,started=false;const box=document.querySelector(".mailbox");
+  box.addEventListener("mouseenter",()=>hover=true);box.addEventListener("mouseleave",()=>hover=false);
+  new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;setInterval(()=>{if(!hover)show((k+1)%S.length)},3200)}}).observe(box);
 })();
+
 
 /* ---------- 03 15:10 서버실 온도 지도 ---------- */
 (function heatmap(){const el=$("#heatMap");if(!el)return;el.innerHTML=Array.from({length:40},(_,i)=>`<i class="${i===17?"h":i===16||i===18?"w":""}"></i>`).join("")})();
@@ -548,10 +555,80 @@ SC.game={name:"사용률 80% · 경기 겹침",tags:["6단계","IDC_B_FS1_UP1"],
     const pc=v=>v>=80?"#ff4d3d":v>=70?"#f0a63a":"#2fb5a5";
     const mv=cur==="s20"?"UP1 트래픽의 <b>20%</b>를 UP2로 보냄":cur==="s30"?"UP1 트래픽의 <b>30%</b>를 UP2로 보냄":cur==="up"?"UP1 용량을 <b>100G → 200G</b>로 늘림":"아무것도 옮기지 않음";
     $("#esPipes").innerHTML=`<div class="pipe-move">${mv} · 경기 중 최대 사용률</div><div class="pipe"><span>UP1 (A 회선)</span><div class="bar"><i style="width:${Math.min(100,m1)}%;background:${pc(m1)}"></i></div><b style="color:${pc(m1)}">${m1.toFixed(0)}%</b></div><div class="pipe"><span>UP2 (B 회선)</span><div class="bar"><i style="width:${Math.min(100,m2)}%;background:${pc(m2)}"></i></div><b style="color:${pc(m2)}">${m2.toFixed(0)}%</b></div>`;
+    (function(){const sv=$("#esFlow");if(!sv)return;const S=.42,cap1=cur==="up"?200:100,up1G=m1*cap1/100,mvG=cur==="s20"?D.final[32]*.2:cur==="s30"?D.final[32]*.3:0,up2G=m2;
+      const y1=62,y2=165,pipe=(y,c,col)=>`<rect x="150" y="${y-c*S/2}" width="380" height="${c*S}" rx="${c*S/2}" fill="#1a212c" stroke="#273040"/>`;
+      const fl=(d,w,col)=>`<path d="${d}" class="flowp" stroke="${col}" stroke-width="${Math.max(2,w)}"/>`;
+      sv.innerHTML=`<text x="10" y="${y1+4}" fill="#97a0ae" font-size="12">경기 트래픽</text><text x="10" y="${y2+4}" fill="#97a0ae" font-size="12">평소 트래픽</text>
+      ${pipe(y1,cap1)}${pipe(y2,100)}
+      ${fl(`M80,${y1} L530,${y1}`,(up1G)*S,pc(m1))}${fl(`M80,${y2} L530,${y2}`,(up2G-mvG)*S,pc(m2))}
+      ${mvG?fl(`M170,${y1} C250,${y1} 250,${y2} 330,${y2} L530,${y2}`,mvG*S,"#f0a63a"):""}
+      <text x="540" y="${y1-6}" fill="#97a0ae" font-size="11">UP1 · ${cap1}G</text><text x="540" y="${y1+12}" fill="${pc(m1)}" font-size="15" font-weight="800">${m1.toFixed(0)}%</text>
+      <text x="540" y="${y2-6}" fill="#97a0ae" font-size="11">UP2 · 100G</text><text x="540" y="${y2+12}" fill="${pc(m2)}" font-size="15" font-weight="800">${m2.toFixed(0)}%</text>
+      ${mvG?`<text x="255" y="${(y1+y2)/2+4}" fill="#f0a63a" font-size="12" font-weight="700" text-anchor="middle">${cur==="s20"?"20%":"30%"} 이동</text>`:""}`})();
     $("#esRes").innerHTML=`<div>UP1 최대<b class="${ok1?"ok":"bad"}">${m1.toFixed(1)}%</b></div><div>UP2 최대<b class="${ok2?"ok":"bad"}">${m2.toFixed(1)}%</b></div><div>판단<b class="${ok1&&ok2&&cur!=="up"?"ok":cur==="up"?"":"bad"}" style="font-size:15px;line-height:1.4">${verdict}</b></div>`;
   }
   $("#esPick").addEventListener("click",e=>{const b=e.target.closest("[data-o]");if(b){cur=b.dataset.o;show()}});
   show();
+})();
+
+
+/* ---------- 종이 포트폴리오 (PDF로 받기 전용 문서: A4 가로, 페이지마다 딱 맞게) ---------- */
+(function printDoc(){
+  const doc=document.createElement("div");doc.id="printDoc";document.body.appendChild(doc);
+  const pg=(no,title,sub,body,cls="")=>`<section class="pp ${cls}">${no?`<div class="pp-h"><span>${no}</span><h2>${title}</h2>${sub?`<p>${sub}</p>`:""}</div>`:""}${body}<div class="pp-f">안은호 · IDC 트래픽 관제 포트폴리오 · eunhoahnportfolio.vercel.app</div></section>`;
+  const svg=(id,vb)=>`<svg id="${id}" viewBox="${vb}"></svg>`;
+  const who=w=>`<span class="pw ${WHO[w||"a"][0]}">${WHO[w||"a"][1]}</span>`;
+  const B=window.BA_ITEMS||[];
+  const chainP=(steps,cls)=>`<div class="pchain ${cls||""}">${steps.map((x,i)=>`${i?"<i>→</i>":""}<span>${x}</span>`).join("")}</div>`;
+  const pages=[];
+  // 1. 표지
+  pages.push(`<section class="pp cover"><div class="cv-top"><img src="logo.svg" alt=""><b>안은호 · IDC 트래픽 관제</b></div>
+    <div class="cv-mid"><small>IDC 트래픽 보안관제 2년 3개월 경력</small><h1>매일 손으로 해야 했던<br>관제 업무를<br><em>AI와 자동화했습니다.</em></h1><p>그래프 관제, 고객사 자료, 이벤트 전 트래픽 관리, 새벽 DDoS 공격 조치까지.<br>현장에서 했던 일들을 가상의 데이터로 옮겨 만들었습니다.</p></div>
+    <div class="cv-kpi"><div><b><s>20분</s> → 3분</b><span>DDoS 조치부터 결과 기록까지</span></div><div><b>120대</b><span>장비 · 46랙 · 4센터 구현</span></div><div><b>4종</b><span>직접 대응해 볼 수 있는 장애</span></div><div><b><s>30분</s> → 5분</b><span>고객사 자료 요청 대응</span></div></div>
+    <div class="cv-foot"><span>포트폴리오 eunhoahnportfolio.vercel.app</span><span>관제 사이트 traffic-event-prep.vercel.app</span><span>GitHub github.com/ddho0216</span><span>ddho0216@gmail.com</span></div></section>`);
+  // 2. 01 관제 보기
+  const flow=document.querySelector(".f1-svg");
+  pages.push(pg("01","트래픽 이상이 탐지되면 즉시 알림을 줍니다","날짜별 상황을 고르면 그날 트래픽이 흘러가고, 장애가 생기는 순간 회선이 빨갛게 깜빡이며 알림이 뜹니다. 빠른 장애 처리는 서비스 영향을 최소화하는 길입니다.",
+    `<div class="p2"><img src="img/01-monitor.jpg" alt=""><div class="prules"><div><b class="r">급증</b>어제 같은 시각보다 IN이 3배 넘게 오르면 알림. 일정에 없는 새벽 급증은 DDoS를 먼저 의심</div><div><b class="r">급감</b>IN과 OUT이 함께 평소의 30% 밑으로 떨어지면 알림. 회선·장비 문제 가능성</div><div><b class="b">사용률 80%</b>용량의 80%를 넘으면 경고. 경기 시간과 겹치면 ‘경기 겹침’으로 따로 분류</div></div></div>
+    <div class="pflow"><b>장비의 이상이 화면까지 오는 길</b>${flow?flow.outerHTML.replace(/<circle[\s\S]*?<\/circle>/g,""):""}<div class="pft"><div><b>1분</b>트래픽 그래프 · 탐지 (SNMP 최소 단위)</div><div><b>수 초</b>링크 다운 · 장비 경보 (Trap · Syslog)</div><div><b>수 초 단위</b>스트리밍 방식 장비</div></div></div>`));
+  // 3. 02 전후 비교
+  pages.push(pg("02","실무에서 불편했던 부분들을 이렇게 바꿨습니다","자동화가 된다면 시간을 줄일 수 있는 업무가 많았습니다. 그 업무에 AI를 접목해 자동화했습니다.",
+    `<div class="pba">${B.map(b=>`<div class="pba-r"><div class="pba-n"><b>${b.n}</b><span>${b.s}</span><em>${b.big}</em></div><div class="pba-s"><small>BEFORE · ${b.tb}</small>${chainP(b.before)}<p>${b.bt}</p></div><div class="pba-s a"><small>AFTER · ${b.ta}</small>${chainP(b.after,"a")}<p>${b.at}</p>${b.extra?`<p class="x">${b.extra}</p>`:""}</div></div>`).join("")}</div>`));
+  // 4. 03 (1) 메일 · 회선 Down
+  pages.push(pg("03","실제 업무를 바탕으로 관제 하루를 재현해 보았습니다","상황마다 무엇을 자동으로 처리하고, 무엇을 제가 직접 판단하는지 정리했습니다.",
+    `<div class="p3"><div class="p3c"><div class="p3t"><span>09:00</span><b>고객사 트래픽 자료 요청 메일</b></div>
+      <ol class="pol"><li><b>메일 확인</b> 예시미디어 · 10월 회선 자료 요청</li><li><b>고객사 자동 확인</b> 보낸 주소 → 예시미디어 · 회선 4개</li><li><b>자료 자동 정리</b> 회선별 5분 CSV 4개 + 최대·평균·95% 요약</li><li><b>회신</b> 초안 확인 후 발송</li></ol>
+      <table class="ptbl"><tr><th>회선</th><th>최대</th><th>평균</th><th>95%값</th></tr><tr><td>IDC_B_FS1_UP1</td><td>90.3</td><td>19.9</td><td>44.0</td></tr><tr><td>IDC_A_FS1_UP1</td><td>81.6</td><td>17.7</td><td>39.2</td></tr><tr><td>IDC_B_FS2_IX1</td><td>76.9</td><td>16.8</td><td>37.2</td></tr><tr><td>IDC_S_FS2_TOB1</td><td>126.7</td><td>52.2</td><td>116.6</td></tr></table>
+      <div class="pbig">30분 → <em>5분</em></div></div>
+    <div class="p3c"><div class="p3t hot"><span>14:20</span><b>안산 센터 트래픽이 갑자기 Down</b></div><div class="pdark">${svg("ppDrop","0 0 520 210")}</div>
+      <div class="p3w"><div class="auto"><small>AI가 바로 찾아 주는 것</small>장비·회선 (Link down) · 떨어진 폭 18.2G → 0.37G · 광 신호 -40 dBm · 영향 고객사 · 발생 문자 초안</div><div><small>제가 판단하는 것</small>연동망 문의 · 원인 판단(작업 대기 / 재발 감시 / 현장 교체) · 문자 발송</div></div>
+      <div class="pstrip"><span>14:20 알림</span>→<span>14:21 원인 후보 자동 정리</span>→<span class="em">14:24 고객사 발생 문자 (4분)</span>→<span>14:28 연동망 문의</span>→<span>14:50 복구</span></div></div></div>`));
+  // 5. 03 (2) 온도 · 경기
+  pages.push(pg("03","실제 업무를 바탕으로 관제 하루를 재현해 보았습니다","",
+    `<div class="p3"><div class="p3c"><div class="p3t hot"><span>15:10</span><b>랙 하나에서 온도 상승 알림 발생</b></div><div class="pdark">${svg("ppTemp","0 0 520 210")}</div>
+      <table class="ptbl lanes2"><tr><th>시각</th><th>관제 (자리에서)</th><th>설비·전기팀 (현장)</th></tr><tr><td>15:10</td><td>30°C 경고 알림 확인</td><td></td></tr><tr><td>15:11</td><td>주변 랙과 비교 → 한 랙만 오름, 냉기 공급 문제</td><td></td></tr><tr class="k"><td>15:15</td><td><b>설비·전기팀에 바로 연락</b></td><td><b>현장 점검 · 냉각 복구</b></td></tr><tr><td>15:20</td><td>조장 보고 · 고객 영향 없음 확인</td><td></td></tr><tr><td>16:45</td><td>정상화 확인 · 기록</td><td></td></tr></table></div>
+    <div class="p3c"><div class="p3t"><span>19:30</span><b>아시안게임 축구 결승 · 트래픽 분산</b></div><div class="pdark">${svg("ppFinal","0 0 520 210")}</div>
+      <table class="ptbl"><tr><th>선택</th><th>UP1 최대</th><th>UP2 최대</th><th>판단</th></tr><tr><td>조치 안 함</td><td class="bad">90.3%</td><td>60.3%</td><td>80% 넘어 눌림</td></tr><tr class="k"><td><b>분산 20%</b></td><td class="ok">72%</td><td class="ok">78%</td><td><b>두 회선 모두 통과 (선택)</b></td></tr><tr><td>분산 30%</td><td>63%</td><td class="bad">87%</td><td>받는 쪽이 넘침</td></tr><tr><td>회선 증설</td><td>45%</td><td>60%</td><td>하루 이벤트에는 과함</td></tr></table></div></div>`));
+  // 6. 04 DDoS
+  const ds=SC.ddos.steps;
+  pages.push(pg("04","DDoS 공격, 알림부터 블랙홀 해제까지","단계마다 자동으로 처리되는지, 제가 확인해야 하는지 표시했습니다. 자동: 사이트가 처리 · 사람 확인: 초안은 자동, 실행·발송은 승인 · 사람: 판단·외부 연락",
+    `<div class="p4"><div class="pdark">${svg("ppDdos","0 0 440 210")}</div><table class="ptbl"><tr><th>시각</th><th>단계</th><th>누가</th><th>내용</th></tr>${ds.map(p=>`<tr><td class="mono">${p.t}</td><td><b>${p.h}</b></td><td>${who(p.w)}</td><td>${p.d}</td></tr>`).join("")}</table></div>`));
+  // 7. 04 다른 시나리오
+  pages.push(pg("04","다른 장애도 같은 방식으로 처리합니다","",
+    `<div class="p4b">${["link","red","auto"].map(k=>`<div><b>${SC[k].name}</b><ol>${SC[k].steps.map(p=>`<li>${p.h} ${who(p.w)}</li>`).join("")}</ol></div>`).join("")}</div>`));
+  // 8. 06 고민
+  pages.push(pg("06","이 사이트를 만들면서 부딪힌 문제와 푼 방법","",
+    `<div class="p6">${[...document.querySelectorAll(".sc")].map(c=>c.outerHTML).join("")}</div>`));
+  // 9. 05 터미널 + 소개
+  pages.push(pg("05","실제 가동 중인 운영 장비에 치기 전에, 먼저 연습해 볼 수 있습니다","위험한 명령은 실행되지 않고, 실제 장비였다면 어떻게 되는지 알려 줍니다.",
+    `<table class="ptbl"><tr><th>목적</th><th>Juniper</th><th>Cisco</th><th>Huawei</th></tr><tr><td>회선 상태</td><td>show interfaces descriptions</td><td>show interface description</td><td>display interface description</td></tr><tr><td>광값</td><td>show interfaces diagnostics optics</td><td>show interface … transceiver details</td><td>display transceiver … verbose</td></tr><tr><td>CRC</td><td>show interfaces extensive | match CRC</td><td>show interface … counters errors</td><td>display interface … | include CRC</td></tr><tr><td>로그</td><td>show log messages</td><td>show logging</td><td>display logbuffer</td></tr><tr><td>연결</td><td>show arp · ping</td><td>show ip arp · ping</td><td>display arp · ping</td></tr></table>
+    <div class="p7"><div><small>07 · 소개</small><h3>안은호</h3><p>SK브로드밴드 IDC DC운영팀에서 2년 3개월 동안 관제 업무를 맡았습니다.<br>매뉴얼대로 반복하던 일을 자동화해, 장애를 더 빨리 알아차리고 더 빨리 해소하는 방법을 찾고 있습니다.</p></div>
+    <table class="ptbl"><tr><th colspan="2">이력 · 자격</th></tr><tr><td>2026.09 – 12</td><td>SKT ALEPH 네트워크 보안 과정 수강</td></tr><tr><td>2022 – 2025</td><td>SK브로드밴드 IDC 분당센터 · DC운영팀</td></tr><tr><td>자격증</td><td>네트워크관리사 필기 합격 · 정보처리기사 필기 합격</td></tr><tr><td>연락처</td><td>ddho0216@gmail.com · github.com/ddho0216</td></tr></table></div>`));
+  doc.innerHTML=pages.join("");
+  // 그래프 그리기
+  minis.drop(doc.querySelector("#ppDrop"));minis.temp(doc.querySelector("#ppTemp"));
+  chart(doc.querySelector("#ppFinal"),{n:55,min:0,max:100,ticks:[0,50,80,100],unit:"%",xl:[[0,"18:00"],[54,"22:30"]],bands:[[18,41,"rgba(90,162,240,.10)"]],lines:[[80,"#e5534b","80%"]],series:[{d:D.final,c:"#5d6675",dash:1},{d:D.final.map(v=>+(v*.8).toFixed(1)),c:"#f0a63a",fill:"rgba(240,166,58,.08)"}],marks:[[18,"#9cc6ee","경기 시작","end"],[41,"#9cc6ee","경기 끝","start"]]});
+  SC.ddos.chart(doc.querySelector("#ppDdos"),SC.ddos.steps[9],9);
 })();
 
 /* ---------- PDF로 받기 (지금은 브라우저 인쇄 → PDF로 저장. 나중에 정리된 PDF 파일로 바꿀 예정) ---------- */
