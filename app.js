@@ -447,7 +447,7 @@ SC.game={name:"사용률 80% · 경기 겹침",tags:["6단계","IDC_B_FS1_UP1"],
 
 /* ---------- 02 전후 비교 ---------- */
 (function beforeAfter(){
-  const chain=(cls,label,time,steps)=>`<div class="chain ${cls}"><b>${label}<small>${time}</small></b>${steps.map((x,i)=>`${i?`<i style="animation-delay:${i*120-60}ms">→</i>`:""}<span style="animation-delay:${i*120}ms">${x}</span>`).join("")}</div>`;
+  const chain=(cls,label,time,steps)=>`<div class="chain ${cls}"><b>${label}<small>${time}</small></b><div class="cs">${steps.map((x,i)=>`${i?`<i style="animation-delay:${i*120-60}ms">→</i>`:""}<span style="animation-delay:${i*120}ms">${x}</span>`).join("")}</div></div>`;
   const heat=()=>Array.from({length:48},(_,i)=>`<i class="${i===19?"h":i===18||i===27?"w":""}" style="animation-delay:${i*25}ms${i===19?",1.8s":""}"></i>`).join("");
   const B=[
    {n:"고객사 월간 자료",s:"회선별 한 달치",big:`<s>30분</s> → <em>5분</em>`,
@@ -456,8 +456,8 @@ SC.game={name:"사용률 80% · 경기 겹침",tags:["6단계","IDC_B_FS1_UP1"],
     b:`<div class="mk-steps big"><div><b>1</b>고객사 회선 목록 찾기</div><div><b>2</b>회선마다 한 달치 내려받기</div><div><b>3</b>엑셀로 최대·평균·95% 계산</div><div><b>4</b>파일 묶기</div><div><b>5</b>메일 본문 직접 작성</div></div>`,
     at:"고객사와 기간만 고르면 회선별 CSV와 요약표가 만들어지고 메일 초안까지 한 번에 나옵니다.",
     a:`<div class="mk-files big"><div>IDC_B_FS1_UP1_2026-10.csv<span>8,928행</span></div><div>IDC_A_FS1_UP1_2026-10.csv<span>8,928행</span></div><div>IDC_B_FS2_IX1_2026-10.csv<span>8,928행</span></div><div>summary_2026-10.csv<span>최대·평균·95%</span></div><div class="btn1">zip + 메일 초안 만들기</div></div>`},
-   {n:"서버실 온도·육안점검",s:"랙 46개",big:`<s>5분+</s> → <em>1분 미만</em>`,
-    before:["관제실 출발","상면 이동·출입","랙 46개 순회","불빛 확인","기록·복귀"],tb:"5분 이상",after:["화면에서 확인"],ta:"1분 미만",
+   {n:"서버실 온도·육안점검",s:"랙 46개",big:`<s>5분</s> → <em>1분</em>`,
+    before:["관제실 출발","상면 이동·출입","랙 46개 순회","불빛 확인","기록·복귀"],tb:"5분",after:["화면에서 확인"],ta:"1분",
     bt:"서버실에 직접 올라가 랙을 돌며 온도를 적고, 장비 불빛을 보고 이상 여부를 판단했습니다.",
     b:`<div class="mk-path2">${[["관제실","출발"],["엘리베이터 · 출입 기록",""],["서버실 랙 46개 순회","온도 기록"],["장비 불빛 확인","육안점검"],["점검표 작성 · 복귀",""]].map((x,i)=>`<span style="animation-delay:${i*350}ms"><i>${i+1}</i>${x[0]}<small>${x[1]}</small></span>`).join("")}</div><div class="ba-time">상면으로 이동하는 시간만 최소 5분 이상 소요</div>`,
     at:"사이트에서 랙 46개의 입구 온도와 장비 LED를 한 화면에 봅니다. 30°C를 넘는 랙은 바로 빨갛게 표시됩니다.",
@@ -528,7 +528,7 @@ SC.game={name:"사용률 80% · 경기 겹침",tags:["6단계","IDC_B_FS1_UP1"],
   show(0);
   /* 자동으로 넘어감 (마우스를 올리면 멈춤) */
   let hover=false,started=false;const box=document.querySelector(".mailbox");
-  box.addEventListener("mouseenter",()=>hover=true);box.addEventListener("mouseleave",()=>hover=false);
+  box.addEventListener("mouseenter",()=>{hover=true;const l=$("#mbLoop");l.textContent="잠시 멈춤 · 마우스를 떼면 다시 반복";l.classList.add("pause")});box.addEventListener("mouseleave",()=>{hover=false;const l=$("#mbLoop");l.textContent="자동 반복 중 · 마우스를 올리면 멈춤";l.classList.remove("pause")});
   new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;setInterval(()=>{if(!hover)show((k+1)%S.length)},3200)}}).observe(box);
 })();
 
@@ -555,16 +555,6 @@ SC.game={name:"사용률 80% · 경기 겹침",tags:["6단계","IDC_B_FS1_UP1"],
     const pc=v=>v>=80?"#ff4d3d":v>=70?"#f0a63a":"#2fb5a5";
     const mv=cur==="s20"?"UP1 트래픽의 <b>20%</b>를 UP2로 보냄":cur==="s30"?"UP1 트래픽의 <b>30%</b>를 UP2로 보냄":cur==="up"?"UP1 용량을 <b>100G → 200G</b>로 늘림":"아무것도 옮기지 않음";
     $("#esPipes").innerHTML=`<div class="pipe-move">${mv} · 경기 중 최대 사용률</div><div class="pipe"><span>UP1 (A 회선)</span><div class="bar"><i style="width:${Math.min(100,m1)}%;background:${pc(m1)}"></i></div><b style="color:${pc(m1)}">${m1.toFixed(0)}%</b></div><div class="pipe"><span>UP2 (B 회선)</span><div class="bar"><i style="width:${Math.min(100,m2)}%;background:${pc(m2)}"></i></div><b style="color:${pc(m2)}">${m2.toFixed(0)}%</b></div>`;
-    (function(){const sv=$("#esFlow");if(!sv)return;const S=.42,cap1=cur==="up"?200:100,up1G=m1*cap1/100,mvG=cur==="s20"?D.final[32]*.2:cur==="s30"?D.final[32]*.3:0,up2G=m2;
-      const y1=62,y2=165,pipe=(y,c,col)=>`<rect x="150" y="${y-c*S/2}" width="380" height="${c*S}" rx="${c*S/2}" fill="#1a212c" stroke="#273040"/>`;
-      const fl=(d,w,col)=>`<path d="${d}" class="flowp" stroke="${col}" stroke-width="${Math.max(2,w)}"/>`;
-      sv.innerHTML=`<text x="10" y="${y1+4}" fill="#97a0ae" font-size="12">경기 트래픽</text><text x="10" y="${y2+4}" fill="#97a0ae" font-size="12">평소 트래픽</text>
-      ${pipe(y1,cap1)}${pipe(y2,100)}
-      ${fl(`M80,${y1} L530,${y1}`,(up1G)*S,pc(m1))}${fl(`M80,${y2} L530,${y2}`,(up2G-mvG)*S,pc(m2))}
-      ${mvG?fl(`M170,${y1} C250,${y1} 250,${y2} 330,${y2} L530,${y2}`,mvG*S,"#f0a63a"):""}
-      <text x="540" y="${y1-6}" fill="#97a0ae" font-size="11">UP1 · ${cap1}G</text><text x="540" y="${y1+12}" fill="${pc(m1)}" font-size="15" font-weight="800">${m1.toFixed(0)}%</text>
-      <text x="540" y="${y2-6}" fill="#97a0ae" font-size="11">UP2 · 100G</text><text x="540" y="${y2+12}" fill="${pc(m2)}" font-size="15" font-weight="800">${m2.toFixed(0)}%</text>
-      ${mvG?`<text x="255" y="${(y1+y2)/2+4}" fill="#f0a63a" font-size="12" font-weight="700" text-anchor="middle">${cur==="s20"?"20%":"30%"} 이동</text>`:""}`})();
     $("#esRes").innerHTML=`<div>UP1 최대<b class="${ok1?"ok":"bad"}">${m1.toFixed(1)}%</b></div><div>UP2 최대<b class="${ok2?"ok":"bad"}">${m2.toFixed(1)}%</b></div><div>판단<b class="${ok1&&ok2&&cur!=="up"?"ok":cur==="up"?"":"bad"}" style="font-size:15px;line-height:1.4">${verdict}</b></div>`;
   }
   $("#esPick").addEventListener("click",e=>{const b=e.target.closest("[data-o]");if(b){cur=b.dataset.o;show()}});

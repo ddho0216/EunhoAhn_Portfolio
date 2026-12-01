@@ -442,6 +442,9 @@ section{padding:112px 0 0}
 /* 03 메일 */
 .mailbox{display:grid;grid-template-columns:200px 1fr;grid-template-rows:auto auto;gap:14px}
 .mb-steps{display:grid;gap:6px;align-content:start}
+.mailbox>.mb-steps{grid-column:1;grid-row:1}.mailbox>.mb-screen{grid-column:2;grid-row:1}.mailbox>.mb-time{grid-column:2;grid-row:2}
+.mb-loop{grid-column:1;grid-row:2;align-self:start;font-size:12px;color:#1d8a7d;font-weight:600;padding:2px 4px}
+.mb-loop.pause{color:var(--mute)}
 .mb-steps button{all:unset;cursor:pointer;box-sizing:border-box;display:grid;grid-template-columns:24px 1fr;gap:8px;padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:var(--paper);font-size:14px}
 .mb-steps button i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#ece9e1;display:grid;place-items:center;font-size:12px;font-weight:700}
 .mb-steps button.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
@@ -673,12 +676,13 @@ section{padding:112px 0 0}
 .p-main .who b{color:#fff}
 /* 02 단계 흐름 (전·후) */
 .ba-metric.chainm{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;align-items:center}
-.ba-metric .mv2{grid-row:1/3;font-size:40px;font-weight:800;letter-spacing:-.04em;line-height:1;white-space:nowrap;padding-right:8px;border-right:1px solid var(--line)}
+.ba-metric .mv2{grid-row:1/3;width:230px;text-align:center;font-size:40px;font-weight:800;letter-spacing:-.04em;line-height:1;white-space:nowrap;padding-right:8px;border-right:1px solid var(--line)}
 .ba-metric .mv2 s{text-decoration:line-through;text-decoration-thickness:3px;color:#b0b3ba;font-size:28px}
 .ba-metric .mv2 em{font-style:normal;color:#1d8a7d}
-.chain{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px}
-.chain>b{width:64px;font-size:12px;color:var(--mute)}
-.chain>b small{display:block;font-size:14px;color:var(--ink)}
+.chain{display:grid;grid-template-columns:70px 1fr;align-items:center;gap:10px;font-size:12.5px}
+.chain .cs{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.chain>b{width:70px;font-size:12px;color:var(--mute)}
+.chain>b small{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.2}
 .chain span{background:#ece9e1;color:#56524a;border-radius:6px;padding:5px 9px;white-space:nowrap;opacity:0;animation:stepIn .35s forwards}
 .chain i{font-style:normal;color:#b0ab9e;opacity:0;animation:stepIn .35s forwards}
 .chain.after span{background:#1d8a7d;color:#fff}
@@ -954,6 +958,7 @@ section{padding:112px 0 0}
         <p class="why">고객사마다 요청하는 회선과 형식이 다릅니다. 한 번 설정해 두면 메일을 받는 순간 어느 고객사인지 확인하고, 자료를 정리해 회신 초안까지 만듭니다.</p>
         <div class="mailbox">
           <div class="mb-steps" id="mbSteps"></div>
+          <div class="mb-loop" id="mbLoop">자동 반복 중 · 마우스를 올리면 멈춤</div>
           <div class="mb-screen" id="mbScreen"></div>
           <div class="mb-time">
             <div class="mt-row"><span>예전 방식</span><div class="mt-bar"><i style="width:100%"></i></div><b>30분</b></div>
@@ -1019,7 +1024,6 @@ section{padding:112px 0 0}
         <div class="evsim">
           <div class="es-pick" id="esPick"></div>
           <div class="es-main">
-            <div class="tflow"><svg id="esFlow" viewBox="0 0 620 230"></svg></div>
             <div class="pipes" id="esPipes"></div>
             <div class="viz"><div class="vt"><b>분당 업링크 사용률 · 18:00 – 22:30</b><span id="esLegend"></span></div><svg id="esChart" viewBox="0 0 620 230"></svg></div>
             <div class="es-res" id="esRes"></div>
@@ -1135,7 +1139,7 @@ section{padding:112px 0 0}
     </div>
   </div>
 </div>
-<div class="wrap foot">© 안은호 · IDC 트래픽 관제 포트폴리오 · v2.1</div>
+<div class="wrap foot">© 안은호 · IDC 트래픽 관제 포트폴리오 · v2.2</div>
 </div>
 
 <div class="lb" id="lb"><div><img id="lbImg" alt=""><p id="lbCap"></p></div></div>
