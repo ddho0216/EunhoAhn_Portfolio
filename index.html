@@ -27,7 +27,7 @@ img{max-width:100%}
 .top{position:fixed;inset:0 0 auto;z-index:50;transition:background .2s,border-color .2s;border-bottom:1px solid transparent}
 .top.solid{background:rgba(11,14,19,.88);backdrop-filter:blur(10px);border-color:var(--dl)}
 .top .wrap{display:flex;align-items:center;height:60px;gap:28px;color:var(--dt)}
-.top .logo{font-weight:800;font-size:18px;letter-spacing:-.02em;text-decoration:none}
+.top .logo{font-weight:800;font-size:18px;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:10px}
 .top nav{display:flex;gap:24px;margin-left:auto;font-size:14.5px;color:var(--ds)}
 .top nav a{text-decoration:none}.top nav a:hover{color:#fff}
 .top .open{font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;background:var(--dt);color:var(--d0);text-decoration:none;white-space:nowrap}
@@ -554,7 +554,7 @@ section{padding:112px 0 0}
 </head>
 <body>
 <header class="top" id="top"><div class="wrap">
-  <a class="logo" href="#">안은호 · IDC 트래픽 관제</a>
+  <a class="logo" href="#"><img src="logo.svg" alt="" width="26" height="26">안은호 · IDC 트래픽 관제</a>
   <nav><a href="#monitor">관제 보기</a><a href="#scenario">장애 대응</a><a href="#practice">터미널 연습</a><a href="#story">고민</a><a href="#about">소개</a></nav>
   <a class="open" href="https://traffic-event-prep.vercel.app/#monitor" target="_blank" rel="noopener">트래픽 관제 사이트</a>
 </div></header>
