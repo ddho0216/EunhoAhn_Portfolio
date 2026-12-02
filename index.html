@@ -1122,9 +1122,9 @@ body.presenting #stage{display:block}
       <div class="sc-res"><small>고민해 본 결과</small><b>경기 8개<br>결승 최대 90%</b><span>TV 시청률과 대조해 비슷한 규모로 재현</span></div></div>
     </article>
     <article class="sc">
-      <div class="sc-h"><span class="n">02</span><div><small>어려웠던 부분</small><h4>탐지가 맞는지 증명할 방법이 없었습니다</h4></div></div>
-      <div class="sc-b"><div class="sc-how"><small>이런 식으로 풀어 보았습니다</small><ul><li>데이터에 장애 4건을 일부러 심어 정답표를 만들었습니다.</li><li>사이트가 잡아낸 결과를 정답표와 비교하고, 같은 계산을 파이썬으로 한 번 더 돌려 대조했습니다.</li><li>79.9%와 80.0%처럼 기준 바로 위·아래 값도 시험했습니다.</li><li>회선 15개 × 53일치 5분 값(약 23만 개)을 모두 검사하고, 자동 테스트 87개를 만들어 고칠 때마다 다시 돌렸습니다.</li></ul></div>
-      <div class="sc-res"><small>고민해 본 결과</small><b>5분 값 23만 개 검사<br>자동 테스트 87개 통과</b><span>심어 둔 장애 4건 모두 탐지 · 오탐 0건</span></div></div>
+      <div class="sc-h"><span class="n">02</span><div><small>어려웠던 부분</small><h4>이중화 장비를 어느 랙에 둘지 정해야 했습니다</h4></div></div>
+      <div class="sc-b"><div class="sc-how"><small>이런 식으로 풀어 보았습니다</small><ul><li>짝 장비(FS1·FS2처럼 한 쌍으로 묶인 장비)를 같은 랙에 두면, 그 랙의 전기가 나가거나 냉각이 멈추는 순간 둘 다 꺼집니다.</li><li>짝 장비를 서로 다른 랙에 나눠, A측 랙에는 홀수 번호, B측 랙에는 짝수 번호 장비를 담았습니다.</li><li>3D 서버실에서 짝 장비가 어느 랙에 있는지 바로 확인할 수 있게 했습니다.</li></ul></div>
+      <div class="sc-res"><small>고민해 본 결과</small><b>랙 44개 → 46개<br>짝 장비 분리 배치</b><span>R08 냉각 이상 때도 짝 장비는 다른 랙이라 정상</span></div></div>
     </article>
     <article class="sc">
       <div class="sc-h"><span class="n">03</span><div><small>어려웠던 부분</small><h4>AI의 판단이 장애를 부를 수 있었습니다</h4></div></div>
@@ -1163,7 +1163,7 @@ body.presenting #stage{display:block}
     </div>
   </div>
 </div>
-<div class="wrap foot">© 안은호 · IDC 트래픽 관제 포트폴리오 · v2.6</div>
+<div class="wrap foot">© 안은호 · IDC 트래픽 관제 포트폴리오 · v2.7</div>
 </div>
 
 <div id="stage"><div class="st-view"><div class="st-slide" id="stSlide"></div></div><div class="st-bar"><button id="stPrev">◀ 이전</button><div class="st-t" id="stT"></div><div class="st-dots" id="stDots"></div><button id="stFull">전체 화면</button><button class="go" id="stNext">다음 ▶</button><button id="stEnd">끝내기 ✕</button></div></div>
