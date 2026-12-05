@@ -32,6 +32,7 @@ img{max-width:100%}
 .top nav a{text-decoration:none}.top nav a:hover{color:#fff}
 .top .pdf{font:inherit;font-size:14px;font-weight:600;padding:6px 14px;border-radius:999px;background:transparent;color:var(--dt);border:1px solid #4a5462;cursor:pointer;white-space:nowrap}
 .top .pdf:hover{border-color:var(--dt)}
+.top .open.lab{background:transparent;color:var(--dt);box-shadow:inset 0 0 0 1.5px var(--dt)}
 .top .open{font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;background:var(--dt);color:var(--d0);text-decoration:none;white-space:nowrap}
 .dark{background:var(--d0);color:var(--dt)}
 .hero{padding:124px 0 0;overflow:hidden}
@@ -781,7 +782,7 @@ body.presenting #stage{display:block}
   .cmp.three{grid-template-columns:1fr}
   .st-row{grid-template-columns:40px 1fr;gap:6px 14px}.st-row:first-child{display:none}.st-row>*:nth-child(n+3){grid-column:2}.st-next{flex-direction:column;gap:4px}
   .flow{grid-template-columns:1fr}.flow>div+div{border-left:0;border-top:1px solid var(--line)}.flow>div+div::before{display:none}
-  .top nav{display:none}.top .open{margin-left:auto}
+  .top nav{display:none}.top .open{margin-left:auto}.top .open+.open{margin-left:0}
   .wrap{padding:0 16px}
   .sh h2{font-size:28px}
   .slides{height:430px}
@@ -866,6 +867,7 @@ body.presenting #stage{display:block}
   .p7{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:6mm}
   .p7 small{font-size:9pt;font-weight:800;color:#b07a15}.p7 h3{font-size:20pt;margin:1mm 0 2mm}.p7 p{font-size:9.5pt;line-height:1.6;color:#41454d;margin:0}
 }
+@media (max-width:600px){.top .wrap{gap:8px}.top .pres,.top #pdfBtn{display:none}.top .logo{font-size:0}.top .open{font-size:13px;padding:6px 11px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -873,7 +875,7 @@ body.presenting #stage{display:block}
 <header class="top" id="top"><div class="wrap">
   <a class="logo" href="#"><img src="logo.svg" alt="" width="26" height="26">안은호 · IDC 트래픽 관제</a>
   <nav><a href="#monitor">관제 보기</a><a href="#scenario">장애 대응</a><a href="#practice">터미널 연습</a><a href="#story">고민</a><a href="#about">소개</a></nav>
-  <button class="pdf pres" id="presBtn" type="button" title="한 화면에 한 장씩 넘기며 발표합니다 (← → 키로 이동, Esc로 끝내기)">▶ 발표 모드</button><button class="pdf" id="pdfBtn" type="button" title="인쇄 창에서 ‘PDF로 저장’을 고르면 파일로 받을 수 있습니다">PDF로 받기</button><a class="open" href="https://traffic-event-prep.vercel.app/#monitor" target="_blank" rel="noopener">트래픽 관제 사이트</a>
+  <button class="pdf pres" id="presBtn" type="button" title="한 화면에 한 장씩 넘기며 발표합니다 (← → 키로 이동, Esc로 끝내기)">▶ 발표 모드</button><button class="pdf" id="pdfBtn" type="button" title="인쇄 창에서 ‘PDF로 저장’을 고르면 파일로 받을 수 있습니다">PDF로 받기</button><a class="open lab" href="https://idc-install-lab.vercel.app/" target="_blank" rel="noopener">서버 설치 실습</a><a class="open" href="https://traffic-event-prep.vercel.app/#monitor" target="_blank" rel="noopener">트래픽 관제 사이트</a>
 </div></header>
 
 <div class="dark">
@@ -1163,7 +1165,7 @@ body.presenting #stage{display:block}
     </div>
   </div>
 </div>
-<div class="wrap foot">© 안은호 · IDC 트래픽 관제 포트폴리오 · v2.7</div>
+<div class="wrap foot">© 안은호 · IDC 트래픽 관제 포트폴리오 · v2.8</div>
 </div>
 
 <div id="stage"><div class="st-view"><div class="st-slide" id="stSlide"></div></div><div class="st-bar"><button id="stPrev">◀ 이전</button><div class="st-t" id="stT"></div><div class="st-dots" id="stDots"></div><button id="stFull">전체 화면</button><button class="go" id="stNext">다음 ▶</button><button id="stEnd">끝내기 ✕</button></div></div>
